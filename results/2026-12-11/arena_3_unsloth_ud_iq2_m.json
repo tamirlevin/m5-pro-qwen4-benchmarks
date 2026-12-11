@@ -1,0 +1,174 @@
+{
+  "label": "3_unsloth_ud_iq2_m",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_M",
+  "swap_start_mb": 2611.69,
+  "sweeps": [
+    {
+      "target_depth": 2048,
+      "prompt_tokens": 1987,
+      "completion_tokens": 462,
+      "prefill_tok_s": 1962.4,
+      "decode_tok_s": 138.4,
+      "wall_s": 4.35,
+      "needle_3of3": true
+    },
+    {
+      "target_depth": 49152,
+      "prompt_tokens": 49045,
+      "completion_tokens": 512,
+      "prefill_tok_s": 2070.3,
+      "decode_tok_s": 123.5,
+      "wall_s": 27.86,
+      "needle_3of3": false
+    },
+    {
+      "target_depth": 98304,
+      "prompt_tokens": 98211,
+      "completion_tokens": 501,
+      "prefill_tok_s": 2113.8,
+      "decode_tok_s": 143.6,
+      "wall_s": 50.01,
+      "needle_3of3": true
+    }
+  ],
+  "agent_tasks": {
+    "Task_A_RateLimiter": {
+      "tool_ok": true,
+      "unit_test_passed": true,
+      "mid_thought_stops": 0,
+      "decode_tok_s": [
+        140.1,
+        182.0
+      ]
+    },
+    "Task_B_FrameDecoder": {
+      "tool_ok": true,
+      "unit_test_passed": false,
+      "mid_thought_stops": 0,
+      "decode_tok_s": [
+        174.0,
+        145.3
+      ]
+    }
+  },
+  "xhigh_stress": {
+    "finish_reason": "length",
+    "completion_tokens": 24576,
+    "reasoning_tokens": 24576,
+    "decode_tok_s": 137.6,
+    "rederivation_pivots": 0,
+    "mid_thought_stop": false,
+    "wall_s": 178.8
+  },
+  "warm_96k_followup": {
+    "wall_s": 1.93,
+    "decode_tok_s": 160.41640323776917,
+    "cache_n": 98176
+  },
+  "swap_end_mb": 2595.69,
+  "swap_delta_mb": -16.0,
+  "status_memory_plan": {
+    "valid": true,
+    "maximum_context_tokens": 753649,
+    "device": {
+      "device_name": "Apple M5 Pro",
+      "macos_version": "27.2.1",
+      "apple_gpu_family": 10,
+      "gpu_core_count": 16,
+      "physical_memory_bytes": 25769803776,
+      "recommended_max_working_set_bytes": 19069665280,
+      "max_buffer_length_bytes": 14302248960,
+      "max_threadgroup_memory_bytes": 32768,
+      "max_threadgroup_width": 1024,
+      "has_unified_memory": true
+    },
+    "model": {
+      "model_name": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_M",
+      "maximum_context_tokens": 1048576,
+      "attention_layers": 10,
+      "kv_heads": 2,
+      "head_dimension": 256,
+      "kv_page_tokens": 32,
+      "kv_format": "int8",
+      "kv_elements_per_scale": 256,
+      "kv_page_bytes": 353280,
+      "state_format": "fp32",
+      "memory": {
+        "target_weights_bytes": 13329818896,
+        "draft_weights_bytes": 406208512,
+        "vision_weights_bytes": 0,
+        "lane_state_bytes": 141950976,
+        "shared_prefill_bytes": 1298071552,
+        "shared_decode_bytes": 132923392,
+        "page_table_bytes": 540672,
+        "window_table_bytes": 0,
+        "pipeline_reserve_bytes": 268435456,
+        "runtime_overhead_reserve_bytes": 536870912,
+        "streamed_table_bytes": 208699392,
+        "ane_ffn_bytes": 0,
+        "state_staging_bytes": 20709376
+      }
+    },
+    "budget": {
+      "physical_memory_bytes": 25769803776,
+      "recommended_working_set_bytes": 19069665280,
+      "configured_memory_limit_bytes": 0,
+      "working_set_margin_bytes": 1073741824,
+      "hard_budget_bytes": 17995923456,
+      "target_weights_bytes": 13329818896,
+      "draft_weights_bytes": 406208512,
+      "vision_weights_bytes": 0,
+      "maximum_batch_width": 1,
+      "default_lanes_context_tokens": 0,
+      "lane_state_bytes": 141950976,
+      "shared_prefill_bytes": 1298071552,
+      "shared_decode_bytes": 132923392,
+      "pipeline_reserve_bytes": 268435456,
+      "runtime_overhead_reserve_bytes": 536870912,
+      "streamed_table_bytes": 208699392,
+      "ane_ffn_bytes": 0,
+      "state_staging_bytes": 20709376,
+      "host_held_back_bytes": 0,
+      "fixed_runtime_bytes": 16201737488,
+      "dynamic_budget_bytes": 1794185968,
+      "cached_states_bytes": 0,
+      "kv_page_tokens": 32,
+      "kv_page_bytes": 353280,
+      "kv_extent_pages": 256,
+      "kv_smallest_extent_pages": 256,
+      "kv_extent_bytes": 90439680,
+      "kv_capacity_pages": 4608,
+      "kv_capacity_bytes": 1627914240,
+      "kv_capacity_tokens": 147456,
+      "kv_index_page_bytes": 20480,
+      "concurrent_requests": 1,
+      "more_requests_context_tokens": 0,
+      "more_requests_bytes": 0,
+      "kv_spill": {
+        "dense_pages": 64,
+        "window_pages": 64,
+        "group_pages": 256,
+        "slot_bytes": 360448,
+        "lane_slots": 8192,
+        "hot_floor_bytes": 511180800,
+        "hot_target_bytes": 511180800,
+        "hot_limit_bytes": 511180800,
+        "staging_buffers": 2,
+        "staging_bytes": 306708480,
+        "index_runway_bytes": 10485760,
+        "floor_tokens": 131072,
+        "floor_bytes": 830805303
+      },
+      "context_bounds": {
+        "window": 1048576,
+        "resident": 147441,
+        "spilled": 753649,
+        "disk": 1048576,
+        "bound": "memory"
+      },
+      "minimum_dynamic_bytes": 233119744,
+      "minimum_required_bytes": 16434857232,
+      "deficit_bytes": 0
+    }
+  }
+}

@@ -1,0 +1,188 @@
+Splash model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS is already installed in ~/Library/Application Support/Splash/models/.selections/999d99acd2bae94e96f94e82176db020bb09292e63ca2c79c54141907689adec
+18:49:01 Loading · ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS
+18:49:02 Weights loaded in 1.11 s.
+18:49:02 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:49:02 Warming up · 0 of 11 steps
+18:49:02 SSD cache: up to 32.0 GiB of temporary files in $TMPDIR/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+18:49:02 Table per_layer_token_embd.weight streams from its file: 39063 MiB stay on the SSD; row cache of 2097152 rows in 595 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+18:49:02 Routed experts stream from their files: 7406 slots for 10240 experts (72%) in 9165 MiB, a store of 9513 MiB in 13 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 9513 MiB, 100% of its slots, being all of it.
+18:49:02 Long requests keep their KV on the SSD cache: 753649 tokens of context (bound: memory; window 1048576, resident 147441, spilled 753649, disk 1048576); hot block cache 487 MiB (floor 487 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:49:03 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+18:49:04 Warming up · 1 of 11 steps
+18:49:04 Warming up · 2 of 11 steps
+18:49:04 Warming up · 3 of 11 steps
+18:49:04 Warming up · 4 of 11 steps
+18:49:04 Warming up · 5 of 11 steps
+18:49:04 Warming up · 6 of 11 steps
+18:49:04 Warming up · 7 of 11 steps
+18:49:04 Warming up · 8 of 11 steps
+18:49:04 Warming up · 9 of 11 steps
+18:49:04 Warming up · 10 of 11 steps
+18:49:04 Warming up · 11 of 11 steps
+18:49:04 Runtime precision on GPU family 10 with 16 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+18:49:04 Ready · ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS · context 128K · text only · http://127.0.0.1:8000
+18:49:06 Started · request 1 · input 1,987 · cached 0 · reuse ended: nothing matched · effort low · thinking on
+18:49:07 TTFT of request 1: 1004.59 ms: own prefill 1003.74, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.856082
+18:49:10 Done · request 1 · input 1,987 · cached 0 · output 439 · TTFT 1.0s · 125.6 tok/s · 3.4 tok/cycle
+18:49:10 Started · request 2 · input 49,045 · cached 0 · reuse ended: KV matched 256 tokens past the last state · effort low · thinking on
+18:49:10 Memory: optional claim of request 2 needs 86.2 MiB, 75 pages: met past the host (19.8 MiB now, 0.0 later)
+18:49:11 Memory: host claim needs 19.8 MiB: met, took cache 0.0 (19.8 MiB now, 0.0 later)
+18:49:11 Memory: growth paused; waiting=0; suspended=0
+18:49:14 Memory: host claim needs 4.9 MiB: met, took cache 0.0 (19.8 MiB now, 0.0 later)
+18:49:14 Memory: optional claim of request 2 needs 86.2 MiB, 67 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:17 Memory: optional claim of request 2 needs 86.2 MiB, 67 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:18 Memory: growth available; resource wait cleared
+18:49:20 Memory: growth paused; waiting=0; suspended=0
+18:49:21 Memory: growth available; resource wait cleared
+18:49:21 Memory: optional claim of request 2 needs 86.2 MiB, 67 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:22 Memory: growth paused; waiting=0; suspended=0
+18:49:25 Memory: optional claim of request 2 needs 86.2 MiB, 67 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:31 Memory: in-service claim of request 2 needs 86.2 MiB, 63 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:33 TTFT of request 2: 22965.1 ms: own prefill 22949.7, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 15.4547
+18:49:33 Memory: optional claim of request 2 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:49:37 Done · request 2 · input 49,045 · cached 0 · deduplicated 256 · output 512 · TTFT 23.0s · 122.9 tok/s · 3.0 tok/cycle
+18:49:37 Started · request 3 · input 98,211 · cached 0 · reuse ended: KV matched 7,328 tokens past the last state · effort low · thinking on
+18:49:37 Memory: optional claim of request 3 needs 86.2 MiB, 52 pages: met past the host (0.0 MiB now, 0.0 later)
+18:49:37 Memory: optional claim of request 3 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:49:37 Memory: host claim needs 277.6 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:39 Memory: host claim needs 358.6 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:40 Memory: host claim needs 341.7 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:41 Memory: host claim needs 338.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:42 Memory: host claim needs 343.4 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:44 Memory: host claim needs 342.7 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:49:44 Memory: optional claim of request 3: granted
+18:49:45 Memory: host claim needs 336.7 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:46 Memory: host claim needs 337.1 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:47 Memory: host claim needs 337.6 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:48 Memory: host claim needs 340.4 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:49:50 Memory: host claim needs 258.8 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:51 Memory: host claim needs 258.8 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:52 Memory: host claim needs 258.8 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:54 Memory: host claim needs 172.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:55 Memory: host claim needs 172.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:57 Memory: host claim needs 86.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:58 Memory: host claim needs 86.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:49:59 Memory: host claim needs 86.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:04 Memory: in-service claim of request 3 needs 86.2 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+18:50:08 Memory: in-service claim of request 3 needs 86.2 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+18:50:13 Memory: in-service claim of request 3 needs 86.2 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+18:50:17 Memory: in-service claim of request 3 needs 86.2 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+18:50:21 Memory: in-service claim of request 3 needs 86.2 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+18:50:25 TTFT of request 3: 48151.6 ms: own prefill 48114.7, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 36.861
+18:50:26 Memory: optional claim of request 3 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:50:29 Done · request 3 · input 98,211 · cached 0 · deduplicated 7,328 · output 512 · TTFT 48.2s · 136.2 tok/s · 3.4 tok/cycle
+18:50:29 Started · request 4 · input 98,755 · cached 98,176 · reuse ended: KV matched 544 tokens past the last state · effort low · thinking on
+18:50:30 TTFT of request 4: 382.812 ms: own prefill 382.433, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.378917
+18:50:30 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:50:30 Done · request 4 · input 98,755 · cached 98,176 · output 110 · TTFT 0.4s · 146.3 tok/s · 4.0 tok/cycle
+18:50:30 Started · request 5 · input 324 · cached 0 · reuse ended: nothing matched · effort high · thinking on
+18:50:30 Memory: in-service claim of request 5 needs 19.8 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)
+18:50:31 TTFT of request 5: 387.874 ms: own prefill 387.756, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.117875
+18:50:31 Memory: host claim needs 755.0 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:31 Done · request 5 · input 324 · cached 0 · output 29 · tools 2·a2b9d976 · TTFT 0.4s · 116.8 tok/s · 4.0 tok/cycle
+18:50:31 Started · request 6 · input 608 · cached 352 · reuse ended: prompt parts from the cache at 352 · effort high · thinking on
+18:50:31 TTFT of request 6: 331.578 ms: own prefill 330.782, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.796418
+18:50:32 Memory: optional claim of request 6 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:50:32 Memory: host claim needs 750.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:33 Memory: host claim needs 747.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:34 Memory: host claim needs 751.3 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:35 Memory: host claim needs 751.6 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:37 Memory: host claim needs 754.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:38 Done · request 6 · input 608 · cached 352 · output 1,009 · tools 2·a2b9d976 · TTFT 0.3s · 156.6 tok/s · 4.0 tok/cycle
+18:50:38 Started · request 7 · input 321 · cached 0 · reuse ended: KV matched 256 tokens past the last state · effort high · thinking on
+18:50:38 TTFT of request 7: 353.918 ms: own prefill 353.773, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.144917
+18:50:38 Memory: host claim needs 756.5 MiB: pending, took cache 86.2 cache 0.0 (86.2 MiB now, 0.0 later)
+18:50:38 Done · request 7 · input 321 · cached 0 · deduplicated 256 · output 28 · tools 2·a2b9d976 · TTFT 0.4s · 102.5 tok/s · 3.7 tok/cycle
+18:50:38 Started · request 8 · input 537 · cached 288 · reuse ended: KV matched 32 tokens past the last state · effort high · thinking on
+18:50:39 TTFT of request 8: 260.39 ms: own prefill 260.166, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.223583
+18:50:39 Memory: optional claim of request 8 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:50:39 Memory: host claim needs 671.8 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:40 Memory: host claim needs 674.0 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:41 Memory: host claim needs 675.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:42 Done · request 8 · input 537 · cached 288 · deduplicated 32 · output 606 · tools 2·a2b9d976 · TTFT 0.3s · 164.7 tok/s · 4.3 tok/cycle
+18:50:42 Started · request 9 · input 123 · cached 0 · reuse ended: nothing matched · effort xhigh · thinking on
+18:50:43 TTFT of request 9: 252.029 ms: own prefill 251.927, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.102124
+18:50:43 Memory: host claim needs 676.4 MiB: pending, took cache 86.2 cache 0.0 (86.2 MiB now, 0.0 later)
+18:50:43 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:50:44 Memory: host claim needs 598.7 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:45 Memory: host claim needs 592.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:46 Memory: host claim needs 592.9 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:47 Memory: host claim needs 546.9 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:48 Memory: host claim needs 547.4 MiB: pending, took cache 86.2 cache 0.0 (86.2 MiB now, 0.0 later)
+18:50:49 Memory: host claim needs 461.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:51 Memory: host claim needs 457.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:52 Memory: host claim needs 461.2 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:50:53 Memory: host claim needs 457.3 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:54 Memory: host claim needs 459.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:55 Memory: host claim needs 463.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:56 Memory: host claim needs 463.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:57 Memory: host claim needs 424.4 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:50:58 Memory: host claim needs 423.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:00 Memory: host claim needs 424.1 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:01 Memory: host claim needs 431.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:02 Memory: host claim needs 436.5 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:03 Memory: host claim needs 437.2 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:05 Memory: host claim needs 438.1 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:06 Memory: host claim needs 439.8 MiB: pending, took cache 86.2 (0.0 MiB now, 86.2 later)
+18:51:08 Memory: host claim needs 345.6 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+18:51:10 Memory: host claim needs 346.7 MiB: met, took cache 431.2 (431.2 MiB now, 0.0 later)
+18:51:10 Memory: growth available; resource wait cleared
+18:51:11 Memory: optional claim of request 9: granted
+18:52:10 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:11 Memory: optional claim of request 9: granted
+18:52:12 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:13 Memory: optional claim of request 9: granted
+18:52:13 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:14 Memory: optional claim of request 9: granted
+18:52:15 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:16 Memory: optional claim of request 9: granted
+18:52:17 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:18 Memory: optional claim of request 9: granted
+18:52:18 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:19 Memory: optional claim of request 9: granted
+18:52:19 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:20 Memory: optional claim of request 9: granted
+18:52:20 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:21 Memory: optional claim of request 9: granted
+18:52:22 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:23 Memory: optional claim of request 9: granted
+18:52:23 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:24 Memory: optional claim of request 9: granted
+18:52:24 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:25 Memory: optional claim of request 9: granted
+18:52:25 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:26 Memory: optional claim of request 9: granted
+18:52:26 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:27 Memory: optional claim of request 9: granted
+18:52:27 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:28 Memory: optional claim of request 9: granted
+18:52:28 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:29 Memory: optional claim of request 9: granted
+18:52:29 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:30 Memory: optional claim of request 9: granted
+18:52:31 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:31 Memory: optional claim of request 9: granted
+18:52:32 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:33 Memory: optional claim of request 9: granted
+18:52:34 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:34 Memory: optional claim of request 9: granted
+18:52:35 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:35 Memory: optional claim of request 9: granted
+18:52:36 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:36 Memory: optional claim of request 9: granted
+18:52:37 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:38 Memory: optional claim of request 9: granted
+18:52:39 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:40 Memory: optional claim of request 9: granted
+18:52:41 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:42 Memory: optional claim of request 9: granted
+18:52:43 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:44 Memory: optional claim of request 9: granted
+18:52:45 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+18:52:45 Memory: host claim needs 0.4 MiB: met, took cache 86.2 (86.2 MiB now, 0.0 later)
+18:52:45 Memory: growth paused; waiting=0; suspended=0
+18:52:46 Memory: optional claim of request 9: granted
+18:52:46 Memory: growth available; resource wait cleared
+18:52:53 Done · request 9 · input 123 · cached 0 · output 18,209 · TTFT 0.3s · 139.1 tok/s · 3.4 tok/cycle
+18:52:54 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+18:52:54 Stopping · releasing engine resources

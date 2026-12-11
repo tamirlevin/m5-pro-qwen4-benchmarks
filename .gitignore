@@ -1,0 +1,7 @@
+# New measurements are local until they have been reviewed for publication.
+/runs/
+__pycache__/
+.DS_Store
+*.gguf
+*.safetensors
+.env

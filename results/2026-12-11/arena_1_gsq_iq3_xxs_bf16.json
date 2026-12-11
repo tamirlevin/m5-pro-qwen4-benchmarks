@@ -1,0 +1,174 @@
+{
+  "label": "1_gsq_iq3_xxs_bf16",
+  "model": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS",
+  "swap_start_mb": 2675.69,
+  "sweeps": [
+    {
+      "target_depth": 2048,
+      "prompt_tokens": 1987,
+      "completion_tokens": 439,
+      "prefill_tok_s": 1979.1,
+      "decode_tok_s": 125.6,
+      "wall_s": 4.5,
+      "needle_3of3": true
+    },
+    {
+      "target_depth": 49152,
+      "prompt_tokens": 49045,
+      "completion_tokens": 512,
+      "prefill_tok_s": 2135.6,
+      "decode_tok_s": 122.9,
+      "wall_s": 27.15,
+      "needle_3of3": true
+    },
+    {
+      "target_depth": 98304,
+      "prompt_tokens": 98211,
+      "completion_tokens": 512,
+      "prefill_tok_s": 2039.6,
+      "decode_tok_s": 136.2,
+      "wall_s": 51.96,
+      "needle_3of3": true
+    }
+  ],
+  "agent_tasks": {
+    "Task_A_RateLimiter": {
+      "tool_ok": true,
+      "unit_test_passed": true,
+      "mid_thought_stops": 0,
+      "decode_tok_s": [
+        116.8,
+        156.6
+      ]
+    },
+    "Task_B_FrameDecoder": {
+      "tool_ok": true,
+      "unit_test_passed": true,
+      "mid_thought_stops": 0,
+      "decode_tok_s": [
+        102.5,
+        164.7
+      ]
+    }
+  },
+  "xhigh_stress": {
+    "finish_reason": "stop",
+    "completion_tokens": 18209,
+    "reasoning_tokens": 15847,
+    "decode_tok_s": 139.1,
+    "rederivation_pivots": 0,
+    "mid_thought_stop": false,
+    "wall_s": 131.2
+  },
+  "warm_96k_followup": {
+    "wall_s": 1.13,
+    "decode_tok_s": 146.3452620385761,
+    "cache_n": 98176
+  },
+  "swap_end_mb": 2651.69,
+  "swap_delta_mb": -24.0,
+  "status_memory_plan": {
+    "valid": true,
+    "maximum_context_tokens": 753649,
+    "device": {
+      "device_name": "Apple M5 Pro",
+      "macos_version": "27.2.1",
+      "apple_gpu_family": 10,
+      "gpu_core_count": 16,
+      "physical_memory_bytes": 25769803776,
+      "recommended_max_working_set_bytes": 19069665280,
+      "max_buffer_length_bytes": 14302248960,
+      "max_threadgroup_memory_bytes": 32768,
+      "max_threadgroup_width": 1024,
+      "has_unified_memory": true
+    },
+    "model": {
+      "model_name": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS",
+      "maximum_context_tokens": 1048576,
+      "attention_layers": 10,
+      "kv_heads": 2,
+      "head_dimension": 256,
+      "kv_page_tokens": 32,
+      "kv_format": "int8",
+      "kv_elements_per_scale": 256,
+      "kv_page_bytes": 353280,
+      "state_format": "fp32",
+      "memory": {
+        "target_weights_bytes": 12889122064,
+        "draft_weights_bytes": 406208512,
+        "vision_weights_bytes": 0,
+        "lane_state_bytes": 141950976,
+        "shared_prefill_bytes": 1322188800,
+        "shared_decode_bytes": 132956160,
+        "page_table_bytes": 540672,
+        "window_table_bytes": 0,
+        "pipeline_reserve_bytes": 268435456,
+        "runtime_overhead_reserve_bytes": 536870912,
+        "streamed_table_bytes": 624721920,
+        "ane_ffn_bytes": 0,
+        "state_staging_bytes": 20709376
+      }
+    },
+    "budget": {
+      "physical_memory_bytes": 25769803776,
+      "recommended_working_set_bytes": 19069665280,
+      "configured_memory_limit_bytes": 0,
+      "working_set_margin_bytes": 1073741824,
+      "hard_budget_bytes": 17995923456,
+      "target_weights_bytes": 12889122064,
+      "draft_weights_bytes": 406208512,
+      "vision_weights_bytes": 0,
+      "maximum_batch_width": 1,
+      "default_lanes_context_tokens": 0,
+      "lane_state_bytes": 141950976,
+      "shared_prefill_bytes": 1322188800,
+      "shared_decode_bytes": 132956160,
+      "pipeline_reserve_bytes": 268435456,
+      "runtime_overhead_reserve_bytes": 536870912,
+      "streamed_table_bytes": 624721920,
+      "ane_ffn_bytes": 0,
+      "state_staging_bytes": 20709376,
+      "host_held_back_bytes": 0,
+      "fixed_runtime_bytes": 16201213200,
+      "dynamic_budget_bytes": 1794710256,
+      "cached_states_bytes": 0,
+      "kv_page_tokens": 32,
+      "kv_page_bytes": 353280,
+      "kv_extent_pages": 256,
+      "kv_smallest_extent_pages": 256,
+      "kv_extent_bytes": 90439680,
+      "kv_capacity_pages": 4608,
+      "kv_capacity_bytes": 1627914240,
+      "kv_capacity_tokens": 147456,
+      "kv_index_page_bytes": 20480,
+      "concurrent_requests": 1,
+      "more_requests_context_tokens": 0,
+      "more_requests_bytes": 0,
+      "kv_spill": {
+        "dense_pages": 64,
+        "window_pages": 64,
+        "group_pages": 256,
+        "slot_bytes": 360448,
+        "lane_slots": 8192,
+        "hot_floor_bytes": 511180800,
+        "hot_target_bytes": 511180800,
+        "hot_limit_bytes": 511180800,
+        "staging_buffers": 2,
+        "staging_bytes": 306708480,
+        "index_runway_bytes": 10485760,
+        "floor_tokens": 131072,
+        "floor_bytes": 830805303
+      },
+      "context_bounds": {
+        "window": 1048576,
+        "resident": 147441,
+        "spilled": 753649,
+        "disk": 1048576,
+        "bound": "memory"
+      },
+      "minimum_dynamic_bytes": 233119744,
+      "minimum_required_bytes": 16434332944,
+      "deficit_bytes": 0
+    }
+  }
+}
