@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Inside Qwen4 · M5 Pro field notes</title>
+<title>The AI inside my Mac · M5 Pro field notes</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#faf8f3;color:#302e29;font:16px/1.55 system-ui,sans-serif}
@@ -48,20 +48,57 @@ details{border-bottom:1px solid #d7d2c7;padding:16px 0}
 summary{cursor:pointer;font-weight:550}
 details p,pre{margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 footer{margin-top:22px;overflow-wrap:anywhere}
-@media(max-width:840px){article{grid-template-columns:1fr}figure{padding:8px}aside{padding:20px}nav button{padding:7px}main{margin:14px auto}}
+[hidden]{display:none!important}
+.lead{font:clamp(21px,2.4vw,29px)/1.35 Georgia,serif;max-width:50ch}
+.panel{padding:clamp(16px,3vw,36px);background:#fffdf8;border:1px solid #d7d2c7;border-radius:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.panel h2{margin-top:0}
+.bar{height:20px;border-radius:5px;background:#eae6dc;margin:6px 0 15px;overflow:hidden;display:flex}
+.bar i{background:#bf603e;transition:width .4s}
+.bar i+i{background:#618574}
+.demo{margin-top:14px}
+.demo button,.panel button{margin:3px 4px 3px 0}
+.demo p{margin:12px 0}
+#draft span{display:inline-block;background:#efe9df;padding:5px 10px;border-radius:5px;margin:3px}
+#draft .yes{background:#dbe9de}
+#draft .no{text-decoration:line-through;background:#f8dfce}
+#bars{display:flex;height:135px;align-items:end;margin-top:18px}
+#bars button{flex:1;min-width:0;background:#779585;border:none;border-radius:3px 3px 0 0;padding:0;margin:0 1px;min-height:6px}
+#bars button[aria-pressed=true]{background:#ae492a;outline:2px solid #ae492a}
+input{width:100%;accent-color:#a54528}
+output{display:block;margin:12px 0;font-variant-numeric:tabular-nums}
+#journey{margin:16px 0;justify-content:space-between}
+nav button{padding:8px 10px}
+@media(max-width:840px){article,.split{grid-template-columns:1fr}figure{padding:12px}aside{padding:20px}nav button{padding:7px}main{margin:14px auto}}
 </style>
 <main>
 <header><b>✳ &nbsp; LOCAL AI / FIELD NOTES</b><span>APPLE M5 PRO &nbsp; · &nbsp; DEC 2026</span></header>
-<h1>56.5 GB of weights.<br><em>24 GiB of memory.</em></h1>
-<p>Could a laptop add budgets, charts and CSV export to an expense ledger with the internet disconnected? We tried it on an M5 Pro. Before Qwen4 could write a line of code, we had a puzzle: its two files were more than twice the size of the Mac’s memory.</p>
-<p>Follow three questions: <b>What has to fit?</b> How does the model answer quickly? And who actually changes the files? Choose <b>Next</b> to follow the story, or pick any box to look closer.</p>
+<h1>The AI <em>inside my Mac</em></h1>
+<p class="lead">Could a laptop extend an expense ledger with budgets, charts and CSV export while disconnected from the internet?</p>
 <nav aria-label="Diagram views"></nav>
+<section class="panel split" id="intro">
+<div><h2>56.5 GB of weights.<br><em>24 GiB of memory.</em></h2>
+<p>Imagine opening your laptop halfway through a flight. You have the source code and a list of changes. Your usual AI assistant is somewhere on the other side of a dead Wi-Fi connection.</p>
+<p>We tried the offline version of that problem on an M5 Pro. We had already downloaded Qwen4, a model with 35 billion learned numbers. Its two files were more than twice the size of the Mac’s working memory.</p>
+<p>How much actually needs to fit? And once the model can answer, how does it change a real application?</p></div>
+<div><small>THE TWO MODEL FILES · 56.50 GB</small>
+<div class="bar"><i style="width:27.5%"></i><i style="width:72.5%"></i></div>
+<p><b>15.54 GB</b> main weights + 40.96 GB lookup table</p>
+<small>THE ENTIRE MAC · 24 GiB ≈ 25.77 GB</small>
+<div class="bar"><i style="width:45.61%"></i></div>
+<p>Think of the drive as a filing cabinet and memory as a desk. The cabinet can hold the whole project. The desk only needs the pages you’re using.</p>
+<small>Start with the people and software behind the task, or jump to chapter 06 for the recorded run.</small></div>
+</section>
+<section class="panel split" id="cast" hidden>
+<div><h2>Who does what?</h2><p>You ask for a budget feature. OpenCode organises the job, Splash runs Qwen4, and Qwen4 suggests what to do next. Select a name to follow the handoffs.</p><div id="people"></div></div>
+<div aria-live="polite"><small id="role"></small><strong id="who"></strong><p id="what"></p><details><summary>Under the hood</summary><p id="how"></p></details></div>
+</section>
 <article>
 <figure>
 <div id="chapter"></div>
 <svg viewBox="0 0 580 400" aria-label="Interactive local architecture"></svg>
 <figcaption>Terracotta marks your selection. Green shows what connects to it.</figcaption>
-<p id="note"></p>
+<details open><summary>Under the hood</summary><p id="note"></p></details>
 </figure>
 <aside aria-live="polite">
 <div class="count"></div><h2></h2><p id="copy"></p>
@@ -69,6 +106,44 @@ footer{margin-top:22px;overflow-wrap:anywhere}
 <div class="controls"><button id="play">▶ Play</button><button id="prev" aria-label="Previous step">←</button><button id="next">Next →</button></div>
 </aside>
 </article>
+<section class="panel demo" hidden id="memory">
+<small>TRY IT · ILLUSTRATIVE MEMORY COMPARISON</small>
+<h2>What belongs on the desk?</h2>
+<button id="whole">Load both files</button><button id="parts">Stream what’s needed</button>
+<div class="bar"><i id="used"></i></div><output id="budget"></output>
+<details><summary>How to read this comparison</summary><p>The full bar represents 24 GiB. The two caches in the startup plan use 9,165 MiB for expert slots and 595 MiB for table rows. These are only two allocations. The remaining space also has to serve other weights, conversation state, the operating system and other apps.</p></details>
+</section>
+<section class="panel demo" hidden id="guess">
+<small>TRY IT · INVENTED EXAMPLE, NOT A MODEL TRANSCRIPT</small>
+<h2>“The capital of Australia is …”</h2>
+<div id="draft"></div><output id="verdict"></output>
+<button id="check">Check the draft</button><button id="again">Try the other draft</button>
+<p>Here each tile represents a possible token. Real words can split into several tokens. The server’s cumulative draft acceptance was <b>64.29%</b>, including work outside the ledger session.</p>
+</section>
+<section class="panel demo" hidden id="exchange">
+<small>TRY IT · ILLUSTRATIVE EXCHANGE</small><h2>“Add monthly budgets.”</h2>
+<output id="line"></output><button id="advance">Next exchange →</button>
+</section>
+<section id="run" class="panel" hidden>
+<small>12 DECEMBER 2026 · RECORDED SESSION · 14 MIN 58 S</small>
+<h2>One instruction, 41 replies</h2>
+<p>Only the last reply ended the conversation. The other 40 asked OpenCode to act. Look at reply 5: more than three minutes of streaming, most of its tokens spent on reasoning. Compare it with reply 2.</p>
+<div id="bars"></div>
+<input type="range" min="1" max="41" value="5" aria-label="Explore recorded reply" id="scrub">
+<small>01 → 41 · REPLY ORDER · HEIGHT = STREAM DURATION (LOG SCALE)</small>
+<output id="reading" aria-live="polite"></output>
+<button data-r="2">Short reply · 2</button><button data-r="5">Longest stream · 5</button><button data-r="18">Longest wait · 18</button><button data-r="41">Final answer · 41</button>
+<details><summary>What happened between replies?</summary><p>OpenCode recorded 61 completed tool actions and one edit error. It condensed the history after replies 8 and 38. The two summaries count toward elapsed time but not the 83,250 output and reasoning tokens. The chart shows time streaming each reply, not the gaps between them. The records do not identify individual edits in this chart.</p></details>
+<h2>So, did it work?</h2>
+<p>Yes, with a qualification. The Mac extended an existing ledger offline. Independent checks confirmed that a filtered CSV could be exported and read back, and that overspending was calculated correctly. They also turned up four defects.</p>
+<p>The machine could do the work without a cloud model during this extension. The result still needed a human to decide whether it was ready to use.</p>
+</section>
+<div class="controls" id="journey"><button id="back">← Previous chapter</button><button id="forward"></button></div>
+<details><summary>Glossary · the labels on the diagram</summary>
+<p><b>GGUF</b> is a file format for storing model data and information about how to read it. <b>IQ3_XXS</b> describes a compact encoding of the main weights; <b>BF16</b> is the 16-bit number format used for the lookup table.</p>
+<p><b>Token</b> means a chunk of text. <b>Context</b> is the information available to the model in a request. <b>Prefill</b> processes that input; <b>decode</b> produces new tokens.</p>
+<p><b>Cache</b> means keeping something handy for reuse. The expert and row caches hold model data. The <b>KV cache</b> holds calculations from the conversation. <b>Compaction</b> shortens the conversation itself.</p>
+</details>
 <details><summary>Start this setup offline</summary>
 <p>With Splash, OpenCode and the matching target, tokenizer and draft already installed, run this in Terminal:</p>
 <pre>splash serve --offline \
@@ -81,6 +156,7 @@ footer{margin-top:22px;overflow-wrap:anywhere}
 <p>December 12 · The offline extension continued an earlier ledger project. The operator reported no internet. OpenCode recorded 41 local responses, two local compactions and no new advisor or web calls. No network trace was captured. Independent checks passed 42 Python tests and eight JavaScript checks; four more defects were reproduced.</p>
 </details>
 <details><summary>Explore the original sources · online</summary>
+<p>Start with <a href="https://github.com/incoai/splash">Splash</a> and <a href="https://opencode.ai/">OpenCode</a>. For the engineering behind them, see <a href="https://inco.ai/blog/splash/">how Splash works</a>, <a href="https://inco.ai/blog/dflash2/">speculative decoding</a> and <a href="https://developer.apple.com/metal/">Apple Metal</a>.</p>
 <p>See the <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab model card</a> for the compression variants, the <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 weights</a> for the draft model, and the <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md">Splash 1.8.0 server guide</a> for memory and cache settings.</p>
 <p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. Only these links need internet access.</p></details>
 <footer>m5-pro-qwen4-benchmarks · Recorded data, illustrative playback<br>
@@ -141,6 +217,141 @@ const views=[
 ]
 // The tool request travels down the right column, then results return on the left.
 const $=s=>document.querySelector(s)
+const cast=[
+ ['OpenCode','The project manager','It keeps the conversation, asks the model what to do and runs permitted actions. If a test fails, it can send the failure back for another attempt.','This is the agent harness. It supplies tool descriptions, interprets structured calls and manages conversation history.'],
+ ['Splash','The engine','Downloading a musical score doesn’t play the music. Splash reads the model files and does the calculations that turn a question into an answer.','The Apple silicon runtime plans memory, schedules requests and exposes a local API. This run used version 1.8.0.'],
+ ['Qwen4','The writer','It reads the task and proposes text or an action. It cannot open the ledger on its own.','The 35B-A3B model routes each token to a subset of its weights. The selected IQ3_XXS version passed both coding fixtures in the comparison.'],
+ ['DFlash2','The drafting assistant','It suggests several pieces of text ahead of time. Qwen4 checks them before they reach OpenCode.','Splash pairs the target model with a separately trained 0.79 GB speculative draft.'],
+ ['M5 Pro','The machinery','The CPU coordinates work. The GPU can do many similar calculations at once, which helps when processing billions of numbers.','This Mac has 16 GPU cores and 24 GiB of unified memory.'],
+ ['Metal','The route to the GPU','Apple gives programs a way to tell the graphics processor exactly which calculations to perform. Splash uses it to run the maths behind each word.','Splash ships precompiled Metal kernels: small GPU programs tailored to model operations.'],
+ ['SSD','The filing cabinet','The solid-state drive keeps the files even when the Mac is off. It holds far more than the working desk.','The model files stay on local storage. Temporary conversation cache files are separate and can be discarded.'],
+ ['Unified memory','The shared desk','The CPU and GPU can reach the same working space. Every open app also needs some of that space.','The 24 GiB is a shared physical pool, not 24 GiB each for CPU and GPU.'],
+ ['Hugging Face','The library','This is where the model and its helper came from before going offline. The library doesn’t have to be open once the books are on your shelf.','Splash resolves the model selection and matching draft. With the files installed, --offline skips the remote check.']
+]
+cast.forEach(([name,role,what,how],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ $('#people').append(b)
+ b.onclick=()=>{
+  for(const option of $('#people').children)option.setAttribute('aria-pressed',option===b)
+  $('#role').textContent=role.toUpperCase()
+  $('#who').textContent=name
+  $('#what').textContent=what
+  $('#how').textContent=how
+ }
+ if(!i)b.click()
+})
+function memory(stream){
+ $('#parts').setAttribute('aria-pressed',stream)
+ $('#whole').setAttribute('aria-pressed',!stream)
+ $('#used').style.width=stream?'39.71%':'100%'
+ $('#used').style.background=stream?'#618574':'#bf603e'
+ $('#budget').textContent=stream?'9.53 GiB for two caches · about 40% of memory. Other allocations still need room.':'52.62 GiB of files on a 24 GiB desk. Even with nothing else running, that’s about 28.62 GiB too much.'
+}
+$('#parts').onclick=()=>memory(true)
+$('#whole').onclick=()=>memory(false)
+memory(false)
+let good=false
+function draft(checked){
+ $('#draft').replaceChildren()
+ const words=good?['Canberra',',','in','the','ACT']:['Sydney','and','it','is']
+ words.forEach(word=>{
+  const tile=document.createElement('span')
+  tile.textContent=word
+  if(checked)tile.className=good?'yes':'no'
+  $('#draft').append(tile)
+ })
+ $('#verdict').textContent=!checked?'DFlash2 proposes a continuation. What will Qwen4 keep?':good?'All five pieces match in this example. One check moves the reply forward several steps.':'Qwen4 chooses “Canberra” instead. The rest of this draft depended on “Sydney”, so it falls away too.'
+ $('#check').disabled=checked
+}
+$('#check').onclick=()=>draft(true)
+$('#again').onclick=()=>{good=!good;draft(false)}
+draft(false)
+const dialogue=['You: “Add monthly budgets.”','Qwen4 → OpenCode: “Read the ledger’s database code.”','OpenCode → Qwen4: “Here are the tables and columns.”','Qwen4 → OpenCode: “Add a budget table and a migration for existing ledgers.”','OpenCode: Applies the permitted edit and runs the tests.','OpenCode → Qwen4: “A test failed for a month with no spending.”','Qwen4 → OpenCode: “Treat missing spending as zero and rerun the test.”','OpenCode → You: “The test passes. Here’s what changed.”']
+let turn=0
+function exchange(){
+ $('#line').textContent=`${turn+1} / ${dialogue.length} · ${dialogue[turn]}`
+ $('#advance').textContent=turn===7?'Replay ↺':'Next exchange →'
+}
+$('#advance').onclick=()=>{turn=(turn+1)%dialogue.length;exchange()}
+exchange()
+// Embedded from results/2026-12-12/responses.csv so file:// needs no fetch.
+const csv=`1,8,3207,1391,1013,28576,120,51,tool-calls
+2,4791,572,273,609,29568,57,0,tool-calls
+3,5654,2906,814,5921,30144,87,20,tool-calls
+4,9393,4686,688,9229,36032,85,19,tool-calls
+5,14784,1277,196567,2327,45248,245,21253,tool-calls
+6,212662,11304,53548,21577,47552,7515,1077,tool-calls
+7,287733,5358,22499,8623,69120,4008,101,tool-calls
+8,323447,2194,4021,4145,77728,225,309,tool-calls
+9,337490,6941,2727,14352,8096,302,0,tool-calls
+10,347235,776,3496,1297,22432,516,0,tool-calls
+11,356205,5422,39049,10975,23712,4470,0,tool-calls
+12,400820,2321,7794,4569,34656,1195,0,tool-calls
+13,410974,695,10378,1242,39200,1832,0,tool-calls
+14,422086,974,17637,1880,40416,1956,0,tool-calls
+15,440753,1015,38414,2002,42272,6792,34,tool-calls
+16,480237,3462,21575,6866,44256,3853,46,tool-calls
+17,505357,2027,13885,3939,51104,1720,455,tool-calls
+18,521314,27320,3134,2231,55008,46,393,tool-calls
+19,552030,616,4126,958,57216,508,178,tool-calls
+20,556818,521,20036,738,58144,43,2334,tool-calls
+21,577591,1328,44796,2438,58848,7289,36,tool-calls
+22,634763,3756,12996,7354,61280,291,1148,tool-calls
+23,670507,815,5323,1506,68608,502,274,tool-calls
+24,687064,640,1123,963,70080,128,38,tool-calls
+25,700586,274,2097,224,71008,163,103,tool-calls
+26,709237,283,459,321,71200,63,9,tool-calls
+27,718321,449,4020,486,71488,87,402,tool-calls
+28,731062,667,25420,1076,71968,783,2329,tool-calls
+29,775126,1635,4639,3171,73024,765,26,tool-calls
+30,796640,1067,8770,865,76160,1300,44,tool-calls
+31,827577,854,3397,1452,76992,145,263,tool-calls
+32,831880,388,1663,442,78432,118,87,tool-calls
+33,842218,277,2043,272,78848,206,84,tool-calls
+34,845689,300,1653,352,79104,220,34,tool-calls
+35,847737,497,2600,620,79424,326,56,tool-calls
+36,850920,426,2261,526,80032,340,69,tool-calls
+37,853733,524,1600,682,80544,61,118,tool-calls
+38,855873,575,10846,826,81216,1453,42,tool-calls
+39,867339,12648,775,25911,8096,30,46,tool-calls
+40,880776,1363,5767,2459,33984,220,504,tool-calls
+41,887944,847,9542,1528,36416,529,674,stop`
+const records=csv.split('\n').map(line=>line.split(','))
+const longest=Math.max(...records.map(row=>+row[3]))
+function reply(n){
+ const [,start,wait,stream,input,cache,out,reason,finish]=records[n-1]
+ $('#scrub').value=n
+ Array.from($('#bars').children).forEach((bar,i)=>bar.setAttribute('aria-pressed',i===n-1))
+ const seconds=ms=>(ms/1000).toFixed(3)
+ $('#reading').textContent=`Reply ${n} · ${seconds(start)} s into the run · ${finish==='stop'?'final answer':'requested tools'}. Wait for first token: ${seconds(wait)} s. Streaming: ${seconds(stream)} s. ${out} output + ${reason} reasoning tokens. ${cache} of ${+cache + +input} input tokens reused.`
+}
+records.forEach(([n,,,ms])=>{
+ const b=document.createElement('button')
+ b.style.height=100*Math.log1p(ms/1000)/Math.log1p(longest/1000)+'%'
+ b.title=`Reply ${n} · ${ms/1000} s`
+ b.setAttribute('aria-label',b.title)
+ b.onclick=()=>reply(+n)
+ $('#bars').append(b)
+})
+$('#scrub').oninput=e=>reply(+e.target.value)
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reply(+b.dataset.r))
+reply(5)
+const titles=['The challenge','Meet the cast','Making it fit','Making it fast','Getting work done','The real run']
+let chapter=0
+function openChapter(n,i=0){
+ chapter=n
+ for(const [selector,visible] of Object.entries({'#intro':n===0,'#cast':n===1,article:n>=2&&n<=4,'#memory':n===2,'#guess':n===3,'#exchange':n===4,'#run':n===5})){
+  $(selector).hidden=!visible
+ }
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
+ $('#back').hidden=!n
+ $('#forward').textContent=n===5?'Start again ↺':titles[n+1]+' →'
+ select(Math.max(0,Math.min(2,n-2)),i)
+ if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()
+}
+$('#back').onclick=()=>openChapter(chapter-1)
+$('#forward').onclick=()=>openChapter((chapter+1)%6)
 let view=0,step=0,timer
 function draw(){
  const [,nodes,edges]=views[view],item=nodes[step]
@@ -160,31 +371,30 @@ function draw(){
  g.onclick=()=>select(view,i)
  g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(view,i);document.querySelectorAll('g')[i].focus()}}
  })
- document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',view===i))
  $('#chapter').textContent=chapters[view]
  $('#note').textContent=notes[view][step]
- $('.count').textContent=`CHAPTER ${view+1} / 3 · STEP ${step+1} / 5`
- $('#next').textContent=step!==4?'Next →':view===2?'Restart ↺':view===0?'Generation →':'Agent loop →'
+ $('.count').textContent=`CHAPTER ${view+3} / 6 · STEP ${step+1} / 5`
+ $('#next').textContent=step!==4?'Next →':'Next chapter →'
  ;['h2','#copy','strong','small'].forEach((s,i)=>$(s).textContent=item[i+2])
  $('#play').textContent=timer?'Ⅱ Pause':'▶ Play'
  $('svg').classList.toggle('playing',!!timer)
 }
 function select(v,i){clearInterval(timer);timer=null;view=v;step=i;draw()}
-views.forEach(([title],i)=>{
- const b=document.createElement('button');b.textContent=title;b.onclick=()=>select(i,0);$('nav').append(b)
+titles.forEach((title,i)=>{
+ const b=document.createElement('button');b.textContent=`0${i+1}  ${title}`;b.onclick=()=>openChapter(i);$('nav').append(b)
 })
 function advance(delta){
- const n=(view*5+step+delta+15)%15
- view=Math.floor(n/5);step=n%5;draw()
+ if(step+delta<0||step+delta>4)return openChapter(chapter+delta,delta<0?4:0)
+ select(view,step+delta)
 }
-$('#prev').onclick=()=>{select(view,step);advance(-1)}
-$('#next').onclick=()=>{select(view,step);advance(1)}
+$('#prev').onclick=()=>advance(-1)
+$('#next').onclick=()=>advance(1)
 $('#play').onclick=()=>{
  if(timer)return select(view,step)
- if(view===2&&step===4)select(0,0)
- timer=setInterval(()=>view===2&&step===4?select(view,step):advance(1),20000)
+ if(step===4)step=0
+ timer=setInterval(()=>{if(++step===4)return select(view,step);draw()},20000)
  draw()
 }
-draw()
+openChapter(0)
 </script>
 </html>
