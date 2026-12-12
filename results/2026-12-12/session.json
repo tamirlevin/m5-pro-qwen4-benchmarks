@@ -1,0 +1,76 @@
+{
+  "source": "OpenCode session_message and session_part; local extension phase only",
+  "session_version_field": "2.4.3",
+  "model": {
+    "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS",
+    "providerID": "splash",
+    "variant": "default"
+  },
+  "start": "2026-12-12T15:29:13.311+11:00",
+  "idle": "2026-12-12T15:44:11.654+11:00",
+  "wall_ms": 898343,
+  "child_sessions_started": 0,
+  "private_record_checks": {
+    "assistant_responses_by_provider": {"splash": 41},
+    "compactions_by_provider": {"splash": 2},
+    "shell_invocations_containing_curl": 4,
+    "literal_http_urls_in_those_invocations": {"loopback": 17, "other": 0},
+    "network_traffic_captured": false
+  },
+  "tool_status": {
+    "edit": {
+      "completed": 18,
+      "error": 1
+    },
+    "grep": {
+      "completed": 3
+    },
+    "read": {
+      "completed": 15
+    },
+    "shell": {
+      "completed": 15
+    },
+    "todowrite": {
+      "completed": 2
+    },
+    "write": {
+      "completed": 8
+    }
+  },
+  "compactions_excluded_from_response_totals": [
+    {
+      "after_response": 8,
+      "tokens": {
+        "input": 726,
+        "output": 1374,
+        "reasoning": 0,
+        "cache": {
+          "read": 47552,
+          "write": 0
+        }
+      }
+    },
+    {
+      "after_response": 38,
+      "tokens": {
+        "input": 721,
+        "output": 2175,
+        "reasoning": 939,
+        "cache": {
+          "read": 51104,
+          "write": 0
+        }
+      }
+    }
+  ],
+  "responses": 41,
+  "response_totals": {
+    "input_tokens": 157967,
+    "cache_read_tokens": 2247232,
+    "output_tokens": 50594,
+    "reasoning_tokens": 32656,
+    "stream_ms": 613842,
+    "ttft_ms": 113207
+  }
+}

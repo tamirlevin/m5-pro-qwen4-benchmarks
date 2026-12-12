@@ -1,0 +1,53 @@
+{
+  "scope": "Splash /status after the build; cumulative counters include other work; gauges at capture only",
+  "captured": "2026-12-12T16:12:53+11:00",
+  "splash_version": "1.8.0",
+  "device": {
+    "device_name": "Apple M5 Pro",
+    "macos_version": "27.2.1",
+    "gpu_core_count": 16,
+    "physical_memory_bytes": 25769803776
+  },
+  "model": {
+    "model_name": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS",
+    "kv_format": "int8"
+  },
+  "context_tokens": 131072,
+  "requests": {
+    "submitted": 107,
+    "completed": 106,
+    "cancelled": 1,
+    "timed_out": 0,
+    "failed": 0
+  },
+  "metrics": {
+    "ttft_ms": {
+      "p50": 766.568333,
+      "p95": 12619.92892,
+      "samples": 106
+    },
+    "prefill_input_tokens": 312331,
+    "prefill_wall_ms": 163375.1912,
+    "prefill_tokens_per_second": 1911.740685,
+    "decode_output_tokens": 170656,
+    "decode_wall_ms": 1246497.567,
+    "decode_tokens_per_second": 136.90841,
+    "draft_acceptance_rate": 0.6428953649,
+    "capacity_failures": 0,
+    "metal_failures": 0
+  },
+  "cache": {
+    "reused_tokens": 4346272,
+    "prompt_tokens": 4658603,
+    "token_hit_rate": 0.9329560815
+  },
+  "streamed_experts": {
+    "resident": 0,
+    "experts": 10240
+  },
+  "expert_decode_hit_rate": 0.9735145641,
+  "peak_engine_bytes": 16032202752,
+  "restarts": 0,
+  "thermal_state": "nominal",
+  "memory_pressure": "normal"
+}
