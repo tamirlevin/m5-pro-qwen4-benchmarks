@@ -12,6 +12,8 @@ This is a selection for one laptop and one workload, based on a single pass per 
 
 **[First offline coding session · December 12](results/2026-12-12/)** — IQ3_XXS extended an existing application in 14m 58s. OpenCode recorded 41 local assistant responses, two local compactions and no new advisor session. The field report separates per-response timings from server-wide statistics.
 
+**[Next experiments on 24 GiB](EXPERIMENTS.md)** — candidate models, inference engines, memory constraints and checks before benchmarking.
+
 ## Four-quant benchmark · December 11
 
 December 11, 2026. Apple M5 Pro, 16 GPU cores, 24 GiB physical unified memory, macOS 27.2.1, Splash 1.8.0. All four entries are quantizations of the same Qwen4-35B-A3B model, run **one at a time** with the same Inco DFlash2 draft. Settings: text only, INT8 KV, 128K **served** context, one request lane, `--strict-thinking`, automatic expert/PLE memory, automatic session-scoped SSD cache. Persistent caching **across server restarts was off**. The warm request reused the prefix within one running server.

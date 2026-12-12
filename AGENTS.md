@@ -1,5 +1,7 @@
 # Continue from a fresh checkout
 
+For candidate selection, read [EXPERIMENTS.md](EXPERIMENTS.md) alongside the README. The proposed tests are not completed results or authorization to run them.
+
 1. Read `README.md` for the decision, exact commands, local cache map and measured limitations. Run `git status --short --branch` and note the commit before changing anything.
 2. Run `python3 summary.py`. The source of truth for measurements is `results/2026-12-11/arena_*.json`, not a screenshot or a chat recap. Join each scorecard to its `splash_server_<label>.log` for TTFT, output lengths and expert residency. `weights.json` identifies the six distinct target shards and one draft by digest.
 3. Current decision: **try IQ3_XXS for coding**. UD-IQ2_M is the speed alternative, UD-Q4_K_M the four-bit control. The four completed runs are Splash text-only GGUF results. No operational deployment, cross-engine ranking, peak process memory measurement or graded stress-test answer is part of this baseline.
