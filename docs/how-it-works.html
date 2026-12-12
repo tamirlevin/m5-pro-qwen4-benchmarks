@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Inside Qwen4 · M5 Pro field notes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:#302e29;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1110px,92%);margin:32px auto}
+header,nav,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,small,footer,.count{font:12px/1.6 ui-monospace,monospace;color:#666157}
+header{justify-content:space-between;border-bottom:1px solid #cec9be;padding-bottom:14px;letter-spacing:.08em}
+b{color:#a54528}
+h1,h2,strong{font:normal clamp(38px,5vw,66px)/1.07 Georgia,serif;letter-spacing:-.04em}
+h1{margin:36px 0 14px}em{color:#ae492a}
+p{max-width:72ch;margin:0 0 20px;color:#565249}
+button{font:inherit;color:inherit;background:transparent;border:1px solid #cec9be;border-radius:9px;cursor:pointer;padding:8px 14px}
+button:hover{background:#ede8de}
+nav{margin:28px 0 16px;gap:6px}
+nav button{font-size:15px;border-color:transparent}
+[aria-pressed=true],#play{background:#34332e;color:white}
+article{display:grid;grid-template-columns:1.7fr 1fr;border:1px solid #d7d2c7;border-radius:18px;overflow:hidden;background:#fffdf8}
+figure{margin:0;padding:24px;background:radial-gradient(#ded9ce 0.7px,transparent 1px) 0 0/15px 15px,#f4f1e9;align-self:stretch}
+#chapter{font:24px/1.25 Georgia,serif;color:#34332e;margin:0 0 12px}
+#note{border-left:2px solid #bc5934;padding-left:14px;margin:20px 0 0;font-size:15px}
+a{color:#934323;text-underline-offset:3px}
+aside{padding:32px;display:flex;flex-direction:column}
+h2{font-size:34px;margin:20px 0 14px}
+strong{font-size:32px;display:block;color:#a54528;margin-top:10px}
+.controls{margin-top:auto;padding-top:26px;gap:6px}
+.count{letter-spacing:.08em}
+svg{display:block;width:100%;margin:auto}
+g{cursor:pointer}
+rect{fill:#fffdf8;stroke:#c8c2b7;stroke-width:1.4}
+text{font:22px Georgia,serif;fill:#35332d;text-anchor:middle}
+.sub{font:14px system-ui;fill:#57534b}
+.active rect{fill:#f8dfce;stroke:#bc5934;stroke-width:2}
+.support rect{fill:#dfebe2;stroke:#638173}
+g:hover rect,g:focus rect{stroke:#302e29;stroke-width:3}
+path{stroke:#878479;fill:none;stroke-width:2}
+.flow{stroke:#b34a26;stroke-width:3;stroke-dasharray:8 6}
+.playing .flow{animation:move .7s linear infinite}
+@keyframes move{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:reduce){.playing .flow{animation:none}}
+figcaption{font-size:13px;text-align:center;color:#625e56}
+details{border-bottom:1px solid #d7d2c7;padding:16px 0}
+summary{cursor:pointer;font-weight:550}
+details p,pre{margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+footer{margin-top:22px;overflow-wrap:anywhere}
+@media(max-width:840px){article{grid-template-columns:1fr}figure{padding:8px}aside{padding:20px}nav button{padding:7px}main{margin:14px auto}}
+</style>
+<main>
+<header><b>✳ &nbsp; LOCAL AI / FIELD NOTES</b><span>APPLE M5 PRO &nbsp; · &nbsp; DEC 2026</span></header>
+<h1>56.5 GB of weights.<br><em>24 GiB of memory.</em></h1>
+<p>Could a laptop add budgets, charts and CSV export to an expense ledger with the internet disconnected? We tried it on an M5 Pro. Before Qwen4 could write a line of code, we had a puzzle: its two files were more than twice the size of the Mac’s memory.</p>
+<p>Follow three questions: <b>What has to fit?</b> How does the model answer quickly? And who actually changes the files? Choose <b>Next</b> to follow the story, or pick any box to look closer.</p>
+<nav aria-label="Diagram views"></nav>
+<article>
+<figure>
+<div id="chapter"></div>
+<svg viewBox="0 0 580 400" aria-label="Interactive local architecture"></svg>
+<figcaption>Terracotta marks your selection. Green shows what connects to it.</figcaption>
+<p id="note"></p>
+</figure>
+<aside aria-live="polite">
+<div class="count"></div><h2></h2><p id="copy"></p>
+<strong></strong><small></small>
+<div class="controls"><button id="play">▶ Play</button><button id="prev" aria-label="Previous step">←</button><button id="next">Next →</button></div>
+</aside>
+</article>
+<details><summary>Start this setup offline</summary>
+<p>With Splash, OpenCode and the matching target, tokenizer and draft already installed, run this in Terminal:</p>
+<pre>splash serve --offline \
+  --model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \
+  --language-only --kv-format int8 --max-context 128K \
+  --max-concurrent-requests 1 --strict-thinking</pre>
+<p>After Ready, run <code>splash opencode</code> in another terminal and confirm the provider is <code>splash</code>. The API uses 127.0.0.1:8000. The offline flag skips the model hub check. It does not block networking by tools or other providers. Disconnect external networking for an isolated run.</p></details>
+<details><summary>What the measurements mean</summary>
+<p>December 11 · Splash 1.8.0, 16 GPU cores. IQ3_XXS passed both coding fixtures in one comparison. The faster UD-IQ2_M failed one. Storage uses decimal GB; memory uses binary GiB and MiB. Cache sizes describe the startup plan, not peak usage. Persistent prefix caching was off.</p>
+<p>December 12 · The offline extension continued an earlier ledger project. The operator reported no internet. OpenCode recorded 41 local responses, two local compactions and no new advisor or web calls. No network trace was captured. Independent checks passed 42 Python tests and eight JavaScript checks; four more defects were reproduced.</p>
+</details>
+<details><summary>Explore the original sources · online</summary>
+<p>See the <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab model card</a> for the compression variants, the <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 weights</a> for the draft model, and the <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md">Splash 1.8.0 server guide</a> for memory and cache settings.</p>
+<p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. Only these links need internet access.</p></details>
+<footer>m5-pro-qwen4-benchmarks · Recorded data, illustrative playback<br>
+results/2026-12-11/{weights.json, splash_server_1_gsq_iq3_xxs_bf16.log}<br>
+results/2026-12-12/{session.json, responses.csv}</footer>
+</main>
+<script>
+const chapters=[
+ 'What has to fit in memory at once?',
+ 'Why can the second answer start so much sooner?',
+ 'How does a reply become a change to the ledger?'
+]
+const notes=[
+ [
+ 'IQ3_XXS is the name of a compact, roughly three-bit encoding. The XXS suffix distinguishes it from larger variants such as IQ3_S. It describes how numbers are stored, not how many the model has.',
+ 'BF16 means bfloat16. Each number takes 16 bits, or two bytes. The IQ3_XXS label on the download does not mean every number in both files uses three bits.',
+ 'An expert is a group of weights trained as part of the model. A router selects a few groups for each piece of text. This design is called a mixture of experts.',
+ 'A cache keeps a small, reusable selection close at hand. Think of copying the relevant pages of a reference book onto your desk while the book stays on the shelf.',
+ '35B denotes roughly 35 billion parameters. A3B means about three billion are active per token. That helps explain the small working set. Next, what happens when the agent sends a long conversation?'
+ ],
+ [
+ 'A token is a piece of text, sometimes just punctuation or part of a word. Processing the prompt before answering is called prefill. Here we use the December 11 benchmark to isolate that cost.',
+ 'KV stands for keys and values, numbers that help the model attend to earlier tokens. INT8 stores them as eight-bit integers. Reusing that state saves work even when the next question is different.',
+ 'DFlash2 is a second, smaller model. It drafts possible next tokens for Qwen4 to check. This division of labour is called speculative decoding.',
+ 'A cycle is one round of proposing and checking tokens. The average can exceed one because the target can accept several guesses together.',
+ 'Decode speed measures how quickly tokens arrive once generation starts. The ledger needed more than fast text: someone had to read the project, make edits and run tests. That was OpenCode’s job.'
+ ],
+ [
+ 'The December 12 run continued an existing project. An earlier session had help from a cloud advisor. The measurements here cover only the offline extension.',
+ '127.0.0.1 is the Mac’s address for itself, called loopback. The request uses HTTP just like a web request, but its destination is on the same machine.',
+ 'A tool call is a structured request. For example, Qwen4 can ask to read a file by name. OpenCode checks permissions, reads the file and returns its contents.',
+ 'Compaction replaces older conversation history with a shorter summary. Unlike caching, it changes what the model reads. Both summaries in this run were generated locally.',
+ 'The Mac could do the work offline because Splash loaded only what Qwen4 needed, reused earlier computation and handed actions to OpenCode. Correctness still required a separate check.'
+ ]
+]
+const views=[
+['01  Memory',[
+['IQ3_XXS','15.54 GB · SSD','Shrink the numbers','Weights are numbers a model learns during training. Quantization stores approximations using fewer bits. That shrinks Qwen4’s main file to 15.54 GB. So where are the other 41 GB?','3.25 bits','on average per backbone weight'],
+['BF16 table','40.96 GB · SSD','Leave the table on disk','The larger file is a lookup table. Its rows contain embeddings: lists of numbers that represent pieces of text for the model’s layers. Splash, the software running Qwen4, can read individual rows from the Mac’s solid-state drive.','40.96 GB','of the 56.50 GB target'],
+['Expert slots','Shared memory','Keep useful experts close','Splash reserves slots in unified memory for frequently needed experts. Slot capacity tells us how many fit, not how often a token triggers a disk read.','7,406 / 10,240','slots at startup · 9,165 MiB'],
+['Row cache','Shared memory','Read just the rows','A small cache holds rows from the enormous BF16 table. This is why the file size on disk looks so different from the memory needed to use it.','595 MiB','for 2,097,152 rows'],
+['Qwen4-35B-A3B','M5 Pro · 16 GPU cores','Bring the pieces together','The GPU uses the selected experts and embedding rows in memory shared with the CPU. The draft model, conversation state, operating system and other apps also need space.','24 GiB','physical unified memory']
+],[[0,2],[1,3],[2,4],[3,4]]],
+['02  Generation',[
+['Prompt','Text + tool definitions','The first read takes time','An agent may send pages of code along with a short question. In a controlled test, Splash had to process 98,211 tokens from scratch. Imagine paying that cost again after every edit.','48.2 seconds','until the first token · cold request'],
+['KV cache','INT8 · reusable state','Keep the part that matches','We appended a follow-up question. Splash could reuse work for the first 98,176 tokens. The server started answering in less than half a second.','383 ms','until the first token · follow-up'],
+['DFlash2','Draft model','Write ahead','Caching helps Qwen4 start. How does it keep going quickly? Instead of waiting for the full model to generate each new token individually, Splash asks a small helper to propose several at once.','0.79 GB','additional draft weights'],
+['Qwen4','Target model','Check the guesses','The target evaluates draft candidates together. Accepting several in one cycle can reduce the number of GPU passes needed to generate a reply.','3.4 tokens','per cycle · cold 98K request'],
+['Response stream','Text or tool requests','Send the reply back','Splash streams generated tokens over loopback. Decode speed measures generation after processing the prompt; it does not include the time OpenCode spends running tools.','136.2 tok/s','cold 98K request · 512 output tokens']
+],[[0,1],[0,2],[1,3],[2,3],[3,4]]],
+['03  Agent loop',[
+['OpenCode','Task + conversation','Give the agent a task','The user asked OpenCode to extend an expense ledger. OpenCode assembled the instructions, history and tool definitions for the local model.','14 min 58 s','elapsed · Dec 12 extension'],
+['Splash','127.0.0.1:8000','Stay on the Mac','OpenCode sends the request to Splash over loopback. Qwen4 generates a reply, often asking for a tool. The model itself does not edit files.','41 responses','all attributed to Splash'],
+['Local tools','Read · edit · shell','Act on a request','OpenCode checks permissions and runs tools against the local project. A single reply may ask for several actions.','62 calls','61 completed · 1 edit error'],
+['Tool results','Files · test output','Feed evidence back','OpenCode adds the results to the next prompt. Repeated prefixes make caching valuable. Two local compactions shortened the history during this run.','93.43%','of summed response input read from cache'],
+['Final answer','OpenCode → user','Back to the ledger','After 40 replies requesting tools, the 41st delivered the answer. A separate check confirmed a filtered CSV round trip and an overspend calculation. It also uncovered four defects.','14 min 58 s','from the request to the end of the run']
+],[[0,1],[1,2],[2,3],[3,0],[0,4]]]
+]
+// The tool request travels down the right column, then results return on the left.
+const $=s=>document.querySelector(s)
+let view=0,step=0,timer
+function draw(){
+ const [,nodes,edges]=views[view],item=nodes[step]
+ const pos=[[148,61],[432,61],[148,193],[432,193],[290,337]]
+ if(view===2)[pos[2],pos[3]]=[pos[3],pos[2]]
+ let related=new Set()
+ $('svg').innerHTML=`<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#837669"/></marker></defs>`+
+ edges.map(([a,b])=>{
+ const [x,y]=pos[a],[u,v]=pos[b],hot=b===step||a===step
+ if(hot)related.add(a===step?b:a)
+ const d=y===v?`M${x+Math.sign(u-x)*121} ${y} H${u-Math.sign(u-x)*121}`:
+ b===4&&view===2?'M27 61 H9 V337 H169':
+ `M${x} ${y+Math.sign(v-y)*43} V${(y+v)/2} H${u+(b===4?(x<u?-70:70):0)} V${v-Math.sign(v-y)*43}`
+ return `<path class="${hot?'flow':''}" d="${d}" marker-end="url(#tip)"/>`
+ }).join('')+nodes.map(([name,sub],i)=>`<g tabindex="0" role="button" aria-label="${name}" class="${step===i?'active':related.has(i)?'support':''}" transform="translate(${pos[i]})"><rect x="-121" y="-43" width="242" height="86" rx="13"/><text y="-4">${name}</text><text y="21" class="sub">${sub}</text></g>`).join('')
+ document.querySelectorAll('g').forEach((g,i)=>{
+ g.onclick=()=>select(view,i)
+ g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(view,i);document.querySelectorAll('g')[i].focus()}}
+ })
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',view===i))
+ $('#chapter').textContent=chapters[view]
+ $('#note').textContent=notes[view][step]
+ $('.count').textContent=`CHAPTER ${view+1} / 3 · STEP ${step+1} / 5`
+ $('#next').textContent=step!==4?'Next →':view===2?'Restart ↺':view===0?'Generation →':'Agent loop →'
+ ;['h2','#copy','strong','small'].forEach((s,i)=>$(s).textContent=item[i+2])
+ $('#play').textContent=timer?'Ⅱ Pause':'▶ Play'
+ $('svg').classList.toggle('playing',!!timer)
+}
+function select(v,i){clearInterval(timer);timer=null;view=v;step=i;draw()}
+views.forEach(([title],i)=>{
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>select(i,0);$('nav').append(b)
+})
+function advance(delta){
+ const n=(view*5+step+delta+15)%15
+ view=Math.floor(n/5);step=n%5;draw()
+}
+$('#prev').onclick=()=>{select(view,step);advance(-1)}
+$('#next').onclick=()=>{select(view,step);advance(1)}
+$('#play').onclick=()=>{
+ if(timer)return select(view,step)
+ if(view===2&&step===4)select(0,0)
+ timer=setInterval(()=>view===2&&step===4?select(view,step):advance(1),20000)
+ draw()
+}
+draw()
+</script>
+</html>
