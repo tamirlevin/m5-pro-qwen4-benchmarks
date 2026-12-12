@@ -1,6 +1,10 @@
 # Qwen4 coding-agent benchmarks on a 24 GB M5 Pro
 
-**[The AI inside my Mac](docs/how-it-works.html)** — follow the model from disk to a coding agent, then explore the timings of all 41 replies. Download the raw HTML and open it in a browser. The entire guide works offline without Splash or the model installed.
+**[Explore the interactive guide: The AI inside my Mac →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)**
+
+Follow the model from disk to a coding agent, then explore the timings of all 41 replies.
+
+**Offline:** Open the [HTML file](docs/how-it-works.html), select **Download raw file**, then open it in a browser. No Splash installation or model download required.
 
 **Start with `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS` in Splash.** On this Mac it passed both coding fixtures, decoded at **136.2 tokens/s with 98,211 input tokens**, and returned an answer on the high-effort stress prompt before the output limit. Unsloth `UD-IQ2_M` was faster at that depth (143.6 tokens/s) but failed the frame-decoder fixture. `UD-Q4_K_M` is a useful higher-precision reference: it passed both fixtures but decoded at 80.7 tokens/s at the same depth.
 
