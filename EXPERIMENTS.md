@@ -145,6 +145,20 @@ python3 context_lab.py --case missing --sizes 1200 --seed 41 --modes bridge --ou
 
 Both approaches returned the correct duration and both IDs in all three pairs. Bridge also correctly withheld the duration and schedule while citing the decision in both missing cases. The original packet omitted the required schedule twice; Qwen returned null both times, an honest answer about the packet but wrong for the archive. A negative answer should therefore trigger a broader search before concluding the source does not exist. Three pairs do not establish a typical speedup; the earlier ~65× used a different archive.
 
+### Does Bridge beat a second SQLite search?
+
+13 December 2026, same M5 Pro, Python with SQLite 3.55.0. Run `python3 search_audit.py` with [FTS5](https://www.sqlite.org/fts5.html#the_bm25_function) enabled. No model required. [Code](search_audit.py) uses the implicit generator from `2a2bf18`, seeds 200–224, 25 archives at each of 64 / 1,200 / 2,600 / 3,400 records. Success means **both source IDs in at most eight results**.
+
+| Same 100 base archives under three conditions | BM25 | BM25 + second search | Bridge |
+|---|---:|---:|---:|
+| Original | 6 | 100 | 100 |
+| Eight extra copies of the unapproved draft with revision numbers | 5 | 100 | 100 |
+| Same extra drafts, reshuffled | 3 | 100 | 100 |
+
+All one-pass hits came from the smallest archives. FTS5 indexes bodies only, searches unique question terms with OR, and breaks rank ties by insertion order. The second search keeps four direct hits, queries their alphabetic terms absent from the question, then fills unused slots from the original ranking. Bridge instead scores overlap with individual hits. Neither uses the answer key for selection.
+
+The simpler expansion matched Bridge here. The useful step appears to be searching again with terms found in the first results. These are paired variants, not 300 independent projects. Repeating a proposal that lacks region and service does not test competing schedule revisions, determining authority, or whether a model will accept repeated claims. Next compare on different templates and public multi-hop questions with conflicting versions, measuring latency and answer quality separately.
+
 ## Comparison protocol
 
 1. Keep the [historical runner](run_all_benchmarks.sh) and results intact. Use a new protocol for other model families or engines. Pin model, draft, runtime and harness revisions. Record flags, template, sampling, actual token counts and fallback behaviour.
