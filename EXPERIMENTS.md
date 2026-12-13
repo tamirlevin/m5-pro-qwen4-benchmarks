@@ -103,7 +103,30 @@ Two distinct questions: (1) Can [Splash 1.8.0](https://github.com/incoai/splash/
 * **Budget before context.** On the 24 GiB M5 Pro, Splash 1.8.0 rejected `--max-memory 10G --max-context 128K` with a planner ceiling of 73,713 tokens for the selected Qwen configuration. That is a startup constraint, not a measured useful window. Omit the context override for a discovery run. The cap applies to Metal, not the whole process. Track pressure and swap alongside other apps; separate everyday multitasking from quiet-machine runs. Do not infer which app caused pressure from a system-wide reading.
 * **Fixed two-pass adapter.** [Pinned T2](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B/tree/1574631bdf25566d969a65292cc41234da4228c8/mlx/default_t2) adds ~24 MB on disk but repeats layers 12–27, making 56 applications instead of 40. [Splash stores separate state per pass](https://github.com/incoai/splash/blob/1.8.0/docs/models.md#loop-adapters). Compare accuracy, memory and latency to the same capped base. This is not [Rapid-MLX adaptive looping](https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B-4bit-MLX), whose 34.12 GB package is deferred.
 * **TableFree Q3_K_XL.** [The distilled derivative](https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF/tree/e78fb7302488b2a59c42cf4c7eb87b8208b61230) removes the lookup table; stock [Splash 1.8.0](https://github.com/incoai/splash/blob/1.8.0/runtime/model/Qwen4Exp.cpp#L119) and [1.8.1](https://github.com/incoai/splash/blob/1.8.1/runtime/model/Qwen4Exp.cpp#L119) require it. Try llama.cpp separately, short context first. The 15.52 GB file is a disk saving, not a 41 GB RAM saving. The publisher’s BF16 TriviaQA drop (80.2% to 57.3%) motivates testing closed-book knowledge separately from retrieval. Do not transfer RTX 4090 throughput to this Mac.
-* **Runtime upgrades.** Hold off on replacing 1.8.0. Test [1.8.1](https://github.com/incoai/splash/releases/tag/1.8.1) independently with identical weights. Its headline speed gain used MLX on a 36 GB M5 Max.
+* **Runtime upgrades.** Keep 1.8.0 for now. The small local improvement below is for GGUF; the [1.8.1 release](https://github.com/incoai/splash/releases/tag/1.8.1) headline speed gain used MLX on a 36 GB M5 Max.
+
+### Splash 1.8.0 versus 1.8.1 · December 13
+
+M5 Pro 24 GiB, fresh servers in order 1.8.0 → 1.8.1 → 1.8.1 → 1.8.0. Homebrew 1.8.0 and the standalone 1.8.1 macOS arm64 release (`2589261feaeb32d6b50e64ae95ca90ea1c9f4e4d`), same IQ3_XXS selection and DFlash2 draft. Splash regenerated GGUF metadata when switching versions. Add `--offline --max-memory 11G --port 8001` to the README’s 128K serving command. With `context_lab.py` at `25e1d7a`, run the following in order with a fresh output path per call and run:
+
+```sh
+python3 context_lab.py --port 8001 --sizes 64 --seed 17 --modes packet full --out runs/linked.jsonl
+python3 context_lab.py --port 8001 --sizes 1200 --seed 41 --case implicit --modes bridge full --out runs/implicit.jsonl
+python3 context_lab.py --port 8001 --sizes 1200 --seed 41 --case missing --modes bridge --out runs/missing.jsonl
+```
+
+| Mean request time, two runs each | 1.8.0 | 1.8.1 |
+|---|---:|---:|
+| Linked packet | 2.97 s | 2.87 s |
+| Linked full | 3.98 s | 4.00 s |
+| Implicit Bridge | 2.61 s | 2.20 s |
+| Implicit full (45,165 input tokens) | 44.94 s | 43.78 s |
+| Missing schedule | 7.59 s | 6.89 s |
+| Sum per five requests | 62.09 s | 59.73 s |
+
+[All 20 responses](results/2026-12-13/splash-versions.csv) passed strict grading; zero cached input. All 123 two-second samples showed normal pressure and nominal thermals, with sampled engine peaks ~9.24 GiB for both. Request wall time excludes retrieval, token counting and startup. Loading-to-ready log intervals were roughly 6, 34, 5 and 5 seconds in run order. The cause of the 34-second outlier is unknown. A low-priority CPU retrieval audit overlapped part of the experiment.
+
+1.8.1 took 3.8% less request time overall, with 1,291 vs 1,309 generated tokens despite greedy low effort. Two repeats on the same questions are insufficient to claim a reliable speedup or better coding performance. Keep the installed runtime pending a matched coding comparison.
 
 ### TableFree short trial · December 13
 
