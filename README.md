@@ -4,6 +4,8 @@
 
 Follow the model from disk to a coding agent, then explore the timings of all 41 replies.
 
+**[Start with the document search demo →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html#evidence)** Compare four recorded answers to one question. Can you tell whether a source is missing or the search simply missed it? Uses fictional records and runs entirely in your browser.
+
 **Offline:** Open the [HTML file](docs/how-it-works.html), select **Download raw file**, then open it in a browser. No Splash installation or model download required.
 
 **Start with `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS` in Splash.** On this Mac it passed both coding fixtures, decoded at **136.2 tokens/s with 98,211 input tokens**, and returned an answer on the high-effort stress prompt before the output limit. Unsloth `UD-IQ2_M` was faster at that depth (143.6 tokens/s) but failed the frame-decoder fixture. `UD-Q4_K_M` is a useful higher-precision reference: it passed both fixtures but decoded at 80.7 tokens/s at the same depth.

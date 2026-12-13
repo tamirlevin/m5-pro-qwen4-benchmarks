@@ -69,13 +69,24 @@ input{width:100%;accent-color:#a54528}
 output{display:block;margin:12px 0;font-variant-numeric:tabular-nums}
 #journey{margin:16px 0;justify-content:space-between}
 nav button{padding:8px 10px}
+#evidence .split{align-items:start;margin:20px 0}
+#evidence .result{background:#e8efe9;border-radius:12px;padding:20px}
+#evidence .result[data-missing=true]{background:#f8eadf}
+#evidence .result p:last-child{margin-bottom:0}
+#evidence h3{margin:0 0 8px;font:24px Georgia,serif}
+#evidence .slip{border-left:3px solid #afac9f;padding-left:12px;margin-bottom:14px}
+#evidence .slip:last-child{border-color:#a54528}
+#evidence .bar{height:12px}
+#evidence .bar i{background:#47715f}
+#evidence .bar i:first-child{transition:none}
+#evidence button[aria-pressed=true]:hover,nav button[aria-pressed=true]:hover{background:#34332e}
 @media(max-width:840px){article,.split{grid-template-columns:1fr}figure{padding:12px}aside{padding:20px}nav button{padding:7px}main{margin:14px auto}}
 </style>
 <main>
 <header><b>✳ &nbsp; LOCAL AI / FIELD NOTES</b><span>APPLE M5 PRO &nbsp; · &nbsp; DEC 2026</span></header>
 <h1>The AI <em>inside my Mac</em></h1>
-<p class="lead">Could a laptop extend an expense ledger with budgets, charts and CSV export while disconnected from the internet?</p>
-<nav aria-label="Diagram views"></nav>
+<p class="lead">Can a laptop change an application offline? Can it find the right decision in 1,200 records? Try both stories with the same local AI model.</p>
+<nav aria-label="Chapters"></nav>
 <section class="panel split" id="intro">
 <div><h2>56.5 GB of weights.<br><em>24 GiB of memory.</em></h2>
 <p>Imagine opening your laptop halfway through a flight. You have the source code and a list of changes. Your usual AI assistant is somewhere on the other side of a dead Wi-Fi connection.</p>
@@ -87,7 +98,7 @@ nav button{padding:8px 10px}
 <small>THE ENTIRE MAC · 24 GiB ≈ 25.77 GB</small>
 <div class="bar"><i style="width:45.61%"></i></div>
 <p>Think of the drive as a filing cabinet and memory as a desk. The cabinet can hold the whole project. The desk only needs the pages you’re using.</p>
-<small>Start with the people and software behind the task, or jump to chapter 06 for the recorded run.</small></div>
+<small>Start with the people and software, or <a href="#evidence">try the document search in chapter 07</a>. No installation needed.</small></div>
 </section>
 <section class="panel split" id="cast" hidden>
 <div><h2>Who does what?</h2><p>You ask for a budget feature. OpenCode organises the job, Splash runs Qwen4, and Qwen4 suggests what to do next. Select a name to follow the handoffs.</p><div id="people"></div></div>
@@ -138,6 +149,41 @@ nav button{padding:8px 10px}
 <p>Yes, with a qualification. The Mac extended an existing ledger offline. Independent checks confirmed that a filtered CSV could be exported and read back, and that overspending was calculated correctly. They also turned up four defects.</p>
 <p>The machine could do the work without a cloud model during this extension. The result still needed a human to decide whether it was ready to use.</p>
 </section>
+<section id="evidence" class="panel" hidden>
+<small>13 DECEMBER 2026 · RECORDED ANSWERS · FICTIONAL RECORDS</small>
+<h2>How long should we keep the records?</h2>
+<p>You’re reviewing project Kestrel-713. The old rule says 120 days. A newer proposal says 15. What’s actually approved?</p>
+<p>The <b>harness</b> is the software around the model. Here it decides which records Qwen4 reads. Choose what to send and see how the answer changes. This page replays a test; it doesn’t run a model or access your files.</p>
+<div id="methods" role="group" aria-label="Evidence supplied to Qwen4">
+<button>First search</button><button>Follow the clues</button><button>Send everything</button><button>Remove the schedule</button>
+</div>
+<div class="split" aria-live="polite" aria-atomic="true">
+<div><h3>Evidence on the desk</h3>
+<small id="subset"></small>
+<div class="slip"><small>D505085 · 2025 APPROVED AMENDMENT</small><br>Replaces the 2024 rule. Apply the <b>Maple Point</b> schedule for <b>harbour surveys</b>.</div>
+<div class="slip" id="schedule"></div>
+<p id="searchNote"></p></div>
+<div class="result"><small>QWEN4 · ANSWER IN PLAIN ENGLISH</small>
+<strong id="days"></strong><p id="citation"></p>
+<small id="cost"></small><div class="bar"><i id="elapsed"></i></div>
+<small>TIME COMPARED WITH SENDING ALL 1,200 RECORDS</small>
+<p id="takeaway"></p></div>
+</div>
+<details open><summary>What should you ask before trusting an answer?</summary>
+<p><b>Which records did it see?</b> “Not found in these eight records” and “absent from the archive” can look identical. Broaden the search before reporting that evidence doesn’t exist.</p>
+<p><b>Does the source support the conclusion?</b> Check both the approved amendment and the matching schedule. A proposal isn’t approval. A second copy of a draft isn’t an independent source.</p>
+<p><b>Where did the information go?</b> A local model can work without the internet. Check separately where the surrounding tools send text and where they save extracted documents, indexes and logs.</p>
+</details>
+<details><summary>How the second search works</summary>
+<p>Our first search rewarded rare terms in the question and followed explicit document links. Here there was no link. Our second method, Bridge, kept four initial records and looked for other records sharing distinctive words with them. The project name never appears in the binding schedule. The place and service connect the two.</p>
+<p>Bridge and a second search using SQLite’s built-in BM25 ranking both found the two sources in 100 of 100 synthetic archives. That’s a retrieval check on one template, not 100 correct model answers. Different wording, competing revisions or conflicting testimony could be harder.</p>
+</details>
+<details><summary>What did we measure, and which model would we keep?</summary>
+<p>These are four responses from Qwen4 IQ3_XXS on Splash 1.8.0 with an 11G graphics memory budget. The first three use the same 1,200 records. The fourth replaces the schedule with an unrelated note. Times include selection and the model request, excluding the separate token count. No cached input was reported. Source excerpts and answers are shortened for clarity.</p>
+<p>In this example, 2.44 seconds versus 26.56 seconds is about 11 times faster. Selecting evidence changes what fits into a request, not the model’s capacity. For a comparison across every project, eight records might be a poor choice.</p>
+<p>We kept Qwen4 IQ3_XXS on Splash as the everyday choice for this Mac. It passed both coding exercises and handled the document task well. Another version, TableFree, needed much less disk space but took 102 seconds on the full archive. These were different software setups; the results don’t establish a universal winner.</p>
+</details>
+</section>
 <div class="controls" id="journey"><button id="back">← Previous chapter</button><button id="forward"></button></div>
 <details><summary>Glossary · the labels on the diagram</summary>
 <p><b>GGUF</b> is a file format for storing model data and information about how to read it. <b>IQ3_XXS</b> describes a compact encoding of the main weights; <b>BF16</b> is the 16-bit number format used for the lookup table.</p>
@@ -158,7 +204,7 @@ nav button{padding:8px 10px}
 <details><summary>Explore the original sources · online</summary>
 <p>Start with <a href="https://github.com/incoai/splash">Splash</a> and <a href="https://opencode.ai/">OpenCode</a>. For the engineering behind them, see <a href="https://inco.ai/blog/splash/">how Splash works</a>, <a href="https://inco.ai/blog/dflash2/">speculative decoding</a> and <a href="https://developer.apple.com/metal/">Apple Metal</a>.</p>
 <p>See the <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab model card</a> for the compression variants, the <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 weights</a> for the draft model, and the <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md">Splash 1.8.0 server guide</a> for memory and cache settings.</p>
-<p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. Only these links need internet access.</p></details>
+<p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. See <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/results/2026-12-13/bridge.csv">recorded answers (seed 41)</a> and the <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/EXPERIMENTS.md">search and model comparisons</a>. Only these external links need internet access.</p></details>
 <footer>m5-pro-qwen4-benchmarks · Recorded data, illustrative playback<br>
 results/2026-12-11/{weights.json, splash_server_1_gsq_iq3_xxs_bf16.log}<br>
 results/2026-12-12/{session.json, responses.csv}</footer>
@@ -337,21 +383,45 @@ records.forEach(([n,,,ms])=>{
 $('#scrub').oninput=e=>reply(+e.target.value)
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reply(+b.dataset.r))
 reply(5)
-const titles=['The challenge','Meet the cast','Making it fit','Making it fast','Getting work done','The real run']
+// Seed 41, results/2026-12-13/bridge.csv. Times include prompt preparation.
+const evidence=[
+ [8,362,5.857,3.3,false,'D155584 · Harbour surveys in district 7335: 114 days.','The service matches, but the location does not. The eight records omit the right schedule.','The model declined to guess. The answer was in the archive, but the search missed it.'],
+ [8,353,2.431,6.8,true,'D325567 · Harbour surveys in Maple Point: 89 days.','Bridge used words from the amendment to find the matching place and service.','Same model, same eight-record allowance. Changing which eight records it saw changed the answer.'],
+ [1200,45165,26.561,0.1,true,'D325567 · Harbour surveys in Maple Point: 89 days.','Qwen4 read every record, including the old rule, the proposal and the binding schedule.','The full archive gave the same supported answer as Bridge. Reading it took longer.'],
+ [8,357,6.114,9.1,false,'The binding schedule was removed from the archive for this test.','We repeated the Bridge search. Other schedules match the place or the service, but not both.','Here the answer really is missing. Compare this with the first search: the same reply has two different explanations.']
+]
+function showEvidence(i){
+ const [count,tokens,wall,ms,found,source,note,lesson]=evidence[i]
+ const seconds=wall+ms/1000
+ Array.from($('#methods').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('#subset').textContent=`EXCERPTS · ${count.toLocaleString('en-US')} OF 1,200 RECORDS SENT`
+ $('#schedule').textContent=source
+ $('#searchNote').textContent=note
+ $('#evidence .result').dataset.missing=!found
+ $('#days').textContent=found?'89 days':'Cannot establish duration'
+ $('#citation').textContent=found?'Amendment D505085 and schedule D325567.':'Amendment D505085 identified. No matching schedule supplied.'
+ $('#cost').textContent=`${seconds.toFixed(2)} s · ${tokens.toLocaleString('en-US')} input tokens`
+ $('#elapsed').style.width=100*seconds/(evidence[2][2]+evidence[2][3]/1000)+'%'
+ $('#takeaway').textContent=lesson
+}
+Array.from($('#methods').children).forEach((b,i)=>b.onclick=()=>showEvidence(i))
+showEvidence(0)
+const titles=['The challenge','Meet the cast','Making it fit','Making it fast','Getting work done','The real run','Finding evidence']
 let chapter=0
 function openChapter(n,i=0){
  chapter=n
- for(const [selector,visible] of Object.entries({'#intro':n===0,'#cast':n===1,article:n>=2&&n<=4,'#memory':n===2,'#guess':n===3,'#exchange':n===4,'#run':n===5})){
+ for(const [selector,visible] of Object.entries({'#intro':n===0,'#cast':n===1,article:n>=2&&n<=4,'#memory':n===2,'#guess':n===3,'#exchange':n===4,'#run':n===5,'#evidence':n===6})){
   $(selector).hidden=!visible
  }
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
  $('#back').hidden=!n
- $('#forward').textContent=n===5?'Start again ↺':titles[n+1]+' →'
+ $('#forward').textContent=n===titles.length-1?'Start again ↺':titles[n+1]+' →'
+ if((location.hash==='#evidence')!==(n===6))history.replaceState(null,'',n===6?'#evidence':location.href.split('#')[0])
  select(Math.max(0,Math.min(2,n-2)),i)
  if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()
 }
 $('#back').onclick=()=>openChapter(chapter-1)
-$('#forward').onclick=()=>openChapter((chapter+1)%6)
+$('#forward').onclick=()=>openChapter((chapter+1)%titles.length)
 let view=0,step=0,timer
 function draw(){
  const [,nodes,edges]=views[view],item=nodes[step]
@@ -373,9 +443,9 @@ function draw(){
  })
  $('#chapter').textContent=chapters[view]
  $('#note').textContent=notes[view][step]
- $('.count').textContent=`CHAPTER ${view+3} / 6 · STEP ${step+1} / 5`
+ $('.count').textContent=`CHAPTER ${view+3} / ${titles.length} · STEP ${step+1} / 5`
  $('#next').textContent=step!==4?'Next →':'Next chapter →'
- ;['h2','#copy','strong','small'].forEach((s,i)=>$(s).textContent=item[i+2])
+ ;['h2','#copy','strong','small'].forEach((s,i)=>$('aside '+s).textContent=item[i+2])
  $('#play').textContent=timer?'Ⅱ Pause':'▶ Play'
  $('svg').classList.toggle('playing',!!timer)
 }
@@ -395,6 +465,7 @@ $('#play').onclick=()=>{
  timer=setInterval(()=>{if(++step===4)return select(view,step);draw()},20000)
  draw()
 }
-openChapter(0)
+window.onhashchange=()=>{if(location.hash==='#evidence')openChapter(6);else if(chapter===6)openChapter(0)}
+openChapter(location.hash==='#evidence'?6:0)
 </script>
 </html>
