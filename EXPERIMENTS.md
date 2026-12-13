@@ -55,6 +55,20 @@ Repeated the paired review on the same frozen snapshot and 11G servers. Kept gre
 
 Both stopped normally. All 58 pressure samples were normal. Both now delivered parseable reports, versus neither in the preceding pair. A literal substring match is a weak check: a local reproduction contradicted at least one claim with an exact quote. Other probes reproduced some reported behaviours. Keep the sources, findings and answer key private. No defect recall or winner assigned. Next control: vary only schema enforcement, keeping instructions, effort, budget and input order fixed; score delivery separately from independently reproduced findings.
 
+### Inkling UD-Q4_K_M · December 13
+
+`unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` at `8078d149286eec7193795413b9e0643da6d11fa1` passed full verification with the same pinned Inkling draft. Same M5 Pro, Splash 1.8.0, 11G flags, scaled arena inputs and sampling as IQ3_S. Both served 66,385 tokens.
+
+| Actual input | IQ3_S decode | UD-Q4_K_M decode |
+|---:|---:|---:|
+| 1,135 | 56.8 tok/s | 15.0 tok/s |
+| 30,223 | 52.8 tok/s | 11.5 tok/s |
+| 60,535 | 46.5 tok/s | 11.5 tok/s |
+
+Q4 again spent 510 of 512 tokens reasoning on all three sweeps. The warm follow-up reused 61,024 tokens and took 21.43 s. Rate limiter passed. Frame decoder requested a second read instead of a patch; no submission to grade. Stress was cancelled at the 900 s client timeout after 12,329 output tokens, so the arena did not save a final scorecard. All 261 arena pressure samples were normal; sampled engine peak 10.23 GiB.
+
+The structured review above took 639.6 s with 51,022 input, 4,096 reasoning and 5,548 total generated tokens. Six parsed findings, five matching quotes. All six linked lookups that fit passed, with the same two full-archive skips. At 1,200 records, packet vs full request times were 21.428 vs 90.957 s. **Prefer IQ3_S of these two under this cap**: Q4 added substantial latency with no demonstrated retrieval gain. One sampled tool failure does not establish a general quality difference.
+
 ## 2 · Change the runtime and weights: TensorFold Qwen4
 
 [Ash Hart’s demonstration](https://x.com/ashxhart/status/2130990288357224771) reports ~250 tok/s prose, ~400 thinking and ~300+ code on an **M5 Ultra**, TFQ 4.60, with 262K context advertised. Installed memory and actual prompt depth are unconfirmed. The 16-stream aggregate is not single-agent throughput. [PR 7508](https://github.com/ashhart/TensorFold/pull/7508) documents separate single-stream tests configured for 8K, not a cold long-prompt comparison.
@@ -90,6 +104,21 @@ Two distinct questions: (1) Can [Splash 1.8.0](https://github.com/incoai/splash/
 * **Fixed two-pass adapter.** [Pinned T2](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B/tree/1574631bdf25566d969a65292cc41234da4228c8/mlx/default_t2) adds ~24 MB on disk but repeats layers 12–27, making 56 applications instead of 40. [Splash stores separate state per pass](https://github.com/incoai/splash/blob/1.8.0/docs/models.md#loop-adapters). Compare accuracy, memory and latency to the same capped base. This is not [Rapid-MLX adaptive looping](https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B-4bit-MLX), whose 34.12 GB package is deferred.
 * **TableFree Q3_K_XL.** [The distilled derivative](https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF/tree/e78fb7302488b2a59c42cf4c7eb87b8208b61230) removes the lookup table; stock [Splash 1.8.0](https://github.com/incoai/splash/blob/1.8.0/runtime/model/Qwen4Exp.cpp#L119) and [1.8.1](https://github.com/incoai/splash/blob/1.8.1/runtime/model/Qwen4Exp.cpp#L119) require it. Try llama.cpp separately, short context first. The 15.52 GB file is a disk saving, not a 41 GB RAM saving. The publisher’s BF16 TriviaQA drop (80.2% to 57.3%) motivates testing closed-book knowledge separately from retrieval. Do not transfer RTX 4090 throughput to this Mac.
 * **Runtime upgrades.** Hold off on replacing 1.8.0. Test [1.8.1](https://github.com/incoai/splash/releases/tag/1.8.1) independently with identical weights. Its headline speed gain used MLX on a 36 GB M5 Max.
+
+### TableFree short trial · December 13
+
+On the same Mac, [llama.cpp b13171](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) (`88405c1af`, macOS arm64) loaded the pinned TableFree `wolle-one-checkpoint-Q3_K_XL.gguf` above (SHA-256 `840186e806863f2d87a79c09ab6dba44976e35d8f3bc1677cb15e3a72d4b3be6`). Private driver: `llama-server --offline --no-webui --host 127.0.0.1 --port 8001 -m "$GGUF" --alias tablefree -c 4096 -np 1 --no-context-shift --reasoning-budget 512 --fit-target 4096`. Fit target is a free-memory margin, not a Splash 11G cap. Embedded template, greedy, 1,024 output ceiling, no draft. Synthetic prompts from `context_lab.py` at `c7127bb`, request time only.
+
+| Case / mode | Records / seed | Input / cached | Output | Wall | Decode tok/s |
+|---|---:|---:|---:|---:|---:|
+| Implicit / Bridge | 1,200 / 41 | 353 / 0 | 83 | 3.82 s | 33.0 |
+| Missing / Bridge | 1,200 / 41 | 357 / 13 | 333 | 10.68 s | 33.0 |
+| Linked / packet | 64 / 17 | 378 / 13 | 86 | 3.13 s | 33.9 |
+| Linked / full | 64 / 17 | 2,581 / 13 | 85 | 6.62 s | 36.3 |
+
+All four passed strict grading, including withholding an unsupported answer. Normal macOS pressure in 39/39 one-second samples. Desktop workload changed around this trial; no causal attribution. This establishes short-context compatibility, not closed-book knowledge retention or an engine ranking.
+
+**48K follow-up.** Fresh server, same flags except `-c 49152`. Same implicit archive (1,200 records, seed 41). Bridge first: 353 input (0 cached), 83 output, 34.7 tok/s, 3.87 s. Full: 45,165 input (13 cached), 305 output, 30.5 tok/s, 102.11 s. Both returned the right duration and both IDs. Normal pressure in 111/111 samples. The 26.4× request-time ratio excludes local selection and reflects different reply lengths too. The full input took longer than on incumbent Splash (27.907 s in the paired follow-up); the larger ratio is not a reason to switch models. Only one pair, different engines, reasoning controls and desktop load.
 
 ### Knowledge work: measure evidence per token
 
