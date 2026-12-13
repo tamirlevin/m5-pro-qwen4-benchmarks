@@ -20,18 +20,18 @@ def search(db, words, limit):
     ]
 
 
-def sqlite_packets(records, question):
+def sqlite_packets(records, question, limit=8):
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(key UNINDEXED, body)")
         db.executemany("INSERT INTO docs VALUES (?, ?)", records.items())
         words = terms(question)
-        hits = search(db, words, 8)
-        direct = hits[:4]
+        hits = search(db, words, limit)
+        direct = hits[: limit // 2]
         extra = set()
         for key in direct:
             extra.update(t for t in terms(records[key]) - words if t.isalpha())
-        expanded = search(db, extra, 12)
-        return hits, list(dict.fromkeys(direct + expanded + hits))[:8]
+        expanded = search(db, extra, limit + len(direct))
+        return hits, list(dict.fromkeys(direct + expanded + hits))[:limit]
 
 
 def audit(size, copies, shuffle):

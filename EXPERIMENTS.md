@@ -188,6 +188,27 @@ All one-pass hits came from the smallest archives. FTS5 indexes bodies only, sea
 
 The simpler expansion matched Bridge here. The useful step appears to be searching again with terms found in the first results. These are paired variants, not 300 independent projects. Repeating a proposal that lacks region and service does not test competing schedule revisions, determining authority, or whether a model will accept repeated claims. Next compare on different templates and public multi-hop questions with conflicting versions, measuring latency and answer quality separately.
 
+### Public retrieval check · HotpotQA · December 13
+
+**Use expanded SQLite BM25 as the next baseline.** On [HotpotQA](https://hotpotqa.github.io/) (Yang et al., EMNLP 2018), the synthetic tie disappeared. For each question, can the method retrieve **both** supporting Wikipedia titles from ten supplied passages? This is our retrieval diagnostic, not official answer accuracy, sentence-level supporting-fact scoring or full-Wikipedia search. No language model was involved.
+
+| Method | Up to 2 passages | Up to 4 passages |
+|---|---:|---:|
+| Original packet | 1,791 / 7,345 (24.4%) | 3,910 / 7,345 (53.2%) |
+| Bridge | 2,036 (27.7%) | 3,714 (50.6%) |
+| SQLite BM25 | 2,298 (31.3%) | 4,412 (60.1%) |
+| SQLite BM25 + second search | **3,012 (41.0%)** | **4,926 (67.1%)** |
+
+At four slots, expansion improved BM25 by 490 questions on the dataset’s “bridge” category (3,616 → 4,106 of 5,899) but only 24 on comparisons (796 → 820 of 1,446). The dataset label is unrelated to the name of our algorithm. Even the best method missed at least one required title on 2,419 questions. The next useful test is when to broaden a search rather than trusting a small packet.
+
+[Raw counts](results/2026-12-13/hotpot.csv) · [Driver](hotpot_audit.py) · [Dataset card and licence](https://huggingface.co/datasets/hotpotqa/hotpot_qa/tree/1908d6afbbead072334abe2965f91bd2709910ab). Distractor validation split, 7,405 rows. Exclude 60 without exactly ten distinct passages and two available supporting titles. Shuffle by question ID, index title plus text, and use only the question and candidates for retrieval. The expanded methods reserve half the slots for direct hits. Rebuild the in-memory index for each question. M5 Pro, Python 3.13.18, SQLite 3.54.1 with FTS5, DuckDB 2.0.1. The driver verifies the file digest. Download once; after the Python dependencies are cached the audit runs offline.
+
+```sh
+mkdir -p runs
+curl -fL https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet -o runs/hotpot-1908d6a.parquet
+uv run --no-project --python 3.13 --with duckdb==2.0.1 python hotpot_audit.py runs/hotpot-1908d6a.parquet
+```
+
 ## Comparison protocol
 
 1. Keep the [historical runner](run_all_benchmarks.sh) and results intact. Use a new protocol for other model families or engines. Pin model, draft, runtime and harness revisions. Record flags, template, sampling, actual token counts and fallback behaviour.

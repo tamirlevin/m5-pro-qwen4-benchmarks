@@ -26,6 +26,7 @@ This is a selection for one laptop and one workload, based on a single pass per 
 |---|---|
 | [Full archives vs selected records](EXPERIMENTS.md#first-multitasking-run--december-13) | [Linked results](results/2026-12-13/context.csv) · [Implicit and missing evidence](results/2026-12-13/bridge.csv) |
 | [SQLite vs Bridge](EXPERIMENTS.md#does-bridge-beat-a-second-sqlite-search) | Run `python3 retrieval_audit.py` and `python3 search_audit.py` offline, no model needed. The latter requires SQLite FTS5. |
+| [Public HotpotQA check](EXPERIMENTS.md#public-retrieval-check--hotpotqa--december-13) | On 7,345 questions, two-pass SQLite found both supporting titles in four slots **67.1%** of the time vs **50.6%** for Bridge. This measures retrieval, not answer accuracy. |
 | [Structured code reviews](EXPERIMENTS.md#harness-comparison-delivery-versus-correctness) | Both models delivered parseable reports after a prompt, budget and schema change. An exact source quote did not guarantee a correct finding. |
 
 These follow-ups vary the model, runtime, workload or memory settings. Compare them within each experiment, separately from the original four-quant benchmark below.

@@ -1,0 +1,5 @@
+limit,type,trials,bm25,expanded,packet,bridge
+2,bridge,5899,1939,2639,1565,1828
+2,comparison,1446,359,373,226,208
+4,bridge,5899,3616,4106,3290,3178
+4,comparison,1446,796,820,620,536

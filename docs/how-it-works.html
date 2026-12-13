@@ -174,6 +174,11 @@ nav button{padding:8px 10px}
 <p><b>Does the source support the conclusion?</b> Check both the approved amendment and the matching schedule. A proposal isn’t approval. A second copy of a draft isn’t an independent source.</p>
 <p><b>Where did the information go?</b> A local model can work without the internet. Check separately where the surrounding tools send text and where they save extracted documents, indexes and logs.</p>
 </details>
+<details open><summary>Does it work beyond this example?</summary>
+<p>On a public test called HotpotQA, each question came with ten Wikipedia passages. We gave the search software four slots. Could it find both sources needed to answer the question?</p>
+<p>Across 7,345 questions, Bridge found both sources <b>50.6%</b> of the time. SQLite’s standard search found both <b>60.1%</b> of the time. Using words from its first results to search again raised that to <b>67.1%</b>.</p>
+<p>We’d start with two-pass SQLite next time. Even then, about one question in three was missing evidence before the model saw anything. These scores measure search, not the quality of an AI answer.</p>
+</details>
 <details><summary>How the second search works</summary>
 <p>Our first search rewarded rare terms in the question and followed explicit document links. Here there was no link. Our second method, Bridge, kept four initial records and looked for other records sharing distinctive words with them. The project name never appears in the binding schedule. The place and service connect the two.</p>
 <p>Bridge and a second search using SQLite’s built-in BM25 ranking both found the two sources in 100 of 100 synthetic archives. That’s a retrieval check on one template, not 100 correct model answers. Different wording, competing revisions or conflicting testimony could be harder.</p>
@@ -206,6 +211,7 @@ nav button{padding:8px 10px}
 <p>See the <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab model card</a> for the compression variants, the <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 weights</a> for the draft model, and the <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md">Splash 1.8.0 server guide</a> for memory and cache settings.</p>
 <p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. See <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/results/2026-12-13/bridge.csv">recorded answers (seed 41)</a> and the <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/EXPERIMENTS.md">search and model comparisons</a>. Only these external links need internet access.</p></details>
 <footer>m5-pro-qwen4-benchmarks · Recorded data, illustrative playback<br>
+<a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/EXPERIMENTS.md#public-retrieval-check--hotpotqa--december-13">HotpotQA method and results · online</a><br>
 results/2026-12-11/{weights.json, splash_server_1_gsq_iq3_xxs_bf16.log}<br>
 results/2026-12-12/{session.json, responses.csv}</footer>
 </main>
