@@ -18,6 +18,10 @@ This is a selection for one laptop and one workload, based on a single pass per 
 
 ## What changed on December 13
 
+**[Can a text-only agent use a browser?](results/2026-12-13/#ai-signal)** Yes. On a public application, Qwen reproduced a historical failure and found a second bug: two different buttons sent the same request. A real browser confirmed the fix against mocked APIs. The agent used page structure and request data, not screenshot interpretation.
+
+**[Can the same Mac run vision?](results/2026-12-13/#vision-on-24-gib)** Yes, for six short synthetic probes including paired charts, overlap and an image-only PDF. All six passed. Keep text-only as the everyday default until we test long prompts and [visual review of HTML dashboards and editable PowerPoint decks](EXPERIMENTS.md#visual-production-and-quality-assurance).
+
 **Keep Qwen4 IQ3_XXS on Splash.** With an `11G` Metal budget and no context override, it answered a synthetic lookup correctly at **134,349 input tokens**. That is the largest input tested, not a recommended everyday window. The two-pass adapter reduced the available window to 65,521 tokens without improving accuracy on the shared cases. Inkling IQ3_S passed both coding fixtures; the larger Inkling Q4 was slower and requested another read instead of delivering one patch. TableFree Qwen4 ran on llama.cpp with a 15.52 GB model file but took longer on the paired full-archive lookup.
 
 **For narrow lookups, try a second search before sending the entire archive.** In one 3,400-record test without document links, Qwen4 got the duration and both source IDs right from either 127,672 tokens (75.61 s) or eight records selected by Bridge (356 tokens, 2.34 s including selection). Bridge finds related records using distinctive words from the first search. A second search using SQLite’s built-in BM25 matched Bridge on this synthetic template. Neither method has established an advantage on real collections.

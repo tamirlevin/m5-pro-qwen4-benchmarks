@@ -1,6 +1,29 @@
 # Next experiments on the 24 GiB M5 Pro
 
-Decision snapshot · 13 December 2026. **Keep Qwen4 IQ3_XXS on Splash. Prioritise useful context under everyday multitasking, then coding accuracy.** Compare Inkling, a capped Qwen profile, fixed two-pass Qwen and TableFree Q3 before larger stacks. Sections 2–3 are deferred feasibility notes, not recommendations to download. Recheck upstream revisions and support before running.
+Decision snapshot · 13 December 2026. **Keep Qwen4 IQ3_XXS on Splash 1.8.0, text-only for everyday use.** The capped Qwen, Inkling, fixed two-pass and TableFree trials are recorded below. Next: [visual production and quality assurance](#visual-production-and-quality-assurance), adaptive retrieval against expanded BM25 and matched coding trials. Sections 2–3 remain deferred. Recheck upstream revisions and support before running.
+
+## Visual production and quality assurance
+
+**Planned.** Does inspecting the rendered result help a local agent deliver clearer, more accurate work with fewer human corrections? [AI Signal and the first vision trial](results/2026-12-13/) establish two separate capabilities: operating a browser through text and answering simple questions about pixels. Neither establishes design judgement.
+
+1. **Verify the image path.** Send a new chart pair via OpenCode attachments and a browser screenshot with no DOM, filenames or text clues to the answer. Confirm the image reaches Splash and the answer changes with the pixels. Compare automatic-memory text and vision profiles with capped vision, one at a time. Increase actual prompt depth towards 100K only while pressure stays normal. Measure startup, switching time, text latency, image resolution, pressure, swap and thermal state before choosing always-on or on-demand vision.
+2. **Freeze the inputs.** Use a fictional consulting brief, source figures, an editable template and a style guide. Produce an offline HTML dashboard, ten-slide board deck, one-page executive summary and process diagram. Include clean controls and deliberately broken examples: clipped titles, unintended overlaps, low contrast, misleading chart scales, transposed figures and unsupported conclusions. Keep the defect key out of model inputs.
+3. **Render and inspect.** Use an existing browser automation tool at 390 and 1440 px; exercise interactions and keyboard navigation. Evaluate [PptxGenJS](https://github.com/gitbrent/PptxGenJS) or [python-pptx](https://python-pptx.readthedocs.io/) before building custom tooling. Render every slide locally, preferably in PowerPoint for Mac; label LibreOffice renders separately. Reopen and edit a headline, table and chart data to check native editability. Export images for review, never substitute them for the editable deck.
+
+| Review condition | Automated geometry and data checks supplied | Rendered pixels supplied |
+|---|---|---|
+| A · Text only | No | No |
+| B · Text plus checks | Yes | No |
+| C · Visual review | No | Yes |
+| D · Combined review | Yes | Yes |
+
+Start each condition from the **same saved first draft** in a fresh session. Hold model, effort, source material and revision budget fixed; alternate order across briefs. Give all arms the same editorial checklist. Allow up to two review → revise → render cycles. Save each version, including failed attempts. Run independent scoring on **all** final outputs, even when a condition received no automated feedback.
+
+* **Deterministic:** bounds, unintended collisions, clipping, font sizes, template compliance, chart data, arithmetic and offline operation.
+* **Visual:** blinded human comparison of hierarchy, balance, legibility and clarity. Record human repair minutes and whether the reviewer would present it as delivered.
+* **Editorial:** trace figures and recommendations to the source pack. A polished but materially incorrect or flattened deck fails.
+
+Report defects found, missed, falsely flagged, fixed and newly introduced, alongside time, tokens, retries and memory. Prefer the simplest workflow that reduces manual repair without compromising accuracy or editability. Keep synthetic examples and reproducible scripts public; exclude client documents, templates and session exports.
 
 ## What a challenger needs to beat
 

@@ -1,0 +1,11 @@
+profile,context,metal_budget,max_image_pixels,case,mode,prompt_tokens,completion_tokens,seconds,decode_tps,exact,reply
+vision,131072,12G,1048576,linked,packet,378,93,2.89,48.23,True,"{""days"": 38, ""decision"": ""D246676"", ""schedule"": ""D185840""}"
+vision,131072,12G,1048576,linked,full,2581,83,3.98,46.17,True,"{""days"": 38, ""decision"": ""D246676"", ""schedule"": ""D185840""}"
+vision,131072,12G,1048576,read,,745,47,2.554,46.86,True,"{""code"":""RX-9163""}"
+vision,131072,12G,1048576,chart-a,,748,58,3.045,37.46,True,"{""team"":""Birch""}"
+vision,131072,12G,1048576,chart-b,,748,57,2.834,41.91,True,"{""team"":""Cedar""}"
+vision,131072,12G,1048576,separate,,755,113,5.039,33.88,True,"{""overlap"":false}"
+vision,131072,12G,1048576,overlap,,755,119,3.814,51.97,True,"{""overlap"":true}"
+vision,131072,12G,1048576,pdf,,751,37,3.183,42.41,True,"{""units"":462}"
+text,131072,12G,,linked,packet,378,93,2.328,65.38,True,"{""days"": 38, ""decision"": ""D246676"", ""schedule"": ""D185840""}"
+text,131072,12G,,linked,full,2581,79,3.719,54.96,True,"{""days"": 38, ""decision"": ""D246676"", ""schedule"": ""D185840""}"
