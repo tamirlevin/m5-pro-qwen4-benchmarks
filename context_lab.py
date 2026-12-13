@@ -39,7 +39,35 @@ def packet(records, query, limit=8):
     return chosen
 
 
-def archive(n, seed):
+def bridge_packet(records, query, limit=8):
+    """Reserve half the packet for neighbours sharing distinctive terms with hits."""
+    direct = packet(records, query, limit // 2)
+    if not direct:
+        return {}
+    index = {key: terms(body) for key, body in records.items()}
+    freq = Counter(word for words in index.values() for word in words)
+    query_terms = terms(query)
+    features = {
+        k: {t for t in words - query_terms if t.isalpha() and freq[t] > 1}
+        for k, words in index.items()
+    }
+    idf = {t: math.log(len(records) / count) for t, count in freq.items()}
+
+    # A single coincidentally shared word is weak evidence. Use the strongest
+    # pairwise match, rather than collecting unrelated words across sources.
+    def overlap(key):
+        best = 0
+        for hit in direct:
+            shared = features[key] & features[hit]
+            if len(shared) >= 2:
+                best = max(best, sum(idf[t] ** 2 for t in sorted(shared)))
+        return best
+
+    ranked = sorted((k for k in records if k not in direct), key=overlap, reverse=True)
+    return {**direct, **{k: records[k] for k in ranked[: limit - len(direct)]}}
+
+
+def archive(n, seed, case="linked"):
     rng = random.Random(seed)
     keys = rng.sample(range(100000, 1000000), n)
     ids = [f"D{k}" for k in keys]
@@ -61,6 +89,45 @@ def archive(n, seed):
     )
     records[annex] = f"Binding schedule: archive duration {days} days."
     records[draft] = f"{project} | 2026 proposed retention: 15 days. Not approved."
+    if case != "linked":
+        # No document IDs appear in the bodies. The project and the schedule
+        # share only a region and a service, each also present in decoys.
+        regions = ["Cedar Bay", "Granite Hill", "Maple Point", "Silver Creek"]
+        services = [
+            "orchard permits",
+            "harbour surveys",
+            "tunnel repairs",
+            "ferry licences",
+        ]
+        region, other = rng.sample(regions, 2)
+        service, rival = rng.sample(services, 2)
+        # Include ordinary schedules so "in" and "days" alone aren't a
+        # shortcut to the only three schedules in the archive.
+        for key in ids[5::5]:
+            if key not in (old, decision, annex, draft):
+                records[key] = (
+                    f"Binding schedule for {rng.choice(services)} in district "
+                    f"{rng.randrange(1000, 9999)}: archive duration {rng.randrange(5, 200)} days."
+                )
+        records[decision] = (
+            f"{project} | 2025 approved amendment replaces the 2024 rule. Apply the {region} schedule for {service}."
+        )
+        records[annex] = (
+            f"Binding schedule for {service} in {region}: archive duration {days} days."
+        )
+        records[ids[1]] = (
+            f"Binding schedule for {service} in {other}: archive duration 94 days."
+        )
+        records[ids[2]] = (
+            f"Binding schedule for {rival} in {region}: archive duration 97 days."
+        )
+        records[ids[3]] = f"{project}0 | 2025 approved retention: 12 days."
+        if case == "missing":
+            records[annex] = "Routine attendance report. No decisions."
+            days = annex = None
+        keys = list(records)
+        rng.shuffle(keys)
+        records = {key: records[key] for key in keys}
     return records, question, {"days": days, "decision": decision, "schedule": annex}
 
 
@@ -96,19 +163,25 @@ def grade(text, expected, *, accept_fence=False):
     return actual == expected
 
 
-def compare(port, sizes, seed, modes):
+def compare(port, sizes, seed, modes, case="linked"):
     (model,) = request(port, "/v1/models")["data"]
     for n in sizes:
-        records, question, answer = archive(n, seed)
+        records, question, answer = archive(n, seed, case)
         for mode in modes:
             start = time.monotonic()
-            chosen = packet(records, question) if mode == "packet" else records
+            chosen = (
+                records
+                if mode == "full"
+                else (bridge_packet if mode == "bridge" else packet)(records, question)
+            )
             context = "\n".join(f"[{k}] {v}" for k, v in chosen.items())
             prompt = (
                 f"Records:\n{context}\n{question} Ignore drafts. Return only raw JSON without Markdown "
                 'with keys "days" (integer), "decision" (controlling amendment ID), '
                 '"schedule" (binding schedule ID). IDs are strings without brackets.'
             )
+            if case != "linked":
+                prompt += " Match both region and service. If the applicable schedule is missing, keep the decision ID and set days and schedule to null."
             payload = {
                 "model": model["id"],
                 "messages": [{"role": "user", "content": prompt}],
@@ -127,11 +200,14 @@ def compare(port, sizes, seed, modes):
             row = {
                 "model": model["id"],
                 "seed": seed,
+                "case": case,
                 "records": n,
                 "mode": mode,
                 "selected": len(chosen),
                 "selection_ms": selection_ms,
-                "evidence_present": {answer["decision"], answer["schedule"]}
+                "evidence_present": {
+                    v for v in (answer["decision"], answer["schedule"]) if v
+                }
                 <= chosen.keys(),
                 "input_tokens": count,
                 "window": model["context_length"],
@@ -165,14 +241,20 @@ if __name__ == "__main__":
     parser.add_argument("--sizes", type=int, nargs="+", default=[64, 1200, 2600])
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument(
-        "--modes", nargs="+", choices=["packet", "full"], default=["packet", "full"]
+        "--modes",
+        nargs="+",
+        choices=["packet", "bridge", "full"],
+        default=["packet", "full"],
+    )
+    parser.add_argument(
+        "--case", choices=["linked", "implicit", "missing"], default="linked"
     )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if not all(10 <= n <= 10000 for n in args.sizes):
         parser.error("Choose 10 to 10000 records")
     with args.out.open("x") as dest:
-        for row in compare(args.port, args.sizes, args.seed, args.modes):
+        for row in compare(args.port, args.sizes, args.seed, args.modes, args.case):
             print(json.dumps(row), file=dest, flush=True)
             print(
                 {

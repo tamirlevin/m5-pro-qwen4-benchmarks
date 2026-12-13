@@ -88,6 +88,31 @@ At roughly four-second intervals, 75 base and 16 T2 `/status` samples all showed
 
 **Boundary:** Across seeds 0–24 at each size, the selector retrieved both sources 100/100 times. Removing the explicit schedule link from the amendment recovered the schedule 0/100 times. Those are retrieval checks, not extra model runs. The ~65× largest-case time ratio is for a narrow, explicitly linked lookup, excluding benchmark token counting, not a general speedup for unstructured research or synthesis.
 
+### Follow-up: records without links
+
+How can a project note lead to a schedule that never mentions the project? In `--case implicit`, an amendment names a region and a service instead of a record ID. Other schedules match only one of them. The archive contains a superseded policy, an unapproved newer proposal and a similarly numbered project. Records are shuffled. `--case missing` removes the right schedule: a valid response must still cite the governing decision but return `null` for both the duration and schedule.
+
+`--modes bridge` keeps four direct hits (including explicit references) and fills the remaining slots with neighbours sharing distinctive words with a direct hit. The shared words must not occur in the question. They are weighted by rarity within the archive. This is offline lexical matching: if a region has two different names and no words connect the records, the method may still miss it.
+
+```sh
+python3 retrieval_audit.py
+python3 context_lab.py --case implicit --sizes 1200 --seed 41 --modes packet bridge full --out runs/implicit-41.jsonl
+python3 context_lab.py --case implicit --sizes 1200 --seed 42 --modes full bridge packet --out runs/implicit-42.jsonl
+python3 context_lab.py --case missing --sizes 1200 --seed 41 --modes bridge --out runs/missing-41.jsonl
+```
+
+**Retrieval only, 8 records per method at most.** On seeds 100–124, the original method found both implicit sources in 16, 0, 0 and 1 of 25 trials at 64, 1,200, 2,600 and 3,400 records respectively. Bridge found both in all 100. Both retrieved both explicitly linked records in 100/100. The missing case measures the remaining decision only. These are different archives generated from one template, not independent real-world subject areas. During development, too few unrelated schedules let an incidental word (“in”) give away the relevant documents; the current generator includes many unrelated schedules.
+
+**Live Qwen4 IQ3_XXS, 13 December.** Same 11G base profile as above. Order: missing 41, implicit 41, implicit 42, missing 42, implicit 43. Use the commands above, repeating missing with seed 42 and using `--sizes 3400 --case implicit --seed 43 --modes bridge full` for the last pair. [Ten measured responses](results/2026-12-13/bridge.csv). No cached input reported, normal pressure after each response. Times below include packet selection or full prompt preparation, excluding the benchmark token-count request.
+
+| Records / seed | Full | Bridge | Ratio |
+|---|---:|---:|---:|
+| 1,200 / 41 | 26.56 s | 2.44 s | 10.9× |
+| 1,200 / 42 | 31.33 s | 2.01 s | 15.6× |
+| 3,400 / 43 | 75.61 s | 2.34 s | 32.3× |
+
+Both approaches returned the correct duration and both IDs in all three pairs. Bridge also correctly withheld the duration and schedule while citing the decision in both missing cases. The original packet omitted the required schedule twice; Qwen returned null both times, an honest answer about the packet but wrong for the archive. A negative answer should therefore trigger a broader search before concluding the source does not exist. Three pairs do not establish a typical speedup; the earlier ~65× used a different archive.
+
 ## Comparison protocol
 
 1. Keep the [historical runner](run_all_benchmarks.sh) and results intact. Use a new protocol for other model families or engines. Pin model, draft, runtime and harness revisions. Record flags, template, sampling, actual token counts and fallback behaviour.
