@@ -1,6 +1,13 @@
 # Next experiments on the 24 GiB M5 Pro
 
-Decision snapshot · 13 December 2026. **Keep Qwen4 IQ3_XXS on Splash 1.8.0, text-only for everyday use.** The capped Qwen, Inkling, fixed two-pass and TableFree trials are recorded below. Next: [visual production and quality assurance](#visual-production-and-quality-assurance), adaptive retrieval against expanded BM25 and matched coding trials. Sections 2–3 remain deferred. Recheck upstream revisions and support before running.
+## Current queue
+
+14 December 2026 · **Keep Qwen4 IQ3_XXS on Splash 1.8.0, text-only at 128K for everyday use.** Keep OpenCode as the working client. These are proposals, not runs. [Why the priorities changed](research/README.md).
+
+1. **Establish a reliable visual workflow.** Inventory existing skills, renderers and validators. Verify OpenCode → Splash image delivery using the paired-chart control below before building a dashboard or editable deck. Compare automatic and capped memory under realistic load.
+2. **Measure time to correct work.** Automate sanitised session accounting, including retries and compactions. Compare low vs high effort on matched multi-turn tasks. Verify history handling separately; [protocol and source](research/qwen4-reading.md). Use this instrumentation throughout.
+3. **Compare harnesses.** Add skills, then tools to OpenCode. Evaluate DSH as a standalone client and its optional macOS bridge as separate experiments. [Five conditions and acceptance tests](research/harness.md). Keep model and task fixed.
+4. **Continue knowledge and coding controls.** Test adaptive expansion and hybrid retrieval against [expanded BM25](#public-retrieval-check--hotpotqa--december-13), scoring final evidence-backed answers separately. Repeat the matched coding comparison of Splash versions. Sections 2–3 remain deferred; recheck feasibility before downloads.
 
 ## Visual production and quality assurance
 
