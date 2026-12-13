@@ -12,7 +12,21 @@ This is a selection for one laptop and one workload, based on a single pass per 
 
 **[First offline coding session · December 12](results/2026-12-12/)** — IQ3_XXS extended an existing application in 14m 58s. OpenCode recorded 41 local assistant responses, two local compactions and no new advisor session. The field report separates per-response timings from server-wide statistics.
 
-**[Next experiments on 24 GiB](EXPERIMENTS.md)** — candidate models, inference engines, memory constraints and checks before benchmarking.
+**[Experiments on 24 GiB](EXPERIMENTS.md)** — measured results, candidate models, inference engines and memory constraints.
+
+## What changed on December 13
+
+**Keep Qwen4 IQ3_XXS on Splash.** With an `11G` Metal budget and no context override, it answered a synthetic lookup correctly at **134,349 input tokens**. That is the largest input tested, not a recommended everyday window. The two-pass adapter reduced the available window to 65,521 tokens without improving accuracy on the shared cases. Inkling IQ3_S passed both coding fixtures; the larger Inkling Q4 was slower and requested another read instead of delivering one patch. TableFree Qwen4 ran on llama.cpp with a 15.52 GB model file but took longer on the paired full-archive lookup.
+
+**For narrow lookups, try a second search before sending the entire archive.** In one 3,400-record test without document links, Qwen4 got the duration and both source IDs right from either 127,672 tokens (75.61 s) or eight records selected by Bridge (356 tokens, 2.34 s including selection). Bridge finds related records using distinctive words from the first search. A second search using SQLite’s built-in BM25 matched Bridge on this synthetic template. Neither method has established an advantage on real collections.
+
+| Explore | Evidence |
+|---|---|
+| [Full archives vs selected records](EXPERIMENTS.md#first-multitasking-run--december-13) | [Linked results](results/2026-12-13/context.csv) · [Implicit and missing evidence](results/2026-12-13/bridge.csv) |
+| [SQLite vs Bridge](EXPERIMENTS.md#does-bridge-beat-a-second-sqlite-search) | Run `python3 retrieval_audit.py` and `python3 search_audit.py` offline, no model needed. The latter requires SQLite FTS5. |
+| [Structured code reviews](EXPERIMENTS.md#harness-comparison-delivery-versus-correctness) | Both models delivered parseable reports after a prompt, budget and schema change. An exact source quote did not guarantee a correct finding. |
+
+These follow-ups vary the model, runtime, workload or memory settings. Compare them within each experiment, separately from the original four-quant benchmark below.
 
 ## Four-quant benchmark · December 11
 
