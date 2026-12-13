@@ -1,0 +1,13 @@
+profile,seed,records,mode,selected,input_tokens,window,selection_ms,wall_s,evidence_present,evidence_correct,exact,finish,pressure_after,cached_input,completion_tokens,decode_tok_s
+base,17,64,packet,8,378,908241,0.4,3.26,True,True,True,stop,normal,0,93,39.87
+base,17,64,full,64,2581,908241,0.0,4.811,True,True,True,stop,normal,0,83,39.33
+base,17,1200,packet,8,376,908241,5.1,2.594,True,True,True,stop,normal,0,78,45.91
+base,17,1200,full,1200,47454,908241,0.2,46.149,True,True,True,stop,normal,0,68,41.55
+base,17,2600,packet,8,376,908241,12.5,2.125,True,True,True,stop,normal,0,60,47.16
+base,17,2600,full,2600,102723,908241,0.4,103.657,True,True,True,stop,normal,0,85,46.07
+base,17,3400,packet,8,378,908241,27.7,2.051,True,True,True,stop,normal,0,60,50.3
+base,17,3400,full,3400,134349,908241,0.7,135.428,True,True,True,stop,normal,0,68,43.07
+loop,17,64,packet,8,378,65521,0.4,3.469,True,True,True,stop,normal,0,71,34.3
+loop,17,64,full,64,2581,65521,0.0,5.252,True,True,True,stop,normal,0,68,36.3
+loop,17,1200,packet,8,376,65521,6.3,3.217,True,True,True,stop,normal,0,78,38.82
+loop,17,1200,full,1200,47454,65521,0.2,48.948,True,True,True,stop,normal,0,68,37.21

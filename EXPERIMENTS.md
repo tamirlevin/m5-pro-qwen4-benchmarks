@@ -1,6 +1,6 @@
 # Next experiments on the 24 GiB M5 Pro
 
-Decision snapshot · 12 December 2026. **Keep Qwen4 IQ3_XXS on Splash. Test the Inkling assistant first; investigate TensorFold memory handling before downloading weights.** The alternatives below are untested here. Recheck upstream revisions and support before running.
+Decision snapshot · 13 December 2026. **Keep Qwen4 IQ3_XXS on Splash. Prioritise useful context under everyday multitasking, then coding accuracy.** Compare Inkling, a capped Qwen profile, fixed two-pass Qwen and TableFree Q3 before larger stacks. Sections 2–3 are deferred feasibility notes, not recommendations to download. Recheck upstream revisions and support before running.
 
 ## What a challenger needs to beat
 
@@ -51,6 +51,42 @@ The [December 10 post](https://x.com/Dadiefz/status/2131113164083437917) points 
 **Defer a full oMLX run.** Offloading leaves only ~3.1 GiB for macOS, apps, KV and runtime buffers. The smaller download does not imply a smaller working set. The post gives no reproducible speed, temperature, context or memory measurements. Review the bundled Python tokenizer and chat code before granting the model card’s requested remote-code trust.
 
 Two distinct questions: (1) Can [Splash 1.8.0](https://github.com/incoai/splash/blob/1.8.0/docs/models.md#mlx-targets) load this exact mixed MLX target with its own DFlash2 and expert streaming? Check metadata first; format support alone does not prove compatibility. (2) Does native MTP in [oMLX](https://github.com/jundot/omlx) help? Only if memory permits, compare MTP off/on in the same runtime with identical weights and table offload. A Splash/DFlash2 run cannot answer that question.
+
+## Memory-first experiments
+
+* **Budget before context.** On the 24 GiB M5 Pro, Splash 1.8.0 rejected `--max-memory 10G --max-context 128K` with a planner ceiling of 73,713 tokens for the selected Qwen configuration. That is a startup constraint, not a measured useful window. Omit the context override for a discovery run. The cap applies to Metal, not the whole process. Track pressure and swap alongside other apps; separate everyday multitasking from quiet-machine runs. Do not infer which app caused pressure from a system-wide reading.
+* **Fixed two-pass adapter.** [Pinned T2](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B/tree/1574631bdf25566d969a65292cc41234da4228c8/mlx/default_t2) adds ~24 MB on disk but repeats layers 12–27, making 56 applications instead of 40. [Splash stores separate state per pass](https://github.com/incoai/splash/blob/1.8.0/docs/models.md#loop-adapters). Compare accuracy, memory and latency to the same capped base. This is not [Rapid-MLX adaptive looping](https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B-4bit-MLX), whose 34.12 GB package is deferred.
+* **TableFree Q3_K_XL.** [The distilled derivative](https://huggingface.co/gr0010/Qwen4-35B-A3B-TableFree-GGUF/tree/e78fb7302488b2a59c42cf4c7eb87b8208b61230) removes the lookup table; stock [Splash 1.8.0](https://github.com/incoai/splash/blob/1.8.0/runtime/model/Qwen4Exp.cpp#L119) and [1.8.1](https://github.com/incoai/splash/blob/1.8.1/runtime/model/Qwen4Exp.cpp#L119) require it. Try llama.cpp separately, short context first. The 15.52 GB file is a disk saving, not a 41 GB RAM saving. The publisher’s BF16 TriviaQA drop (80.2% to 57.3%) motivates testing closed-book knowledge separately from retrieval. Do not transfer RTX 4090 throughput to this Mac.
+* **Runtime upgrades.** Hold off on replacing 1.8.0. Test [1.8.1](https://github.com/incoai/splash/releases/tag/1.8.1) independently with identical weights. Its headline speed gain used MLX on a 36 GB M5 Max.
+
+### Knowledge work: measure evidence per token
+
+Run [context_lab.py](context_lab.py) against an idle loopback Splash server, one lane. It creates synthetic records only. For each archive the model must ignore a newer unapproved draft, follow an amendment to its binding schedule, and return the duration and both source IDs. The packet mode ranks documents by rare query terms and includes explicitly referenced records one hop away, capped at eight. It never sees the answer key. The whole archive is the control.
+
+```sh
+mkdir -p runs
+python3 context_lab.py --sizes 64 1200 2600 3400 --out runs/km-17.jsonl
+python3 context_lab.py --seed 18 --modes full packet --out runs/km-18.jsonl
+```
+
+Use new output paths. `evidence_present` checks selection, `evidence_correct` allows one Markdown JSON fence, and `exact` requires raw JSON. `wall_s` measures the completion request only; add selection time for retrieval overhead. Read actual input and cached tokens, finish reason and pressure, not just record counts. The program reserves 1,024 output tokens and stops before a new completion if pressure is elevated or another request is active. A packet answers questions about an archive without loading the full archive into context. This is **not** an increase in the model’s native window. Test multiple seeds, order, missing evidence and less explicit references before generalising to real documents.
+
+### First multitasking run · December 13
+
+M5 Pro 24 GiB, Splash 1.8.0, existing IQ3_XXS selection, normal desktop workload, `--offline --language-only --strict-thinking --kv-format int8 --max-concurrent-requests 1 --max-memory 11G`, no context override. Second run added `--loop-adapter` with the pinned T2 above. `context_lab.py --port 8001 --sizes 64 1200 2600 3400 --out runs/base.jsonl` (T2: first two sizes only, separate output). Seed 17, packet first, greedy low effort. [Selected measurements](results/2026-12-13/context.csv).
+
+| Records | Base full input | Full request | Packet input | Packet request + selection |
+|---:|---:|---:|---:|---:|
+| 64 | 2,581 | 4.811 s | 378 | 3.260 s |
+| 1,200 | 47,454 | 46.149 s | 376 | 2.599 s |
+| 2,600 | 102,723 | 103.657 s | 376 | 2.138 s |
+| 3,400 | 134,349 | 135.428 s | 378 | 2.079 s |
+
+All 8 base and 4 T2 replies passed strict JSON with both citations. Zero cached input reported. The base server advertised 908,241 tokens, **only 134,349 tested**. T2 advertised 65,521, reached 47,454 in this test, and took 48.948 s there without an accuracy advantage. Keep base for this task. Base decode was 39–50 tok/s on these short answers; this is not a controlled comparison to the historical uncapped coding workload.
+
+At roughly four-second intervals, 75 base and 16 T2 `/status` samples all showed normal pressure and nominal thermals. Largest sampled engine peak ~10.20 GiB for both, not process footprint. Swap readings ranged 2,384–2,744 MB and 2,020–2,384 MB respectively. An earlier uncapped pilot stopped at a warning after one request; app activity varied, so the cap alone cannot be credited.
+
+**Boundary:** Across seeds 0–24 at each size, the selector retrieved both sources 100/100 times. Removing the explicit schedule link from the amendment recovered the schedule 0/100 times. Those are retrieval checks, not extra model runs. The ~65× largest-case time ratio is for a narrow, explicitly linked lookup, excluding benchmark token counting, not a general speedup for unstructured research or synthesis.
 
 ## Comparison protocol
 
