@@ -23,6 +23,38 @@ The middle 12 of 24 layers run three times: 48 layer applications with shared we
 
 Approximate file sizes only, excluding vision, caches and runtime. Sources: [ISTA](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF), [Unsloth](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF), [Inco draft](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2). [Splash 1.8.0](https://github.com/incoai/splash/tree/1.8.0) lists the family. Verify the exact GGUF, matching draft, chat template, tool calls and sustainable context on this Mac before a full run. Do not reuse Qwen’s draft.
 
+### First Inkling IQ3_S trial · December 13
+
+On the same multitasking M5 Pro, Splash 1.8.0, `--offline --language-only --kv-format int8 --strict-thinking --max-concurrent-requests 1 --max-memory 11G` and no context override, the served window was **66,385 tokens**. Full verification passed for `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF:IQ3_S` (`f0da1097633dd7c2f5733e4077cff861be122245`) and `incoai/Inkling-2-Mini-DFlash2` (`4f9088ea66c21f2b99ed657d1941c306b03e84d2`).
+
+The private driver reused `m5pro_arena.py` at `b88d6d7` with corpus arguments scaled to `int(depth * 0.8 * 66385 / 100000)`. **Do not use the original sweep labels.** Actual inputs were 1,135 / 30,223 / 60,535 tokens; decode was 56.8 / 52.8 / 46.5 tok/s. All three hit the 512-token limit with 510 reasoning tokens each. No usable recall score. The follow-up reused 61,024 tokens, reached its first token in 476 ms server time and hit its output limit at 5.25 s client wall.
+
+Both coding fixtures passed with the expected read/write names and paths. Stress exhausted 24,576 tokens. Of 125 samples at roughly five-second intervals during the arena, 4 reported warning pressure and 121 normal. Peak engine allocation observed was 10.22 GiB. This is not a match for the historical automatic-memory Qwen run.
+
+The private ledger review took 296 s: 50,954 input + 15,431 generated = the entire window. Of those generated, 15,429 were reasoning and no final content was returned. Record as incomplete, not zero defects. For linked knowledge retrieval (seed 17), all four packets and both full inputs that fit passed. Full 2,600 and 3,400 record prompts were skipped at 83,877 and 109,685 tokens. At 1,200 records the packet request took 4.067 s vs 39.795 s full.
+
+### Paired follow-up · December 13
+
+Same 11G settings, one fresh server per model, Inkling first. The private source-only review used the same ten frozen files, no tools, high effort, greedy sampling, a 6,144-token thinking budget and 12,288 total output limit. Results below describe delivery, **not verified defect counts**.
+
+| Model | Input | Reasoning / total generated | Wall | Outcome |
+|---|---:|---:|---:|---|
+| Inkling IQ3_S | 50,954 | 6,144 / 12,288 | 261.3 s | Extended commentary cut off mid-sentence; exceeded requested finding limit |
+| Qwen4 IQ3_XXS | 40,012 | 6,144 / 6,277 | 148.6 s | Stopped with a text request for a shell instead of reviewing the supplied source |
+
+Neither delivered a complete review. A stop code alone would have misclassified Qwen. Both then answered the 1,200-record implicit lookup (seed 41) correctly with Bridge and full input, no cached tokens. Inkling: 310 vs 37,125 input tokens, 8.30 vs 44.57 s including selection (~5.4×). Qwen: 353 vs 45,165 tokens, 2.51 vs 27.91 s (~11.1×). Single paired observation, not an overall speed ranking. Across 63 Inkling and 36 Qwen samples, pressure stayed normal.
+
+### Harness comparison: delivery versus correctness
+
+Repeated the paired review on the same frozen snapshot and 11G servers. Kept greedy sampling and the 12,288 output ceiling. Added a source-only reminder **after** the files, requested up to six findings via a strict JSON schema (file, function, quote, trigger, actual, expected, check), switched to low effort and capped thinking at 4,096 tokens. These changes were bundled; this trial cannot isolate which one helped.
+
+| Model | Input | Reasoning / generated | Wall | Parsed findings | Quote in named file |
+|---|---:|---:|---:|---:|---:|
+| Inkling IQ3_S | 51,022 | 4,096 / 5,270 | 149.8 s | 6 | 5/6 |
+| Qwen4 IQ3_XXS | 40,079 | 4,096 / 5,425 | 137.1 s | 6 | 6/6 |
+
+Both stopped normally. All 58 pressure samples were normal. Both now delivered parseable reports, versus neither in the preceding pair. A literal substring match is a weak check: a local reproduction contradicted at least one claim with an exact quote. Other probes reproduced some reported behaviours. Keep the sources, findings and answer key private. No defect recall or winner assigned. Next control: vary only schema enforcement, keeping instructions, effort, budget and input order fixed; score delivery separately from independently reproduced findings.
+
 ## 2 · Change the runtime and weights: TensorFold Qwen4
 
 [Ash Hart’s demonstration](https://x.com/ashxhart/status/2130990288357224771) reports ~250 tok/s prose, ~400 thinking and ~300+ code on an **M5 Ultra**, TFQ 4.60, with 262K context advertised. Installed memory and actual prompt depth are unconfirmed. The 16-stream aggregate is not single-agent throughput. [PR 7508](https://github.com/ashhart/TensorFold/pull/7508) documents separate single-stream tests configured for 8K, not a cold long-prompt comparison.
