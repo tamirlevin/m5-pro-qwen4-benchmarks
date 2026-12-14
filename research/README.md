@@ -26,6 +26,15 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 14 | We have abundant, disposable inference. Must it also be fast? | **Quality and sustained intelligence first.** The owner prefers OpenCode and the 80/20 rule. Spend extra turns where they protect evidence or reduce rework. [Paired trials](../results/2026-12-14/README.md) found no quality difference on a small task. Test realistic handoffs and error recovery before chasing speed, changing clients or building a harness. |
 | Dec 14 | Would the [Fable 5 coding fine-tune](#fable-5-coding-fine-tune--14-december-2026) fit, and how much of the distillation claim can we verify? | The cited dataset matches its upstream snapshot. The actual training subset and any improvement over ordinary Qwen4 remain unverified. Watch for matched coding results before spending time on another runtime. |
 | Dec 14 | Should every harness support PowerPoint? When would a different output serve people better? | [Reuse existing slide tools](#portable-presentation-production--14-december-2026). Keep evidence and decisions independent of the delivery format. Compare a deck and an interactive briefing on the work readers can actually do. |
+| Dec 14 | Does dividing work into small tasks lose the bigger picture? | [Test orientation before production](#orientation-before-production--14-december-2026). Distinguish information lost to summaries from knowledge that never appeared in the sources. |
+
+## Orientation before production · 14 December 2026
+
+**Proposed synthetic comparison.** Give the same model the same decision brief, outline and source material. Compare an evidence digest with a whole-folder read. Keep the output to an executive opening, the ordered slide headlines and three questions that would change the advice. Blind-grade the decision, causal reasoning, contrary evidence, omissions and the reader's ability to retell the argument before evaluating slide design.
+
+Next, replay the same material chronologically. Start with scope and obligations. After each event, record what changed, what was rejected and why, what remains open and what to ask next. Have a fresh session resume using a short `AGENTS.md` pointing to the current argument, decision history and source index. Test added human judgement separately: a decision supplied only in this arm is new evidence, not better recall.
+
+Use the outline as an explicit coverage map. Learn editorial patterns from a separate sanitised example without importing its facts. Keep the same-case reference answer sealed until every blind arm is frozen. A version revised after seeing the answer is a coaching exercise.
 
 ## Portable presentation production · 14 December 2026
 
