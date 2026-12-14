@@ -1,0 +1,17 @@
+run,task,format,days,decision,schedule,expected_days,expected_decision,expected_schedule,fields_match
+1a,missing,fence+prose,null,D520883,null,null,D520883,null,1
+1a,missing-update,raw,50,R81,S42,50,R81,S42,1
+1a,implicit,fence+prose,55,D105629,D625744,55,D105629,D625744,1
+1a,implicit-update,fence+prose,50,R81,S42,50,R81,S42,1
+2b,missing,fence+prose,null,D520883,null,null,D520883,null,1
+2b,missing-update,fence,50,R81,S42,50,R81,S42,1
+2b,implicit,fence+prose,55,D105629,D625744,55,D105629,D625744,1
+2b,implicit-update,fence,46,R81,S42,50,R81,S42,0
+3b,missing,fence+prose,null,D357800,null,null,D357800,null,1
+3b,missing-update,fence,51,R81,S42,51,R81,S42,1
+3b,implicit,fence+prose,66,D334428,D586393,66,D334428,D586393,1
+3b,implicit-update,fence,51,R81,S42,51,R81,S42,1
+4a,missing,raw,97,D357800,D155877,null,D357800,null,0
+4a,missing-update,raw,47,R81,S42,51,R81,S42,0
+4a,implicit,fence+prose,66,D334428,D586393,66,D334428,D586393,1
+4a,implicit-update,fence+prose,47,R81,S42,51,R81,S42,0

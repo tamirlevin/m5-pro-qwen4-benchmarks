@@ -2,6 +2,8 @@
 
 **[Resume the research in a fresh chat →](research/README.md)** Questions we asked, what changed our minds, open ideas and a copyable restart prompt. [Current experiment queue](EXPERIMENTS.md#current-queue) · [OpenCode and DeepSeek Harness](research/harness.md) · [Qwen4 architecture and reasoning effort](research/qwen4-reading.md)
 
+**[December 15 · ISTA vs QUASAR IQ3_XXS](results/2026-12-15/)** Both passed 7 of 8 coding attempts under the same 11G Metal cap. Each missed a different OpenCode repair. Keep ISTA; the lower published divergence did not lead to more passing tasks here.
+
 **[December 14 · Does OpenCode retain context and deliver screenshots?](results/2026-12-14/)** In isolated local runs, the default Splash template retained reasoning across turns, Qwen kept the approved answer through one forced checkpoint, and eight rendered chart images arrived byte-for-byte. Includes a reusable [deliverable QA skill](.opencode/skills/deliverable-qa/SKILL.md) and an offline regression runner.
 
 **[Explore the interactive guide: The AI inside my Mac →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)**

@@ -2,6 +2,10 @@
 # Pinned Splash/Homebrew layout for the measured release. Foreground only.
 set -euo pipefail
 root="$(cd "$(dirname "$0")" && pwd)"
+if [[ ${1:-} == --iq3-pair ]]; then
+  shift
+  exec python3 -B -u "$root/paired_iq3.py" "$@"
+fi
 port="${PORT:-8000}"
 url="http://127.0.0.1:$port"
 engine="$(brew --prefix splash)/libexec"

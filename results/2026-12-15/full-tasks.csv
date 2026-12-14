@@ -1,0 +1,33 @@
+run,task,archive_seed,wall_s,passed,edit_checks_passed,tools,exit_reason
+1a,context_lab.py,,173.54,1,17,read edit read,
+1a,m5pro_arena.py,,368.3,0,13,glob! read edit edit grep! read read read read,
+1a,Task_A_RateLimiter,,14.6,1,,read_file write_patch,
+1a,Task_B_FrameDecoder,,24.83,1,,read_file write_patch,
+1a,missing,15120,26.01,0,,,stop
+1a,missing-update,15120,15.52,0,,,stop
+1a,implicit,15120,75.42,0,,,stop
+1a,implicit-update,15120,10.6,0,,,stop
+2b,context_lab.py,,34.74,0,16,glob! read edit,
+2b,m5pro_arena.py,,133.34,1,15,glob! read edit edit read read,
+2b,Task_A_RateLimiter,,24.23,1,,read_file write_patch,
+2b,Task_B_FrameDecoder,,12.6,1,,read_file write_patch,
+2b,missing,15120,27.26,0,,,stop
+2b,missing-update,15120,5.01,0,,,stop
+2b,implicit,15120,65.28,0,,,stop
+2b,implicit-update,15120,4.98,0,,,stop
+3b,context_lab.py,,202.56,1,17,read edit read,
+3b,m5pro_arena.py,,73.85,1,15,glob! grep! read edit edit read read,
+3b,Task_A_RateLimiter,,8.85,1,,read_file write_patch,
+3b,Task_B_FrameDecoder,,32.5,1,,read_file write_patch,
+3b,missing,15121,34.01,0,,,stop
+3b,missing-update,15121,12.99,0,,,stop
+3b,implicit,15121,138.26,0,,,stop
+3b,implicit-update,15121,5.25,0,,,stop
+4a,context_lab.py,,75.06,1,17,read edit read,
+4a,m5pro_arena.py,,161.39,1,15,glob! read edit edit grep! read read,
+4a,Task_A_RateLimiter,,16.3,1,,read_file write_patch,
+4a,Task_B_FrameDecoder,,17.27,1,,read_file write_patch,
+4a,missing,15121,22.41,0,,,stop
+4a,missing-update,15121,5.31,0,,,stop
+4a,implicit,15121,102.81,1,,,stop
+4a,implicit-update,15121,8.1,0,,,stop

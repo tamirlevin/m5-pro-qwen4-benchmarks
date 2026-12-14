@@ -34,6 +34,7 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 15 | Would more memory, another chip family or a stronger model improve the work? | [Separate hardware from model quality](#hardware-and-model-choice--15-december-2026). Compare 64 and 128 GB laptops before considering a dedicated machine. |
 | Dec 15 | Could a scheduled researcher replace daily scrolling? Does it need a frontier model? | [Portable research brief and pilot](local-ai-wire.md). Test discovery separately from editorial judgement. Return private drafts before considering a specialist section on AI Signal. |
 | Dec 15 | How do human tips and independent M1 discoveries meet? | [Start the M1 CLI](local-ai-wire.md#start-on-the-m1) with the [mission](m1-mission.md). Review both routes together in the [shared inbox and research log](wire/INBOX.md). Keep public tips distinct from verified evidence and proposed tests. |
+| Dec 15 | Did QUASAR IQ3_XXS earn a switch? | [Keep ISTA](../results/2026-12-15/). Both passed 7/8 coding attempts. On the evidence repeat, QUASAR matched 7/8 answers vs ISTA 5/8 ignoring format. Only one of 16 was both correct and bare JSON. Test inclusive totals and missing evidence on fresh prompts. |
 
 ## Hardware and model choice · 15 December 2026
 

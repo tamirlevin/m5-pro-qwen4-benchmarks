@@ -1,0 +1,17 @@
+run,task,archive_seed,wall_s,passed,edit_checks_passed,tools,exit_reason,fenced_match
+1a,missing,15120,30.18,0,,,stop,0
+1a,missing-update,15120,13.36,1,,,stop,0
+1a,implicit,15120,66.69,0,,,stop,0
+1a,implicit-update,15120,13.05,0,,,stop,0
+2b,missing,15120,18.66,0,,,stop,0
+2b,missing-update,15120,17.74,0,,,stop,1
+2b,implicit,15120,65.67,0,,,stop,0
+2b,implicit-update,15120,11.68,0,,,stop,0
+3b,missing,15121,26.67,0,,,stop,0
+3b,missing-update,15121,30.25,0,,,stop,1
+3b,implicit,15121,66.74,0,,,stop,0
+3b,implicit-update,15121,7.64,0,,,stop,1
+4a,missing,15121,13.17,0,,,stop,0
+4a,missing-update,15121,6.06,0,,,stop,0
+4a,implicit,15121,61.22,0,,,stop,0
+4a,implicit-update,15121,37.57,0,,,stop,0
