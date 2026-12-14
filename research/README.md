@@ -29,6 +29,7 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 14 | Does dividing work into small tasks lose the bigger picture? | [Test orientation before production](#orientation-before-production--14-december-2026). Distinguish information lost to summaries from knowledge that never appeared in the sources. |
 | Dec 14 | Does oMLX’s 80% reduction in verification time warrant an update? | [Keep Splash for single-request GGUF](#omlx-batched-verification--14-december-2026). Native MLX expert streaming is the more relevant lead for a 24 GiB Mac. |
 | Dec 14 | Which Apple Silicon developments on X merit a trial? | [Qwen4 oQ3h and SSD streaming](#oqh-and-expert-streaming--14-december-2026) warrant a release watch. Check posts against code, model cards and comparable workloads. |
+| Dec 14 | Does [QUASAR’s Q2 versus Q6 result](https://x.com/TeksEdge/status/2132221522198548869) justify switching? | No. The more useful comparison is QUASAR versus ISTA **IQ3_XXS** on the same engine. [Splash header checks and proposed trial](../results/2026-12-14/quasar.md). |
 
 ## oQh and expert streaming · 14 December 2026
 
