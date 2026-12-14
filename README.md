@@ -2,6 +2,8 @@
 
 **[Resume the research in a fresh chat →](research/README.md)** Questions we asked, what changed our minds, open ideas and a copyable restart prompt. [Current experiment queue](EXPERIMENTS.md#current-queue) · [OpenCode and DeepSeek Harness](research/harness.md) · [Qwen4 architecture and reasoning effort](research/qwen4-reading.md)
 
+**[December 14 · Does OpenCode retain context and deliver screenshots?](results/2026-12-14/)** In isolated local runs, the default Splash template retained reasoning across turns, Qwen kept the approved answer through one forced checkpoint, and eight rendered chart images arrived byte-for-byte. Includes a reusable [deliverable QA skill](.opencode/skills/deliverable-qa/SKILL.md) and an offline regression runner.
+
 **[Explore the interactive guide: The AI inside my Mac →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)**
 
 Follow the model from disk to a coding agent, then explore the timings of all 41 replies.

@@ -15,6 +15,8 @@ The briefing's 12-hour Pi example (3,191 calls, 5.07 million output tokens), rep
 
 ## A change to our proposed experiment
 
+**Follow-up, 14 December:** [First matched trials](../results/2026-12-14/README.md) verified reasoning transport and rendering and tested a forced checkpoint. These short controls do not resolve effort choice for long assignments.
+
 In [AI Signal repair](../results/2026-12-13/README.md#session-measurements), reasoning accounted for 26,367 of 33,813 generated assistant tokens (78%). Our initial idea was to reduce effort. Qwen's authors explicitly warn that shallow turns can cause enough failures and retries to increase total time and token use. Keep **high** as the multi-turn control. Successful low-effort single-request lookups are not a counterexample.
 
 1. Freeze a public coding task and an editable-slide correction task with independent tests, clean controls and an equal time limit. Start each run in a fresh session. Alternate low/high, then high/low; repeat across tasks. Keep server, draft, client, tools, sampling, cache policy and output ceilings fixed. Reserve xhigh for a separate difficult subset.

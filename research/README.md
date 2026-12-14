@@ -6,7 +6,7 @@
 
 > Continue https://github.com/tamirlevin/m5-pro-qwen4-benchmarks from the latest available `main`. Read `AGENTS.md`, `research/README.md`, the README and the current queue in `EXPERIMENTS.md`. Check the checkout against the remote if permitted and inspect the relevant dated evidence. Tell me what we know, what remains uncertain and the smallest next experiment. Do not assume a server is running or that an experiment, installation, external review or access to private material is authorised. Preserve new questions, decisions and updated plans in the repo before finishing.
 
-**First practical question:** Can OpenCode deliver a screenshot to local Qwen as pixels? The browser task used text; the vision trial bypassed OpenCode. Neither answers this. Start with the [paired-chart check](../EXPERIMENTS.md#visual-production-and-quality-assurance), not another model download.
+**First practical question:** Can the agent catch and correct a material discrepancy across an editable deck and dashboard after the original evidence has left the context? [The paired-chart and checkpoint controls passed separately](../results/2026-12-14/README.md). Combine them on a new fictional brief, measure human repairs, and retain a no-skill control.
 
 ## How the questions evolved
 
@@ -23,6 +23,7 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 13 | Clean HTML and slides still need eyes. Can we reduce manual rework? | [Visual QA](../EXPERIMENTS.md#visual-production-and-quality-assurance): compare text, automated checks, pixels and both. Require editable PowerPoint objects, accurate figures and actual rendering. |
 | Dec 13–14 | Is DSH a better harness, or are we overlooking OpenCode features? | [Harness research](harness.md): first reuse existing skills, tools and references. Compare clients on the same server. Investigate native Mac interaction separately. |
 | Dec 14 | Could lowering effort actually slow the agent down? | [AlphaSignal reading](qwen4-reading.md): the upstream authors warn that retries can erase per-turn savings. Measure time to a verified outcome, including failed attempts. |
+| Dec 14 | We have abundant, disposable inference. Must it also be fast? | **Quality and sustained intelligence first.** The owner prefers OpenCode and the 80/20 rule. Spend extra turns where they protect evidence or reduce rework. [Paired trials](../results/2026-12-14/README.md) found no quality difference on a small task. Test realistic handoffs and error recovery before chasing speed, changing clients or building a harness. |
 
 ## Ideas to keep in view
 

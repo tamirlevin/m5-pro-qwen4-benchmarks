@@ -2,6 +2,8 @@
 
 13–14 December 2026 · Documentation review and local configuration inventory. **No DSH trial yet.** The initial comparison characterised OpenCode as static. That misses features of the installed OpenCode V2.5.1. The more useful distinction is between extending the client and replacing parts of the agent loop.
 
+**14 December update:** [OpenCode tests and practical workflow](../results/2026-12-14/README.md). The project now contains an original, explicitly tested QA skill. The owner prefers OpenCode; defer the five-way comparison until a repeatable quality problem warrants it.
+
 ## What we have and what to reuse
 
 The inspected setup had a working local Splash provider, three advisor profiles and an advisor command. We found no custom project skills, plugins, references or MCP servers in the inspected configuration. This describes that checkout, not every installation. Keep the existing provider routing; select local Splash explicitly for local trials.
