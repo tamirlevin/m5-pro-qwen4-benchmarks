@@ -28,6 +28,15 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 14 | Should every harness support PowerPoint? When would a different output serve people better? | [Reuse existing slide tools](#portable-presentation-production--14-december-2026). Keep evidence and decisions independent of the delivery format. Compare a deck and an interactive briefing on the work readers can actually do. |
 | Dec 14 | Does dividing work into small tasks lose the bigger picture? | [Test orientation before production](#orientation-before-production--14-december-2026). Distinguish information lost to summaries from knowledge that never appeared in the sources. |
 | Dec 14 | Does oMLX’s 80% reduction in verification time warrant an update? | [Keep Splash for single-request GGUF](#omlx-batched-verification--14-december-2026). Native MLX expert streaming is the more relevant lead for a 24 GiB Mac. |
+| Dec 14 | Which Apple Silicon developments on X merit a trial? | [Qwen4 oQ3h and SSD streaming](#oqh-and-expert-streaming--14-december-2026) warrant a release watch. Check posts against code, model cards and comparable workloads. |
+
+## oQh and expert streaming · 14 December 2026
+
+[Jun Kim’s post](https://x.com/jundotkim/status/2132097105623928970) led to two separate findings. The [oMLX 0.8.6rc2 release](https://github.com/jundot/omlx/releases/tag/v0.8.6rc2) reports Qwen4-35B-A3B Aya KL against BF16 on M3 Ultra: 0.182 for oQ3e, 0.106 for oQ3h and 0.087 for oQ4e. The 42% reduction measures how closely token probabilities match BF16. The 78% headline is for Inkling. Neither compares task accuracy with IQ3_XXS. The [oQ3h model card](https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp/blob/b49f164c381951e82854b686da6a29563378a23d/README.md) lists 16.9 GiB of weights with the lookup table on SSD. Its code KL values differ from the release table; keep those results separate.
+
+**After rc2**, [PR #6427](https://github.com/jundot/omlx/pull/6427) added expert streaming for oQh v2. On an M3 Ultra with a local Qwen4 oQ3h build, the author reported an engine memory increase at load of 17.76 GiB with all experts resident versus 7.09 GiB at 25% residency, lookup table on SSD in both. Three greedy replies matched (32-token limit, MTP and DFlash off). This is neither peak memory nor a long-context test on 24 GiB.
+
+Watch for a release containing #6427. Before a trial, check the public checkpoint and bundled tokenizer code. Compare one request at a time against Splash IQ3_XXS on a source-grounded correction task, increasing context only as memory allows. Record pressure, peak footprint, elapsed time and human corrections.
 
 ## oMLX batched verification · 14 December 2026
 
