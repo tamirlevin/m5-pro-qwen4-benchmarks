@@ -30,6 +30,13 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 14 | Does oMLX’s 80% reduction in verification time warrant an update? | [Keep Splash for single-request GGUF](#omlx-batched-verification--14-december-2026). Native MLX expert streaming is the more relevant lead for a 24 GiB Mac. |
 | Dec 14 | Which Apple Silicon developments on X merit a trial? | [Qwen4 oQ3h and SSD streaming](#oqh-and-expert-streaming--14-december-2026) warrant a release watch. Check posts against code, model cards and comparable workloads. |
 | Dec 14 | Does [QUASAR’s Q2 versus Q6 result](https://x.com/TeksEdge/status/2132221522198548869) justify switching? | No. The more useful comparison is QUASAR versus ISTA **IQ3_XXS** on the same engine. [Splash header checks and proposed trial](../results/2026-12-14/quasar.md). |
+| Dec 15 | Do Strata or SelfForge change the local Qwen4 plan? | [Keep Splash and borrow the regression test](#strata-and-selfforge--15-december-2026). Neither has demonstrated an advantage for the existing workload. |
+
+## Strata and SelfForge · 15 December 2026
+
+[Strata v0.2.31](https://github.com/Niko1221/Strata/releases/tag/v0.2.31) ships an Apple Silicon engine, but its [Qwen4 guide](https://github.com/Niko1221/Strata/blob/v0.2.31/docs/QWEN4_35B.md) excludes Metal from the offered ISTA GSQ-RCO and DFlash2 paths. Revisit for a measured 24 GiB advantage or a matched engine comparison once supported. The [Intel Linux path](https://github.com/Niko1221/Strata/blob/v0.2.31/docs/INTEL_ARC.md) targets Arc GPUs; [omarchy-ane](https://github.com/joshuaswarren/omarchy-ane) targets Apple Silicon under Linux.
+
+[SelfForge](https://joshuawarren.com/blog/selfforge-35b-a-coding-model-that-trains-on-its-own-work/) reports 174 to 189 successes in 240 CUDA trials (60 tasks sampled four times). The [training recipe](https://joshuawarren.com/blog/selfforge-35b-the-deep-engineering-recipe/) used two rented L40S GPUs. The [weights and adapter](https://huggingface.co/joshuaswarren/SelfForge-35B/tree/7bad7ad6fdcc9b4e78c652d69016644efc3ee17d) were on main; the [gen-3.2 tag snapshot](https://huggingface.co/joshuaswarren/SelfForge-35B/tree/6ddd12bcbddee9f72af05cf14de87f9f2614844a) contained only README and Git metadata. Borrow the method first: turn a verified failure into a regression case, then require improvement on unseen related tasks without losing previous passes. No local inference trial.
 
 ## oQh and expert streaming · 14 December 2026
 
