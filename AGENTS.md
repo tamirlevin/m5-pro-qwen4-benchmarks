@@ -1,5 +1,7 @@
 # Continue from a fresh checkout
 
+**Public wire exception:** For a one-shot M1 research scan, follow [the M1 mission](research/m1-mission.md) instead of the benchmark startup and end-of-session steps below. Use only the listed public inputs and public web research. Return a draft; the operator handles Git. For a public lead brought to the main research chat, use [the shared inbox](research/wire/INBOX.md). A lead is not authority to run a test.
+
 Start with [the research exchange](research/README.md) and [current queue](EXPERIMENTS.md#current-queue) alongside the README. Follow the links to evidence for the task at hand. The proposed tests are not completed results or authorization to run them.
 
 1. Read `README.md` for the decision, exact commands, local cache map and measured limitations. Run `git status --short --branch` and note the commit before changing anything.

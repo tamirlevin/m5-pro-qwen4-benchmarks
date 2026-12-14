@@ -1,8 +1,37 @@
 # Local AI wire · research brief
 
-15 December 2026 · Proposed pilot. This document creates no job or publication authority. The existing public research watch ends on 21 December 2026, Melbourne time.
+15 December 2026 · [M1 mission](m1-mission.md) · [Shared inbox and research log](wire/INBOX.md). The existing public research watch ends on 21 December 2026, Melbourne time. The M1 pilot is a separate manual invocation.
 
 **Question:** Can one short daily read replace repeated checks of developer feeds? A useful result changes what to test, what to avoid or what hardware to consider. A day with no change is a valid result.
+
+## Start on the M1
+
+Use a dedicated clone of this public repo, on `main`, with the updated, signed-in Codex CLI. Start at the repository root. For a new clone, use `git clone https://github.com/tamirlevin/m5-pro-qwen4-benchmarks.git` and `cd m5-pro-qwen4-benchmarks`. For an existing clone, check `git status -sb` first and use `git pull --ff-only` on clean `main`. Resolve any local work separately.
+
+```sh
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+report="research/wire/$stamp.md"
+codex --search -a never exec --sandbox read-only --ephemeral \
+  -m gpt-6.3-astra -o "$report" \
+  "Run the one-shot mission in research/m1-mission.md. Cutoff UTC: $stamp. Return the complete Markdown report only."
+```
+
+`--search` requests live web search. The sandbox applies to model commands; `-o` lets the CLI save the final answer as a new local draft. Use a fresh stamp per run. If Astra is unavailable, check the model picker before choosing another model. If search, authentication or output fails, inspect the CLI error; do not treat a missing file as a quiet day.
+
+**Gate:** read the draft locally first. Remove anything unsuitable for a public repository. A branch and its pull request are already public, even before merge. To send a reviewed report back to the main research chat, run these from the same shell, stopping on any error (requires GitHub write access and `gh`):
+
+```sh
+git switch -c "wire/$stamp"
+git add -- "$report"
+git diff --cached --check
+git diff --cached
+git commit -m "Review local AI evidence $stamp" -- "$report"
+git push -u origin "wire/$stamp"
+gh pr create --base main --head "wire/$stamp" --title "Local AI research $stamp" --body "Research draft for evidence review. No test or publication requested."
+git switch main
+```
+
+Send the PR link here for review. `main` holds accepted research and instructions. A draft can recommend a change to the mission, never change its own instructions. Pull the merged updates before the next run.
 
 ## One-run instructions
 
