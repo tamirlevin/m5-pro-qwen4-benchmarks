@@ -11,6 +11,8 @@
 
 ## Visual production and quality assurance
 
+**Reuse first.** Compare [existing PowerPoint skills](research/README.md#portable-presentation-production--14-december-2026) with the local baseline before writing more layout code. Build interactive HTML and editable PPTX from the same approved findings. Test which format better supports a decision, a challenge to the evidence and a subsequent edit.
+
 **Planned.** Does inspecting the rendered result help a local agent deliver clearer, more accurate work with fewer human corrections? [AI Signal and the first vision trial](results/2026-12-13/) establish two separate capabilities: operating a browser through text and answering simple questions about pixels. Neither establishes design judgement.
 
 1. **Extend the verified image path.** CLI `--file` passed with a temporary image-enabled profile. Test Desktop attachment and direct browser-tool handoff separately. Compare automatic-memory text and vision profiles with capped vision, one at a time. Increase actual prompt depth towards 100K only while pressure stays normal. Measure startup, switching time, text latency, image resolution, pressure, swap and thermal state before choosing always-on or on-demand vision.
