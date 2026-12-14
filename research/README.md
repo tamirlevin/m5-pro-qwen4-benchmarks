@@ -32,6 +32,7 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 14 | Does [QUASAR’s Q2 versus Q6 result](https://x.com/TeksEdge/status/2132221522198548869) justify switching? | No. The more useful comparison is QUASAR versus ISTA **IQ3_XXS** on the same engine. [Splash header checks and proposed trial](../results/2026-12-14/quasar.md). |
 | Dec 15 | Do Strata or SelfForge change the local Qwen4 plan? | [Keep Splash and borrow the regression test](#strata-and-selfforge--15-december-2026). Neither has demonstrated an advantage for the existing workload. |
 | Dec 15 | Would more memory, another chip family or a stronger model improve the work? | [Separate hardware from model quality](#hardware-and-model-choice--15-december-2026). Compare 64 and 128 GB laptops before considering a dedicated machine. |
+| Dec 15 | Could a scheduled researcher replace daily scrolling? Does it need a frontier model? | [Portable research brief and pilot](local-ai-wire.md). Test discovery separately from editorial judgement. Return private drafts before considering a specialist section on AI Signal. |
 
 ## Hardware and model choice · 15 December 2026
 
