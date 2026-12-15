@@ -51,7 +51,9 @@ Use **one** scheduler for the wire. The original automation belongs to the compu
 
 **Locked-screen test passed · 15 December 2026 (AEDT).** The M1 audit reported external power and an uninterrupted secure lock from 12:42:26.915 to 13:23:18.157. Omarchy's lock journal recorded the transitions despite `loginctl` showing `LockedHint=no`. OpenCode dispatched once at 12:47:18.020, 1 ms after the deadline. The live search, repository check and briefing finished at 12:48:09.616, 51.596 seconds after dispatch and over 35 minutes before unlock. This was an on-time run, distinct from the earlier catch-up.
 
-**Decision:** use native OpenCode scheduling for the bounded pilot. Keep the M1 logged in, powered, online and [manually locked](https://github.com/basecamp/omarchy/blob/v4.6.1/bin/omarchy-system-lock) with Desktop running. Check the first overnight delivery before relying on the daily wire. A single locked run does not establish reliability across nights, suspend or reboot.
+**Handoff · 15 December:** the M1 reported one active native OpenCode wire on `7360df6`, scheduled for 09:30 Melbourne time on 16–21 December, expiring at 23:00 on the 21st. Both M5 wire jobs were verified paused; its 08:15 Qwen quality checks remain active. Keep the M1 logged in, powered, online and [manually locked](https://github.com/basecamp/omarchy/blob/v4.6.1/bin/omarchy-system-lock) with Desktop running. The first overnight delivery is pending. Check for a completed draft in the dedicated session, its cutoff, repository revision and primary sources.
+
+**Setup reference:** the steps below are for commissioning a new host. Do not repeat them while the pilot is active.
 
 1. Open the clone **on the M1** in [OpenCode Desktop](https://opencode.ai/download). If needed, use `/connect` → OpenAI → [Sign in with ChatGPT](https://opencode.ai/docs/providers/#chatgpt). Select `openai/gpt-6.3-astra` in `/models` before sending a prompt.
 2. Check `opencode service status` and the effective default for this project. Back up any files before editing. If needed, set only the global `model` to `openai/gpt-6.3-astra` and add the manual-only Gemini rule to [global instructions](https://opencode.ai/docs/rules/): use Gemini only when explicitly selected, including for background work or fallback. Report conflicting agent, project or automation selections separately. An instruction is not a billing block.
@@ -83,7 +85,7 @@ Read back the saved job ID, next Melbourne run, expiry and how to pause.
 Do not change other jobs or enable any login or power settings.
 ```
 
-This mode delivers to the session. Move accepted reports into `research/wire/` through the same review gate as CLI drafts. Refresh `main` before a scan when there are new tips or accepted reports. The local agent cannot see a remote-only update. To stop, ask OpenCode on that host to pause the named automation by ID and verify `paused`.
+This mode delivers to the session. Move accepted reports into `research/wire/` through the same review gate as CLI drafts. Refresh clean `main` with `git pull --ff-only` after mission changes, committed tips or accepted reports. Once the [live inbox rules](wire/INBOX.md#daily-collection) are installed, new comments and email replies on issue #2 are read directly from GitHub at scan time. No pull per comment or second automation is needed. To stop, ask OpenCode on that host to pause the named automation by ID and verify `paused`.
 
 **Check the first scheduled morning:** close the chat view, leave the M1 awake and online with the [background service](https://opencode.ai/docs/troubleshooting/#check-the-background-service) running. Reopen the session and check the actual report, cutoff and sources. A triggered prompt is not proof of a completed scan. The next test is a reboot without opening the app. Do not assume the service or credentials survive logout.
 

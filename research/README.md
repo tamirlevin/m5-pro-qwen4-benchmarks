@@ -37,6 +37,7 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 15 | Did QUASAR IQ3_XXS earn a switch? | [Keep ISTA](../results/2026-12-15/). Both passed 7/8 coding attempts. On the evidence repeat, QUASAR matched 7/8 answers vs ISTA 5/8 ignoring format. Only one of 16 was both correct and bare JSON. Test inclusive totals and missing evidence on fresh prompts. |
 | Dec 15 | Did the first M1 wire change the next comparison? | [Yes: Splash 1.8.2 shipped just after the cutoff](#first-m1-wire-review--15-december-2026). A same-runtime oQ3h comparison is now possible in principle. Check 24 GiB fit first. |
 | Dec 15 | Can the M1 run research unattended? | [Two one-shot checks](local-ai-wire.md#desktop-pilot-on-the-m1): one recovered after login; the other dispatched 1 ms after its deadline and finished while securely locked. Use native scheduling for a bounded daily pilot. Overnight reliability remains untested. |
+| Dec 15 | How can a reader send links from any device? | [One public GitHub thread](wire/INBOX.md) accepts browser comments and email replies without a mailbox integration. After a one-time mission refresh, verify that one owner reply reaches the next draft once, after independent discovery. |
 
 ## First M1 wire review · 15 December 2026
 
