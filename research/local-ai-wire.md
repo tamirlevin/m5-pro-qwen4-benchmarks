@@ -18,7 +18,7 @@ codex --search -a never exec --sandbox read-only --ephemeral \
 
 `--search` requests live web search. The sandbox applies to model commands; `-o` lets the CLI save the final answer as a new local draft. Use a fresh stamp per run. If Astra is unavailable, check the model picker before choosing another model. If search, authentication or output fails, inspect the CLI error; do not treat a missing file as a quiet day.
 
-**Gate:** read the draft locally first. Remove anything unsuitable for a public repository. A branch and its pull request are already public, even before merge. To send a reviewed report back to the main research chat, run these from the same shell, stopping on any error (requires GitHub write access and `gh`):
+**Gate:** read the draft locally first. Remove anything unsuitable for a public repository. Check the commit identity with `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally; use a public handle and GitHub no-reply address. A branch and its pull request are already public, even before merge. To send a reviewed report back to the main research chat, run these from the same shell, stopping on any error (requires GitHub write access and `gh`):
 
 ```sh
 git switch -c "wire/$stamp"
@@ -35,13 +35,29 @@ Send the PR link here for review. `main` holds accepted research and instruction
 
 ## Close the first run
 
-When `codex exec` returns to the prompt, the run is over. `--ephemeral` skips saved session history; `-o` keeps the final Markdown file. There is no terminal process to leave open. Read the [first report rendered by GitHub](https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/6647b2f4230d8b905d0b0de090fe0e6303943527/research/wire/20261214T235942Z.md). The branch is already pushed. If accepting it, [compare it against main](https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/compare/main...wire%2F20261214T235942Z), review the single report, create the PR and merge. On the M1, check `git status -sb`. With a clean tree, `git switch main` and `git pull --ff-only`. Confirm `git ls-tree --name-only HEAD research/wire/` includes the report. This makes it available as prior evidence to the next session.
+When `codex exec` returns to the prompt, the run is over. `--ephemeral` skips saved session history; `-o` keeps the final Markdown file. The [first report](wire/20261214T235942Z.md) was accepted unchanged in `5d838bf`, with [subsequent verification](README.md#first-m1-wire-review--15-december-2026) recorded separately. On the M1, check `git status -sb`. With a clean tree, `git switch main` and `git pull --ff-only`. Confirm `git ls-tree --name-only HEAD research/wire/` includes the report. This makes it available as prior evidence to the next session.
 
 ## Desktop pilot on the M1
 
 Use **one** scheduler for the wire. The original automation belongs to the computer that created it. Moving a Git repository does not transfer the schedule or provider sign-in. A one-off side-by-side comparison is useful; retiring or extending a schedule is a separate decision.
 
-For a readable in-app briefing, open the clean clone **on the M1** in [OpenCode Desktop](https://opencode.ai/download) for Linux ARM64. Check `opencode service status` and select `openai/gpt-6.3-astra` in `/models` in a **new dedicated session**. Codex CLI sign-in alone does not prove that OpenCode has provider or live search access. Paste this setup request once:
+**Configuration check · 15 December 2026.** The initial M1 audit found 2.5.1 packages but a 2.2.6 server. Search worked through `console-openai/gpt-6.3-astra` in a different folder. The follow-up from the M1 reported a 2.5.1 server, direct ChatGPT OAuth, `openai/gpt-6.3-astra` as global default, loaded instructions, automation tools and access to the research clone. No job was created. Provider labels do not verify subscription tiers. Keep `"update": "disable"` on the pacman-managed host: it controls [OpenCode's own update checks](https://opencode.ai/docs/config/#updates), not scheduled research.
+
+**Logout test · 15 December 2026 (AEDT).** The M1 reported that its one-shot check survived in storage. The user manager stopped at 12:10:41 before the 12:14:28 deadline. After login the service started at 12:23:54 reporting **2.2.6** again, with no automation API. At inspection the job was active, overdue and unexpired, with zero runs and no briefing. This tests logout, not screen lock. It does not establish whether 2.5.1 would recover a missed run.
+
+**Correction later that day:** the M1 traced two launchers to separate installations. The system 2.5.1 server replaced the user-installed 2.2.6 server. The original job recorded `lastRunAt` at 12:27:41.974, 104 ms after the 2.5.1 startup log and 793.867 seconds after its deadline. Status `done`, one run, `late`, no failures. This strongly points to recovery by 2.5.1. [Dispatch and answer times differ](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/core/src/automation.ts#L568-L612). The original session received the completed briefing at 12:28:13.121, correctly identifying `45a2000` and [Splash 1.8.2](https://github.com/incoai/splash/releases/tag/1.8.2). The need for an open conversation remains untested.
+
+**Cleanup and idle policy, 15 December:** the M1 reported removal of 2.2.6, one registered launcher and the same running system 2.5.1 service. `StopIdleSessionSec=infinity` and `IdleAction=ignore`; no idle logout or automatic suspend on external power was found. The machine was discharging during inspection. [Omarchy Stay Awake](https://github.com/basecamp/omarchy/blob/v4.6.1/manual/13-toggles-idle-screensaver.md#idle) suppresses automatic locking, so waiting past 42 minutes alone would not test a locked desktop.
+
+**Locked-screen test passed · 15 December 2026 (AEDT).** The M1 audit reported external power and an uninterrupted secure lock from 12:42:26.915 to 13:23:18.157. Omarchy's lock journal recorded the transitions despite `loginctl` showing `LockedHint=no`. OpenCode dispatched once at 12:47:18.020, 1 ms after the deadline. The live search, repository check and briefing finished at 12:48:09.616, 51.596 seconds after dispatch and over 35 minutes before unlock. This was an on-time run, distinct from the earlier catch-up.
+
+**Decision:** use native OpenCode scheduling for the bounded pilot. Keep the M1 logged in, powered, online and [manually locked](https://github.com/basecamp/omarchy/blob/v4.6.1/bin/omarchy-system-lock) with Desktop running. Check the first overnight delivery before relying on the daily wire. A single locked run does not establish reliability across nights, suspend or reboot.
+
+1. Open the clone **on the M1** in [OpenCode Desktop](https://opencode.ai/download). If needed, use `/connect` → OpenAI → [Sign in with ChatGPT](https://opencode.ai/docs/providers/#chatgpt). Select `openai/gpt-6.3-astra` in `/models` before sending a prompt.
+2. Check `opencode service status` and the effective default for this project. Back up any files before editing. If needed, set only the global `model` to `openai/gpt-6.3-astra` and add the manual-only Gemini rule to [global instructions](https://opencode.ai/docs/rules/): use Gemini only when explicitly selected, including for background work or fallback. Report conflicting agent, project or automation selections separately. An instruction is not a billing block.
+3. Start a fresh session **without selecting a model**. A [session selection overrides the default](https://opencode.ai/docs/models/). Verify Astra, one live public search with a primary link and access to the automation list. This checks readiness; it does not start a job.
+
+Once the M1 has the accepted report on `main` and is selected as the scheduler host, paste this setup request once in the dedicated session:
 
 ```text
 Set up a bounded pilot on this M1 only. First check that this is the Linux

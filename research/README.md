@@ -35,6 +35,16 @@ These are edited exchanges, not verbatim transcripts. Dates refer to the researc
 | Dec 15 | Could a scheduled researcher replace daily scrolling? Does it need a frontier model? | [Portable research brief and pilot](local-ai-wire.md). Test discovery separately from editorial judgement. Return private drafts before considering a specialist section on AI Signal. |
 | Dec 15 | How do human tips and independent M1 discoveries meet? | [Start the M1 CLI](local-ai-wire.md#start-on-the-m1) with the [mission](m1-mission.md). Review both routes together in the [shared inbox and research log](wire/INBOX.md). Keep public tips distinct from verified evidence and proposed tests. |
 | Dec 15 | Did QUASAR IQ3_XXS earn a switch? | [Keep ISTA](../results/2026-12-15/). Both passed 7/8 coding attempts. On the evidence repeat, QUASAR matched 7/8 answers vs ISTA 5/8 ignoring format. Only one of 16 was both correct and bare JSON. Test inclusive totals and missing evidence on fresh prompts. |
+| Dec 15 | Did the first M1 wire change the next comparison? | [Yes: Splash 1.8.2 shipped just after the cutoff](#first-m1-wire-review--15-december-2026). A same-runtime oQ3h comparison is now possible in principle. Check 24 GiB fit first. |
+| Dec 15 | Can the M1 run research unattended? | [Two one-shot checks](local-ai-wire.md#desktop-pilot-on-the-m1): one recovered after login; the other dispatched 1 ms after its deadline and finished while securely locked. Use native scheduling for a bounded daily pilot. Overnight reliability remains untested. |
+
+## First M1 wire review · 15 December 2026
+
+The [first accepted report](wire/20261214T235942Z.md) covered both queued leads and six other entries. Its 23:59:42 UTC cutoff on 14 December preceded [Splash 1.8.2 publication](https://api.github.com/repos/incoai/splash/releases/tags/1.8.2) by eight seconds. The [tag includes #1243](https://github.com/incoai/splash/compare/fc2a2f9...1.8.2), the [release names Jundot oQ3h](https://github.com/incoai/splash/blob/1.8.2/docs/models.md#oqh-v2), and [the pinned config](https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp/blob/b49f164c381951e82854b686da6a29563378a23d/config.json) declares v2.
+
+Two qualifications matter for interpreting the measurements. The publisher's 95.8% top-token agreement on 96 prefixes was against UD-Q4_K_M, not ISTA or BF16. [oMLX #6439](https://github.com/jundot/omlx/pull/6439) measured **Swift**-Qwen4 oQ4e with MTP on a 36 GB M4 Max. Its 24.47 GiB peak is not a measurement of oQ3h on Splash.
+
+Keep ISTA on 1.8.0. If authorised, isolate 1.8.2, run ISTA as the runtime control, then check oQ3h at short context before scaling the same signed-correction test under a matched memory cap. This compares packages, not just quantisation: the Jundot table is not the incumbent BF16 table. The draft documents useful judgement but cannot establish discovery recall or independent search order. Future reports should name one off-watchlist search and its outcome, even when nothing qualifies.
 
 ## Hardware and model choice · 15 December 2026
 
