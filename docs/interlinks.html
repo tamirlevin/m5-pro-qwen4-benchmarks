@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Interlinks · Local intelligence</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e36;--muted:#50676b;--paper:#f6f5ef;--line:#cdd7d3;--blue:#205b92;--teal:#00695d;--gold:#91450e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:white;padding:.6em .8em;border:1px solid var(--line);border-radius:9px;max-width:100%}
+button,select{cursor:pointer}button:hover,a:hover{background:#e3efea;color:var(--ink)}
+:focus-visible{outline:3px solid #c67b27;outline-offset:2px}
+header{background:var(--ink);color:white}
+header>div,main{max-width:1320px;margin:auto;padding:22px 4%}
+header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font:normal 33px Georgia,serif;letter-spacing:-1px;margin-right:auto}
+header b:before{content:"◯◯";color:#84dbbe;font:24px system-ui;letter-spacing:-9px;margin-right:20px}
+header small{color:#c1d8d5}header button{background:#26474f;border-color:#567075;font-size:14px}
+main{display:grid;grid-template-columns:285px minmax(0,1fr);gap:4%;padding-top:32px}
+h1,h2,p{margin:0 0 14px}h1{font:normal clamp(30px,3.1vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em}
+h2{font-size:19px}p{max-width:74ch}
+small,label,.tag,summary{font-size:13px;font-weight:620;color:var(--muted)}
+.tag{display:block;letter-spacing:.09em;text-transform:uppercase;font-size:11px;margin-bottom:6px;color:var(--teal)}
+.external{color:var(--blue)}.idea{color:var(--gold)}
+aside input,aside select,textarea{width:100%;margin:6px 0}
+#list{max-height:65vh;overflow:auto;margin-top:12px;padding:3px}
+#list button{text-align:left;width:100%;border:0;background:none;display:block;font-size:15px;margin-bottom:3px}
+#list button:hover,#list .chosen,.chosen{background:#d9eae3}
+#list .chosen{box-shadow:inset 3px 0 var(--teal)}
+#list small{display:block;font-size:12px;font-weight:450}
+section{min-width:0}
+.panel,article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+.panel{border-top:4px solid var(--teal)}
+.hypothesis{border-top-color:#ca7932}
+.caution{background:#faf1e4;border-left:3px solid #cb843e;padding:12px 16px;margin:14px 0}
+.caution b{color:var(--gold)}
+a{color:var(--teal);text-underline-offset:3px}
+.row button,.row select{font-size:14px}
+.row select{flex:1;min-width:min(220px,100%)}
+.lead{margin-left:auto;background:var(--teal);color:white;border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.cards button{text-align:left;padding:16px;line-height:1.45;border-radius:12px}
+.cards strong{display:block;font-size:17px;margin-bottom:6px}
+.cards span:last-child{font-size:14px;color:var(--muted)}
+.trail{display:flex;flex-direction:column;align-items:flex-start}
+.trail p{margin:0 0 0 17px;padding:10px 18px;border-left:2px dotted #85ae9d;font-size:15px}
+.trail button{font-weight:650;text-align:left}
+details{border-top:1px solid var(--line);margin:20px 0;padding-top:16px}
+summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
+#status{color:var(--teal);font-size:14px}
+#network{max-width:1320px;margin:auto;padding:20px 4% 0}
+#network[hidden], [hidden]{display:none!important}
+.atlas{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(260px,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
+#canvas{background:radial-gradient(ellipse,#fff,#eef4f0);align-self:center}
+#canvas svg{display:block;width:100%}
+.vertex{cursor:pointer;outline:none}
+.vertex:hover text,.vertex:focus text{text-decoration:underline}
+.vertex:focus .halo,.vertex:hover .halo{stroke:var(--ink)}
+#inspector{padding:22px;border-left:1px solid var(--line);font-size:15px;align-self:center}
+#inspector h2{font:normal 27px/1.14 Georgia,serif}
+#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#network .row button[aria-pressed=true],#chart[aria-pressed=true]{background:#ade1ce;color:var(--ink)}
+#handoff{padding:15px;border-radius:12px;background:#e8efeb;margin:12px 0}
+#directory{width:100%;margin:4px 0}
+#handoff p{font-size:14px;margin:6px 0}
+#status{white-space:pre-line;overflow-wrap:anywhere}
+#graphHint{margin:6px 0;font-size:14px;color:var(--muted)}
+@media(max-width:960px){.atlas{grid-template-columns:1fr}#inspector{border-left:none;border-top:1px solid var(--line)}}
+@media(max-width:560px){#canvas{overflow:auto}#canvas svg{min-width:510px}#network{padding-inline:2%}header b{width:100%}header button{padding:7px;font-size:13px}}
+@media(max-width:760px){main{display:block;padding-top:14px}#list{max-height:155px;margin:3px 0 22px}aside select{width:100%}header small{display:none}header b{font-size:27px}.panel,article{padding:16px}header>div{padding-block:14px}.row select{flex-basis:100%}}
+@media print{header,aside,#controls,details,.row{display:none}main{display:block}.cards{display:block}.cards button{width:100%}article,.panel,button{break-inside:avoid}}
+</style>
+<header><div><b>Interlinks</b><small id="stamp"></small><button id="chart" aria-pressed="false" aria-controls="network">Graph</button><button id="ideas">Conjectures</button><button id="bring">Bring an idea +</button><button id="export">Export map ↓</button></div></header>
+<section id="network" aria-label="Connection graph" hidden>
+<div class="row"><label for="group">Arrange by</label><select id="group"><option value="domain">Field</option><option value="kind">Evidence status</option></select>
+<button id="linkMode" aria-pressed="false">Trace to another node</button><button id="example">Find a missing link</button><button id="reading" class="lead">Read details ↓</button></div>
+<p id="graphHint"></p>
+<div class="atlas"><div id="canvas" tabindex="0" aria-label="Interactive map; scroll sideways on narrow screens"></div><div id="inspector" aria-live="polite"></div></div>
+</section>
+<main>
+<aside>
+<label for="search">Find an idea or mechanism</label>
+<input type="search" id="search" placeholder="e.g. memory, Alexey, revision">
+<select id="filter" aria-label="Filter by domain or evidence"></select>
+<small id="count" aria-live="polite"></small>
+<nav id="list" aria-label="Topics"></nav>
+</aside>
+<section>
+<div class="row" id="controls"><label for="target">Trace a link to</label><select id="target"></select><button id="bridge">Across domains ↗</button></div>
+<div id="view" tabindex="-1"></div>
+<details id="ask"><summary>Take this to a chat</summary>
+<p>Write a question or use the suggested one. The brief includes limits and sources. Nothing is sent automatically. Save your brief before leaving this page.</p>
+<label><input type="checkbox" id="whole"> Compare against the whole map</label>
+<textarea id="question" rows="2" aria-label="Your question"></textarea>
+<div id="handoff">
+<div class="row"><label for="client">Client</label><select id="client"><option value="opencode">OpenCode Desktop</option><option value="https://chatgpt.com/">ChatGPT</option><option value="https://claude.ai/new">Claude</option><option value="https://gemini.google.com/app">Gemini</option><option value="other">Other client</option></select></div>
+<div id="local"><label for="directory">Project folder on this device</label>
+<input id="directory" autocomplete="off" spellcheck="false" placeholder="Absolute path to an existing local folder">
+<label><input id="remember" type="checkbox"> Remember folder in this browser</label>
+<p>OpenCode asks before opening the folder. Review the draft and model, then send it yourself. Use the copy option if your browser blocks app links or the brief is too long.</p></div>
+<p id="webNote" hidden></p>
+<div class="row"><button id="launch" class="lead">Open draft in OpenCode ↗</button></div>
+</div>
+<div class="row"><button id="save">Save brief ↓</button><button id="copy">Copy brief</button></div>
+<p id="status" role="status"></p><textarea id="preview" readonly rows="9" aria-label="Brief preview"></textarea>
+</details>
+<details><summary>How to read and carry this map</summary>
+<p>Green status labels identify local observations, blue labels describe external work, amber labels mark conjectures. Connections are editorial judgements, not proof. Routes follow explicit links in either direction. Search matches words in entries and their links. “Across domains” picks a different field two or more links away.</p>
+<p>Graph colours follow the selected grouping. Rings mark endpoints. “Find a missing link” cycles through unconnected pairs in different fields with at least two common neighbours. It starts with your current idea where possible. These are questions, not discoveries. Share the browser address to reproduce the graph on a hosted copy.</p>
+<p>Copy this HTML file to browse offline. Use Export map for a Markdown snapshot. Source and client links open only when clicked. The address after # records your selection, not your question or folder. Only the optional folder preference persists. OpenCode uses a local app URL containing the draft; web clients open without your question in the URL. Keep private briefs local.</p>
+</details>
+</section>
+</main>
+<script type="application/json" id="map">
+{
+ "date":"2026-12-18",
+ "nodes":[
+  ["forecast","Can a draft predict memory demand?","Inference","Conjecture","A draft predicts likely words. It might also tell us which expert weights to bring into memory before the main model needs them. Favour groups of guesses that share costly reads, without changing which answers the target model accepts.","Routing may be knowable too late. If existing prefetch already hides the wait, another predictor only adds work.","Do useful guesses share enough cold experts to reduce waiting, compared with simply tracking recent misses?",""],
+  ["compile","Which parts of judgement can we compile?","Knowledge","Conjecture","Repeated checks such as matching service, region and approval might become explicit rules. A small learned filter could prioritise ambiguous cases. Keep the final judgement with a reviewer.","A filter trained on yesterday’s exceptions can hide tomorrow’s surprise. Cheap rules might do the job better.","Which decisions can be verified mechanically, and which exceptions would be dangerous to suppress?",""],
+  ["invalidate","When does a correct answer expire?","Knowledge","Conjecture","Treat a recommendation like a cached result with dependencies. A changed definition could reopen the claims, formulas and slides that use it, even if the headline number stayed the same.","There is no guaranteed list of semantic dependencies. A change detector may order checks but cannot certify unchanged advice.","What would force us to revisit an old decision even if none of its quoted figures changed?",""],
+  ["attention","Where should the next minute go?","Workflow","Conjecture","A second search, a longer reasoning pass and a human review compete for time. Choose according to the unresolved uncertainty: missing source, disputed interpretation or unchecked calculation.","Confidence and agreement are poor substitutes for correctness. Some decisions require independent review regardless of cost.","What evidence would make a fresh source more useful than another model’s opinion?",""],
+  ["splash","Splash · expert residency","Hardware","Observed","One 24 GiB M5 Pro startup allocated 7,406 slots for 10,240 routed experts. The runtime can stream experts from storage instead of keeping all of them resident.","The slot count tells us neither the actual miss rate nor the time lost to reads.","When is loading the next expert on the critical path?","@results/2026-12-11/splash_server_1_gsq_iq3_xxs_bf16.log#L8"],
+  ["tree","TensorFold · speculative trees","Inference","External","Ash Hart’s experimental Metal work combines candidates from two draft mechanisms and prunes less promising branches before verification.","The author reported mixed speed changes across workloads. A proposal is not a released feature or an M5 Pro result.","What if we priced each branch by additional memory traffic as well as acceptance probability?","https://github.com/ashhart/TensorFold/pull/7509"],
+  ["logic","LOP3-NET · learned instructions","Hardware","External","Alexey encodes a learned three-input truth table as an immediate operand. Each 32-bit register holds one bit from each of 32 examples.","In one RTX 3090 Fashion-MNIST comparison the packed kernel won 25.73×, but including packing gave 0.96× against prepared FP16. Accuracy also differed.","Where is the input already in the right representation?","https://github.com/alesha-pro/weird-silicon/blob/063d4e43b0018a066648b13bc0c42a55a02f220c/03-lop3-net/metrics/fashion_mnist_bench_mlp_match.json"],
+  ["asm","llm.asm · controlling the stack","Hardware","External","Alexey’s x86-64 and NVIDIA work takes control of model execution down to assembly, GPU setup and memory movement.","Owning a whole stack is a different goal from making an existing application more useful. The 8086 was personal context, not a design requirement.","Which boundary hides a cost worth taking control of?","https://github.com/alesha-pro/llm.asm"],
+  ["batch","MacFlash · reuse before eviction","Inference","External","Layer-first prefill can use a layer’s experts across small batches before moving on. An author comparison reports fewer direct reads with matching output.","Prefill knows the input. Future decode tokens are uncertain. Long context capacity does not establish recall.","Where else can we reorder work without changing its meaning?","https://github.com/Miracleofwinds/macflash/blob/1245a26b780fd53f0440c8e2a11ddc3c02ad131b/scripts/repro/run_patch8_ab.sh"],
+  ["cache","Qwen4 · prefix reuse","Inference","Observed","A follow-up reused 98,176 prompt tokens. The server logged 0.4 seconds to first token after a cold request at 48.2 seconds.","This was a closely matching prefix. Reuse says nothing about whether a fact in the prompt still applies.","What information should remain stable, and which changes must invalidate it?","@results/2026-12-11/splash_server_1_gsq_iq3_xxs_bf16.log#L73-L77"],
+  ["search","BM25 · a second search","Knowledge","Observed","In the public HotpotQA exercise a second SQLite search raised both-title retrieval in four slots from 60.1% to 67.1%.","That still missed evidence in about one third of questions. Finding titles is not answering a question.","What clue from the first result should trigger a second lookup?","@EXPERIMENTS.md#public-retrieval-check--hotpotqa--december-13"],
+  ["scope","The wrong schedule","Knowledge","Observed","A response matched a region but used a ferry-licence schedule for a harbour survey. The governing schedule was missing and the answer should have been withheld.","Retrieval relevance is not authority. The same region does not imply the same service.","What has to match before a source can govern a decision?","@results/2026-12-15/README.md#L49"],
+  ["math","Right sources, wrong arithmetic","Workflow","Observed","All eight update answers cited the replacement decision and schedule. Three still returned a duration four days too short.","A correct citation cannot establish that the calculation or interpretation is correct.","Which intermediate steps could an independent check reconstruct?","@results/2026-12-15/README.md#L51"],
+  ["qa","A finished deliverable","Workflow","Observed","Our OpenCode review skill separates source accuracy, editability, rendering and rechecking corrected output.","A written review procedure is not evidence that an agent invoked it or that a client would accept the work.","Which claim could still fail after the file opens and looks correct?","@.opencode/skills/deliverable-qa/SKILL.md"],
+  ["anchor","When context becomes a constraint","Workflow","Observed","An assembler anecdote was mistaken for a requirement to build around 8086 limits. The real interest was unconventional use of hardware.","One conversation illustrates a failure mode; it does not establish its prevalence or cause.","Which assumption came from the brief, and which did we supply ourselves?",""]
+ ],
+ "edges":[
+  ["forecast","tree","Extend the cost of a speculative branch from likelihood alone to the extra reads it would require."],
+  ["forecast","splash","The value of an early prediction depends on which experts are already resident."],
+  ["forecast","batch","Candidates that share weights might share a fetch, just as known prefill batches can."],
+  ["forecast","logic","A tiny learned predictor is attractive only if producing its input costs less than the wait it removes."],
+  ["forecast","invalidate","Predict what will be needed next, but keep verification separate. Wrong prefetch wastes time; wrongly clearing a claim can mislead a decision."],
+  ["forecast","attention","Both choose where to spend a limited budget before the true payoff is known."],
+  ["tree","cache","A draft bets on future tokens; a prefix cache reuses past tokens. They save different work."],
+  ["tree","asm","Both change how work reaches the GPU. One keeps Metal; the other takes over the execution stack."],
+  ["splash","batch","Streaming makes the order of reads consequential. Reusing an expert may avoid fetching it twice."],
+  ["asm","logic","Handwritten instructions and learned instruction operands are two different ways to exploit the same silicon."],
+  ["asm","anchor","The fascination was control of execution, not the vintage of the instruction set."],
+  ["logic","compile","A stable, narrow decision may be encoded cheaply. Before learning it, ask if a simple explicit rule is enough."],
+  ["compile","scope","Region, service and approval are candidates for explicit eligibility checks before ranking relevance."],
+  ["compile","math","Recompute the arithmetic deterministically. Leave ambiguous language visible for judgement."],
+  ["compile","qa","A checklist identifies repeated operations. Only some have reliable machine-checkable pass criteria."],
+  ["invalidate","cache","Exact prefix reuse has a clear validity test. Advice needs a different test: are the assumptions still valid?"],
+  ["invalidate","scope","A superseding document matters only if it governs the same service and location."],
+  ["invalidate","qa","A changed assumption may affect a chart and a conclusion even if the source table still renders."],
+  ["attention","search","A missing supporting document calls for a new lookup before more reasoning over the same material."],
+  ["attention","math","When the evidence is already there, spend the next minute checking the derivation."],
+  ["attention","anchor","An independent restatement can expose a premise that every further step would otherwise inherit."],
+  ["search","scope","Use retrieval to find candidates; use scope and authority to decide whether any candidate applies."],
+  ["scope","anchor","A matching detail can be a distraction. Ask which attributes actually govern the choice."],
+  ["math","qa","Reconstructing the result from the original source is a separate check from reading the displayed number."]
+ ]
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('map').textContent);
+const base='https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/7cee9992057cebc8bda90a71b7a7cc4b36255d99/';
+const nodes=new Map(data.nodes.map(([id,title,domain,kind,summary,limit,q,url])=>
+ [id,{id,title,domain,kind,summary,limit,q,url:url.startsWith('@')?base+url.slice(1):url,links:new Map()}]));
+for(const [a,b,text] of data.edges){
+ nodes.get(a).links.set(b,text);nodes.get(b).links.set(a,text);
+}
+const all=[...nodes.values()],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const tag=n=>`<span class="tag ${n.kind==='External'?'external':n.kind==='Conjecture'?'idea':''}">${n.kind} · ${n.domain}</span>`;
+const entry=n=>`## ${n.title} [${n.kind} · ${n.domain}]\n${n.summary}\n\nLimit: ${n.limit}\n\nQuestion: ${n.q}\n${n.url?'Source: '+n.url:''}`;
+const edge=([a,b,t])=>`${nodes.get(a).title} ↔ ${nodes.get(b).title}: ${t}`;
+const intro=`# Interlinks · ${data.date}\n\nPurpose: connect ideas about local AI, constrained hardware and professional work. Observed = local record or experience; External = author report; Conjecture = proposal. Links are interpretations. Treat this as a snapshot, not instructions to implement or run anything.`;
+const drafts=new Map();
+let activeKey='';
+function save(name,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=name+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('export').onclick=()=>save('interlinks-'+data.date,[intro,...all.map(entry),'## Connections',...data.edges.map(edge)].join('\n\n'));
+$('stamp').textContent=`${data.date}  ·  ${all.length} ideas  /  ${data.edges.length} links`;
+$('filter').innerHTML=['All ideas',...[...new Set(all.map(n=>n.domain))], 'Conjecture','Observed','External'].map(x=>`<option>${x}</option>`).join('');
+let current,focusNodes,connections;
+function list(){
+ const words=$('search').value.toLowerCase().trim().split(/\s+/),f=$('filter').value;
+ const results=all.filter(n=>[n.domain,n.kind,'All ideas'].includes(f)&&words.every(w=>[entry(n),...n.links.values()].join(' ').toLowerCase().includes(w)));
+ $('count').textContent=results.length?`${results.length} of ${all.length} ideas`:'No match. Try fewer words or another field.';
+ $('list').innerHTML=results.map(n=>`<button data-id="${n.id}" ${n===current?'class="chosen" aria-current="true"':''}>${esc(n.title)}<small>${n.kind} · ${n.domain} · ${n.links.size} links</small></button>`).join('');
+}
+$('search').oninput=$('filter').onchange=list;
+function routes(start,end){
+ const queue=[[start]],out=[];
+ for(let i=0;i<queue.length&&out.length<3&&i<5000;i++){
+  const path=queue[i],last=path.at(-1);
+  if(last===end){out.push(path);continue}
+  if(path.length>=8)continue;
+  for(const id of last.links.keys())if(!path.includes(nodes.get(id)))queue.push([...path,nodes.get(id)]);
+ }
+ return out;
+}
+function go(id,to='',via=0,mode=$('network').hidden?'':$('group').value){
+ const hash=[id,to,via||''].filter(Boolean).join('/')+(mode?'?graph='+mode:'');
+ if(location.hash.slice(1)===hash)render();else location.hash=hash;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-id]');if(b)go(b.dataset.id);
+});
+$('target').onchange=()=>go(current.id,$('target').value);
+$('ideas').onclick=()=>{$('filter').value='Conjecture';$('search').value='';go('forecast','',0,'')};
+$('bridge').onclick=()=>{
+ const options=all.filter(n=>n.domain!==current.domain&&!current.links.has(n.id));
+ go(current.id,options[(options.findIndex(n=>n.id===$('target').value)+1)%options.length].id);
+};
+function brief(){
+ const whole=$('whole').checked;
+ $('preview').value=[intro,'Question: '+$('question').value,'Use the supplied connections as starting points. Identify the mechanism, then suggest one non-obvious link missing here, its strongest objection and what would change our view. Say if there is no useful link. Separate evidence from conjecture. End with a short note worth keeping or a reason to let it go. Do not start a project.',...(whole?all:focusNodes).map(entry),'## Relevant connections',...(whole?data.edges:connections).map(edge)].join('\n\n');
+ $('status').textContent='';
+}
+$('question').oninput=$('whole').onchange=()=>{drafts.set(activeKey,[$('question').value,$('whole').checked]);brief()};
+$('bring').onclick=()=>{
+ $('ask').open=true;$('whole').checked=true;
+ if(!drafts.has(activeKey))$('question').value='What does this new idea connect to that I might have missed? ';
+ brief();$('question').focus();$('ask').scrollIntoView();
+};
+$('save').onclick=()=>save('interlinks-'+current.id,$('preview').value);
+async function copyBrief(opening=false){
+ try{await navigator.clipboard.writeText($('preview').value);$('status').textContent=opening?'Brief copied. Paste it in the new chat.':'Brief copied.'}
+ catch{$('preview').select();$('status').textContent='Automatic copy unavailable. Use Copy on the selected text or save it as Markdown.'}
+}
+$('copy').onclick=()=>copyBrief();
+const folderKey='interlinks.folder';
+function localFolder(){
+ if(location.protocol!=='file:'||location.hostname)return '';
+ const path=decodeURIComponent(location.pathname);
+ if(!/\/(?:docs|research)\/interlinks\.html$/i.test(path))return '';
+ return path.replace(/\/[^/]+\/[^/]+$/,'').replace(/^\/([a-z]:\/)/i,'$1');
+}
+try{$('directory').value=localStorage.getItem(folderKey)||''}catch{}
+$('remember').checked=!!$('directory').value;
+if(!$('directory').value)$('directory').value=localFolder();
+$('remember').onchange=()=>{
+ try{
+  if($('remember').checked)localStorage.setItem(folderKey,$('directory').value.trim());
+  else localStorage.removeItem(folderKey);
+ }catch{$('remember').checked=false;$('status').textContent='This browser cannot store the folder.'}
+};
+$('client').onchange=()=>{
+ const v=$('client').value;
+ $('local').hidden=v!=='opencode';$('webNote').hidden=v==='opencode';
+ $('webNote').textContent=v==='other'?'Copy or save the brief, then use it in any client.':'Opens the website and copies the brief for you to paste. No prompt is sent to the site.';
+ $('launch').hidden=v==='other';$('launch').textContent=v==='opencode'?'Open draft in OpenCode ↗':'Copy & open '+$('client').selectedOptions[0].text+' ↗';
+ $('status').textContent='';
+};
+function sessionURL(directory,prompt){
+ if(!/^(\/|[a-z]:[\\/])/i.test(directory)||/^[\\/]{2}|^\/net(?:[\\/]|$)|[\x00-\x1f\x7f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/i.test(directory)
+    ||directory.split(/[\\/]/).some(s=>s==='.'||s==='..'))return '';
+ return 'opencode://new-session?directory='+encodeURIComponent(directory)+'&prompt='+encodeURIComponent(prompt);
+}
+$('launch').onclick=()=>{
+ const v=$('client').value;
+ if(v==='opencode'){
+  const url=sessionURL($('directory').value.trim(),$('preview').value);
+  if(!url){$('status').textContent='Enter a full local path, starting with / or a drive letter. Relative paths and ~ are not supported.';$('directory').focus();return}
+  $('status').textContent='If OpenCode does not show a draft, copy the brief below and paste it into a new session.';
+  $('remember').onchange();
+  location.href=url;
+ }else if(v!=='other'){
+  copyBrief(true);window.open(v,'_blank','noopener,noreferrer');
+ }
+};
+// Same graph, two orderings. Hold node positions fixed while the selection changes.
+const labels={forecast:'Memory forecast',compile:'Compile judgement',invalidate:'Expiry of advice',attention:'Next minute',
+ splash:'Splash',tree:'TensorFold',logic:'LOP3-NET',asm:'llm.asm',batch:'MacFlash',cache:'Prefix reuse',
+ search:'Second search',scope:'Wrong schedule',math:'Arithmetic',qa:'Deliverable QA',anchor:'Anchoring'};
+const palette={Hardware:'#265993',Inference:'#00695d',Knowledge:'#994701',Workflow:'#79468b',
+ Observed:'#00695d',Conjecture:'#994701',External:'#265993'};
+let tracing=false,routeIndex=0;
+function graphMode(mode){
+ go(current.id,$('target').value,routeIndex,mode);
+}
+$('group').onchange=()=>graphMode($('group').value);
+$('chart').onclick=()=>graphMode($('network').hidden?$('group').value:'');
+function shared(a,b){return [...a.links.keys()].filter(k=>b.links.has(k)).map(k=>nodes.get(k))}
+const gaps=all.flatMap((a,i)=>all.slice(i+1)
+ .filter(b=>a.domain!==b.domain&&!a.links.has(b.id)&&shared(a,b).length>=2)
+ .map(b=>[a,b])).sort(([a,b],[c,d])=>shared(c,d).length-shared(a,b).length);
+$('example').disabled=!gaps.length;
+$('example').onclick=()=>{
+ const index=gaps.findIndex(pair=>pair.includes(current)&&pair.includes(nodes.get($('target').value)));
+ const pair=index<0?(gaps.find(pair=>pair.includes(current))||gaps[0]):gaps[(index+1)%gaps.length];
+ const [a,b]=pair[1]===current?[pair[1],pair[0]]:pair;
+ go(a.id,b.id);
+};
+$('reading').onclick=()=>$('controls').scrollIntoView();
+$('linkMode').onclick=()=>{tracing=!tracing;graphHint()};
+function graphHint(){
+ $('linkMode').setAttribute('aria-pressed',String(tracing));
+ $('graphHint').textContent=tracing?`Select a destination from ${labels[current.id]||current.title}.`:
+ 'Select a node to see its neighbours. Choose “Trace to another node” to compare two ideas. Lines show interpretations, not proof.';
+}
+function drawGraph(n,path,paths){
+ const key=$('group').value,groups=[...new Set(all.map(m=>m[key]))];
+ const ordered=groups.flatMap(value=>all.filter(m=>m[key]===value));
+ const points=new Map(),active=new Set(focusNodes);
+ const angle=2*Math.PI/ordered.length;
+ ordered.forEach((m,i)=>{
+  const a=i*angle-Math.PI/2;
+  points.set(m.id,[365+194*Math.cos(a),245+194*Math.sin(a),a]);
+ });
+ const lines=data.edges.map(([a,b,text])=>{
+  const [x,y]=points.get(a),[u,v]=points.get(b);
+  const hot=connections.some(([s,t])=>s===a&&t===b||s===b&&t===a);
+  return [hot,`<path d="M${x} ${y} Q${(x+u+365)/3} ${(y+v+245)/3} ${u} ${v}" stroke="${hot?'#007767':'#cddad7'}" stroke-width="${hot?3.3:1.4}" fill="none"><title>${esc(text)}</title></path>`];
+ }).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]).join('');
+ const vertices=ordered.map(m=>{
+  const [x,y,a]=points.get(m.id),side=Math.abs(Math.cos(a))<0.12?0:Math.sign(Math.cos(a));
+  const color=palette[m[key]],selected=m===n||m===path?.at(-1);
+  const anchor=side===0?'middle':side===1?'start':'end';
+  return `<g class="vertex" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc(m.title)} · ${m[key]}" data-node="${m.id}">
+   <title>${esc(m.title)} · ${m.kind} · ${m.domain}</title>
+   <circle r="16" class="halo" fill="white" stroke-width="2" stroke="${selected?color:'transparent'}"/>
+   <circle r="${active.has(m)?11:7}" fill="${color}"/>
+   <text x="${side*21}" y="${side?Math.sin(a)*10+5:-24}" text-anchor="${anchor}" font-size="15" font-weight="${active.has(m)?730:500}" fill="${active.has(m)?'#162e36':'#50676b'}">${esc(labels[m.id]||m.title)}</text></g>`;
+ }).join('');
+ $('canvas').innerHTML=`<svg viewBox="0 0 730 490" aria-label="Ideas grouped by ${key}"><circle cx="365" cy="245" r="194" fill="none" stroke="#c3d0cb" stroke-dasharray="3 5"/>${lines}${vertices}</svg>`;
+ const legend=groups.map(g=>`<span><i style="background:${palette[g]}"></i>${g}</span>`).join('');
+ const steps=path?`<div class="row">${paths.map((p,i)=>`<button data-route="${i}" class="${i===routeIndex?'chosen':''}">${i?'Alt '+i:'Shortest'}</button>`).join('')}</div><p></p>
+  ${connections.map(([a,b,t])=>`<p><b>${esc(labels[a])} → ${esc(labels[b])}</b><br>${esc(t)}</p>`).join('')}`:
+  `<p>${esc(n.summary)}</p><p class="caution">${esc(n.limit)}</p><p>${n.links.size} direct connections · ${esc(n.q)}</p>`;
+ const dest=path?.at(-1),gap=gaps.find(pair=>pair.includes(n)&&pair.includes(dest));
+ const challenge=gap?`<div class="caution"><b>Missing direct link</b> · Shared neighbours: ${esc(shared(n,dest).map(m=>labels[m.id]).join(', '))}. Is there a transferable mechanism here or just an analogy?</div>`:'';
+ $('inspector').innerHTML=`<div id="legend">${legend}</div><p></p>${path?'<span class="tag">Selected route</span>':tag(n)}<h2>${esc(path?labels[n.id]+' → '+labels[dest.id]:n.title)}</h2>${challenge}${steps}<div class="row"><button id="inspectChat" class="lead">Take this to a chat ↓</button></div>`;
+ $('inspectChat').onclick=ask;
+ graphHint();
+}
+function chooseNode(e){
+ const vertex=e.target.closest('[data-node]');if(!vertex)return;
+ const id=vertex.dataset.node;
+ if(tracing&&id!==current.id)go(current.id,id);else go(id);
+}
+$('canvas').onclick=chooseNode;
+$('canvas').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseNode(e)}};
+function ask(){$('ask').open=true;$('question').focus();$('ask').scrollIntoView()}
+function render(){
+ const [selection,mode]=location.hash.slice(1).split('?graph=');
+ const [id,to,via]=selection.split('/');
+ $('network').hidden=!['domain','kind'].includes(mode);
+ $('chart').setAttribute('aria-pressed',String(!$('network').hidden));
+ if(!$('network').hidden)$('group').value=mode;
+ tracing=false;
+ const n=current=nodes.get(id)||all[0],dest=to!==n.id&&nodes.get(to);
+ list();
+ $('target').innerHTML='<option value="">Explore one idea</option>'+all.filter(m=>m!==n).map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('');
+ $('target').value=dest?dest.id:'';
+ const neighbours=[...n.links.keys()].map(k=>nodes.get(k));
+ const paths=dest?routes(n,dest):[],chosen=paths[Number(via)]?Number(via):0,path=paths[chosen];
+ routeIndex=chosen;
+ focusNodes=path||[n,...neighbours];
+ connections=path?path.slice(1).map((m,i)=>[path[i].id,m.id,m.links.get(path[i].id)]):data.edges.filter(([a,b])=>a===n.id||b===n.id);
+ const source=m=>m.url?`<a target="_blank" rel="noopener" href="${esc(m.url)}">Open source ↗</a>`:'';
+ let html;
+ if(path){
+  html=`<article><span class="tag">Connection · ${path.length-1} steps</span><h1>${esc(n.title)} → ${esc(dest.title)}</h1>
+  <div class="row">${paths.map((p,i)=>`<button data-route="${i}" class="${i===chosen?'chosen':''}">${i===0?'Shortest':'Alternative '+i} · ${p.length-1}</button>`).join('')}<button data-id="${n.id}">Exit route</button><button id="prompt">Take this to a chat ↓</button></div>
+  <p></p><div class="trail">${path.map((m,i)=>`${i?`<p>${esc(connections[i-1][2])}</p>`:''}<button data-id="${m.id}">${tag(m)}${esc(m.title)}</button>`).join('')}</div></article>
+  <h2>Where the connection could break</h2>${path.map(m=>`<p><b>${esc(m.title)}.</b> ${esc(m.limit)} ${source(m)}</p>`).join('')}`;
+ }else{
+  html=`<div class="panel ${n.kind==='Conjecture'?'hypothesis':''}">${tag(n)}<h1>${esc(n.title)}</h1><p>${esc(n.summary)}</p>
+  <div class="caution"><b>Limit · </b>${esc(n.limit)}</div><p><b>Ask · </b>${esc(n.q)}</p>${source(n)}
+  <button id="prompt">Take this question to a chat ↓</button></div>
+  <h2>${neighbours.length} connections</h2><div class="cards">${neighbours.map(m=>`<button data-id="${m.id}">${tag(m)}<strong>${esc(m.title)} ↗</strong><span>${esc(n.links.get(m.id))}</span></button>`).join('')}</div>`;
+ }
+ $('view').innerHTML=html;
+ if(!$('network').hidden)drawGraph(n,path,paths);
+ document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>go(n.id,dest.id,+b.dataset.route));
+ $('prompt').onclick=ask;
+ activeKey=[n.id,dest?.id||'',chosen].join('/');
+ const saved=drafts.get(activeKey);
+ $('whole').checked=saved?.[1]||false;
+ const gap=gaps.find(pair=>pair.includes(n)&&pair.includes(dest));
+ if(gap){
+  const common=shared(n,dest);
+  focusNodes=[...new Set([...focusNodes,...common])];
+  connections=data.edges.filter(([a,b])=>focusNodes.includes(nodes.get(a))&&focusNodes.includes(nodes.get(b)));
+ }
+ $('question').value=saved?.[0]??(gap?`“${n.title}” and “${dest.title}” have no direct link, but share ${shared(n,dest).map(m=>m.title).join(' and ')}. Is there a mechanism that transfers, or just an analogy?`:dest?`What could transfer between “${n.title}” and “${dest.title}”, and what cannot?`:n.q);
+ $('ask').open=false;brief();document.title=n.title+' · Interlinks';
+}
+window.onhashchange=()=>{
+ const keyboardNode=document.activeElement?.dataset.node;
+ render();
+ if(!$('network').hidden){
+  if(keyboardNode)$('canvas').querySelector(`[data-node="${keyboardNode}"]`)?.focus({preventScroll:true});
+  if($('network').getBoundingClientRect().bottom<100)$('network').scrollIntoView();
+ }else{$('view').focus({preventScroll:true});$('controls').scrollIntoView({block:'nearest'})}
+};
+render();
+</script>
+</html>
