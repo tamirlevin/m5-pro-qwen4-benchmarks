@@ -1,333 +1,696 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>The AI inside my Mac · M5 Pro field notes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Inside my local AI workstation · Qwen4 on Apple M5 Pro</title>
 <style>
+:root{
+  --ink:#102a43;--muted:#496278;--green:#006d66;--mint:#69ebd5;--line:#d5e3e9;
+  --paper:#f7fafb;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --height:clamp(492px,57vh,600px);--space:clamp(22px,3vw,52px);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);font-synthesis:none;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#faf8f3;color:#302e29;font:16px/1.55 system-ui,sans-serif}
-main{width:min(1110px,92%);margin:32px auto}
-header,nav,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,small,footer,.count{font:12px/1.6 ui-monospace,monospace;color:#666157}
-header{justify-content:space-between;border-bottom:1px solid #cec9be;padding-bottom:14px;letter-spacing:.08em}
-b{color:#a54528}
-h1,h2,strong{font:normal clamp(38px,5vw,66px)/1.07 Georgia,serif;letter-spacing:-.04em}
-h1{margin:36px 0 14px}em{color:#ae492a}
-p{max-width:72ch;margin:0 0 20px;color:#565249}
-button{font:inherit;color:inherit;background:transparent;border:1px solid #cec9be;border-radius:9px;cursor:pointer;padding:8px 14px}
-button:hover{background:#ede8de}
-nav{margin:28px 0 16px;gap:6px}
-nav button{font-size:15px;border-color:transparent}
-[aria-pressed=true],#play{background:#34332e;color:white}
-article{display:grid;grid-template-columns:1.7fr 1fr;border:1px solid #d7d2c7;border-radius:18px;overflow:hidden;background:#fffdf8}
-figure{margin:0;padding:24px;background:radial-gradient(#ded9ce 0.7px,transparent 1px) 0 0/15px 15px,#f4f1e9;align-self:stretch}
-#chapter{font:24px/1.25 Georgia,serif;color:#34332e;margin:0 0 12px}
-#note{border-left:2px solid #bc5934;padding-left:14px;margin:20px 0 0;font-size:15px}
-a{color:#934323;text-underline-offset:3px}
-aside{padding:32px;display:flex;flex-direction:column}
-h2{font-size:34px;margin:20px 0 14px}
-strong{font-size:32px;display:block;color:#a54528;margin-top:10px}
-.controls{margin-top:auto;padding-top:26px;gap:6px}
-.count{letter-spacing:.08em}
-svg{display:block;width:100%;margin:auto}
-g{cursor:pointer}
-rect{fill:#fffdf8;stroke:#c8c2b7;stroke-width:1.4}
-text{font:22px Georgia,serif;fill:#35332d;text-anchor:middle}
-.sub{font:14px system-ui;fill:#57534b}
-.active rect{fill:#f8dfce;stroke:#bc5934;stroke-width:2}
-.support rect{fill:#dfebe2;stroke:#638173}
-g:hover rect,g:focus rect{stroke:#302e29;stroke-width:3}
-path{stroke:#878479;fill:none;stroke-width:2}
-.flow{stroke:#b34a26;stroke-width:3;stroke-dasharray:8 6}
-.playing .flow{animation:move .7s linear infinite}
-@keyframes move{to{stroke-dashoffset:-28}}
-@media(prefers-reduced-motion:reduce){.playing .flow{animation:none}}
-figcaption{font-size:13px;text-align:center;color:#625e56}
-details{border-bottom:1px solid #d7d2c7;padding:16px 0}
-summary{cursor:pointer;font-weight:550}
-details p,pre{margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-footer{margin-top:22px;overflow-wrap:anywhere}
+body,h1,h2,h3,p,figure{margin:0}
 [hidden]{display:none!important}
-.lead{font:clamp(21px,2.4vw,29px)/1.35 Georgia,serif;max-width:50ch}
-.panel{padding:clamp(16px,3vw,36px);background:#fffdf8;border:1px solid #d7d2c7;border-radius:18px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.panel h2{margin-top:0}
-.bar{height:20px;border-radius:5px;background:#eae6dc;margin:6px 0 15px;overflow:hidden;display:flex}
-.bar i{background:#bf603e;transition:width .4s}
-.bar i+i{background:#618574}
-.demo{margin-top:14px}
-.demo button,.panel button{margin:3px 4px 3px 0}
-.demo p{margin:12px 0}
-#draft span{display:inline-block;background:#efe9df;padding:5px 10px;border-radius:5px;margin:3px}
-#draft .yes{background:#dbe9de}
-#draft .no{text-decoration:line-through;background:#f8dfce}
-#bars{display:flex;height:135px;align-items:end;margin-top:18px}
-#bars button{flex:1;min-width:0;background:#779585;border:none;border-radius:3px 3px 0 0;padding:0;margin:0 1px;min-height:6px}
-#bars button[aria-pressed=true]{background:#ae492a;outline:2px solid #ae492a}
-input{width:100%;accent-color:#a54528}
-output{display:block;margin:12px 0;font-variant-numeric:tabular-nums}
-#journey{margin:16px 0;justify-content:space-between}
-nav button{padding:8px 10px}
-#evidence .split{align-items:start;margin:20px 0}
-#evidence .result{background:#e8efe9;border-radius:12px;padding:20px}
-#evidence .result[data-missing=true]{background:#f8eadf}
-#evidence .result p:last-child{margin-bottom:0}
-#evidence h3{margin:0 0 8px;font:24px Georgia,serif}
-#evidence .slip{border-left:3px solid #afac9f;padding-left:12px;margin-bottom:14px}
-#evidence .slip:last-child{border-color:#a54528}
-#evidence .bar{height:12px}
-#evidence .bar i{background:#47715f}
-#evidence .bar i:first-child{transition:none}
-#evidence button[aria-pressed=true]:hover,nav button[aria-pressed=true]:hover{background:#34332e}
-@media(max-width:840px){article,.split{grid-template-columns:1fr}figure{padding:12px}aside{padding:20px}nav button{padding:7px}main{margin:14px auto}}
+button{color:inherit;background:none;font:inherit;font-weight:550;cursor:pointer;border:none;padding:0;touch-action:manipulation}
+button, .flex{display:flex;align-items:center;gap:.58em}
+button{justify-content:center;transition:background .16s,color .16s,box-shadow .16s}
+button:focus-visible,a:focus-visible{outline:3px solid #009cc8;outline-offset:3px}
+button:disabled{opacity:.36;cursor:default}
+svg{display:block}
+.icon{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(92%,1400px);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:clamp(66px,8vh,84px)}
+.brand{font-weight:720;font-size:23px;letter-spacing:-.05em;gap:10px;white-space:nowrap}
+.brand small{border-left:1px solid var(--line);font-weight:500;font-size:14px;letter-spacing:0;color:var(--muted);padding-left:16px;margin-left:6px}
+nav{display:flex;background:#edf2f5;gap:3px;padding:4px;border-radius:13px}
+nav button{padding:10px 17px;border-radius:9px;color:var(--muted);font-size:14px}
+nav button[aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 5px #18365020}
+nav button:hover,.tools button:hover,.close:hover{background:#e0f5f1;color:var(--green)}
+.tools{justify-self:end}
+.tools button,.close{width:39px;height:39px;background:white;border:1px solid var(--line);border-radius:11px}
+.intro{padding:clamp(24px,3.9vh,48px) 0 clamp(28px,3.9vh,48px)}
+h1{font-size:clamp(36px,3.56vw,56px);letter-spacing:-.052em;line-height:1.09;font-weight:690;text-wrap:balance}
+h1 span{color:#08ad95}
+.intro p{font-size:clamp(16px,1.34vw,21px);letter-spacing:-.011em;color:var(--muted);margin-top:9px;text-wrap:pretty}
+.layout{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(365px,1fr);gap:var(--space)}
+.view{min-width:0;min-height:var(--height)}
+#architecture{display:grid;grid-template-columns:46% 54%;isolation:isolate;height:var(--height);align-self:center}
+.diagram{position:relative;isolation:isolate}
+.diagram:before{content:"";position:absolute;inset:-6% -8% -7% -10%;background:radial-gradient(#adcad8 .9px,transparent 1.1px) center/15px 15px,radial-gradient(ellipse,#d6eff980,transparent 72%);mask-image:radial-gradient(ellipse,#000 39%,transparent 78%);z-index:-1}
+#tower{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plate{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.plate.active{transform:translate(-9px,-6px)}
+.plate.preview:not(.active),.plate:hover:not(.active){transform:translate(-4px,-3px)}
+.plate:not(.active) .outline{opacity:0}
+#layers{display:grid;grid-template-rows:repeat(7,1fr)}
+.tier{position:relative;justify-content:flex-start;text-align:left;padding:0 clamp(12px,1.2vw,24px);gap:clamp(11px,1.1vw,18px);border:1px solid transparent;border-bottom-color:var(--line)}
+.tier:last-child,.tier:has(+[aria-pressed=true]){border-bottom-color:transparent}
+.tier:before,.tier:after{content:"";position:absolute;top:50%;pointer-events:none}
+.tier:before{right:100%;width:16%;height:1px;background:#98bacb}
+.tier:after{left:-16%;width:7px;height:7px;transform:translate(-50%,-43%);border-radius:50%;background:#86a8b9;box-shadow:0 0 0 3px #fff}
+.tier[aria-pressed=true]{background:linear-gradient(110deg,#daf6ef,#edf9f7);border-color:#69c6b8;border-radius:15px;color:#005d56}
+.tier[aria-pressed=true]:before{height:2px;background:#119b89}
+.tier[aria-pressed=true]:after{background:#029d88;box-shadow:0 0 0 4px #c2f7eb}
+.tier:hover:not([aria-pressed=true]),.tier.preview:not([aria-pressed=true]){background:#eaf1f5;border-radius:12px}
+.num{font:600 13px var(--mono);letter-spacing:.04em;color:#5c7689}
+.tier strong{display:block;font-size:clamp(17px,1.38vw,22px);letter-spacing:-.024em;line-height:1.2;font-weight:660}
+.tier small{display:block;font-size:clamp(13px,1.05vw,16.5px);font-weight:430;line-height:1.32;margin-top:5px;color:var(--muted)}
+.tier .icon{margin-left:auto;color:#7590a2;width:18px}
+.tier[aria-pressed=true] :is(.num,.icon){color:var(--green)}
+.panel{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;min-width:0;color:white;background:radial-gradient(ellipse at 105% -13%,#10666a,transparent 58%),linear-gradient(142deg,#11364b,#0b2039 92%);border-radius:23px;box-shadow:0 18px 35px -23px #10334e80;padding:clamp(24px,2.42vw,40px);padding-bottom:clamp(21px,1.95vw,32px)}
+#waves{position:absolute;right:0;top:0;width:55%;z-index:-1;pointer-events:none}
+.label{font-size:12px;line-height:1.3;font-weight:680;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.panel .label{color:#8debd9}
+.tag{gap:14px}
+.tag span{display:grid;place-items:center;height:44px;width:44px;border:1px solid #82f7df48;background:#60e8cb16;border-radius:13px}
+.tag .icon{width:25px;height:25px}
+.panel h2{font-size:clamp(26px,2.24vw,36px);line-height:1.13;font-weight:625;letter-spacing:-.035em;margin:clamp(17px,2.4vh,29px) 0 12px;text-wrap:balance}
+.panel p{font-size:clamp(15px,1.14vw,18px);line-height:1.5;color:#dfebf2;text-wrap:pretty}
+.inset{border-top:1px solid #ffffff30;margin:clamp(16px,2.1vh,24px) 0 16px;padding-top:clamp(15px,2vh,22px)}
+.inset h3{margin-bottom:10px;font-size:11px}
+.inset p{font-size:clamp(14px,1.04vw,16px);color:#f5fafc}
+.panelFoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:9px}
+.arrows button{width:40px;height:40px;border:1px solid #ffffff60;border-radius:50%;background:#ffffff09}
+.arrows button:hover:not(:disabled){color:var(--ink);background:var(--mint)}
+#prev .icon{transform:rotate(180deg)}
+.more{font-size:14px;color:#9cefe0}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.micro{font:500 14px/1.4 var(--mono);color:#98f1e3;overflow-wrap:anywhere;margin:9px 0}
+.experts{display:grid;grid-template-columns:repeat(32,1fr);width:min(100%,370px);gap:3px;margin:10px 0}
+.experts i{height:5px;background:#456479;border-radius:2px}
+.experts .lit{background:#66ffe1;box-shadow:0 0 8px #52efcb94}
+.track{height:10px;border-radius:5px;background:#416076;overflow:hidden;margin:13px 0}
+.track i{display:block;height:100%;background:var(--mint);border-radius:5px}
+.fade{animation:show .24s ease-out}
+@keyframes show{from{opacity:.42;transform:translateY(5px)}to{opacity:1;transform:none}}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(28px,4.1vh,48px) 0 24px;padding:16px 21px;border-radius:16px;background:#eaf2f4;border:1px solid #dbe7eb}
+.config{gap:15px}
+.config>.icon{color:var(--green);width:28px;height:28px}
+.config h2{font-size:16px;letter-spacing:-.02em}
+.config p{font-size:13px;color:var(--muted);margin-top:1px}
+.links{gap:clamp(14px,2vw,32px)}
+.links button{font-size:14px;color:#24455c;min-height:36px}
+.links button:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.links .icon{color:var(--green)}
+dialog{width:min(595px,92vw);border:0;border-radius:22px;box-shadow:0 15px 90px #05223b44;color:var(--ink);padding:clamp(22px,3vw,40px);max-height:88dvh}
+dialog::backdrop{background:#081e35a3;backdrop-filter:blur(4px)}
+.close{position:absolute;right:16px;top:16px}
+dialog h2{font-size:28px;letter-spacing:-.035em;margin:20px 0 14px;line-height:1.16}
+dialog h3{font-size:16px;margin:16px 0 4px}
+dialog p,dialog li{font-size:16px;line-height:1.55;color:#3d586e;overflow-wrap:anywhere}
+dialog p+p{margin-top:12px}
+dialog ul{padding-left:1.2em}
+dialog li+li{margin-top:12px}
+code,pre{font:13px/1.6 var(--mono)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ecfffc;background:#102d43;padding:16px;border-radius:12px}
+/* The request view keeps the topology fixed as the highlighted handoff changes. */
+.board{display:flex;flex-direction:column;padding:clamp(21px,2vw,32px);border:1px solid var(--line);background:white;border-radius:21px}
+.board h2{font-size:clamp(23px,2vw,31px);line-height:1.2;letter-spacing:-.035em;margin:10px 0}
+.board p{font-size:clamp(14px,1.1vw,17px);color:var(--muted);text-wrap:pretty}
+#route{position:relative;background:radial-gradient(#d2e4ea .9px,transparent 1px) center/14px 14px;flex:1;min-height:235px;margin:12px 0 20px}
+#wires{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:24%;height:34%;max-height:112px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;border-radius:15px;border:1px solid #c7dbe5;background:linear-gradient(120deg,#fff,#eef5f9);box-shadow:0 5px 10px #1738520b;font-size:clamp(14px,1.15vw,18px);font-weight:620}
+.node .icon{width:29px;height:29px;color:#406983}
+.node.from{color:#006b63;background:#e1f7f1;border-color:#66c3b4}
+.node.from .icon{color:#00796b}
+.node.to{background:linear-gradient(120deg,#11485b,#102b42);color:white;border-color:#15374e}
+.node.to .icon{color:var(--mint)}
+.stages{display:flex;gap:5px}
+.stages button{flex:1;background:#edf3f6;font-size:13px;min-height:39px;color:#436077;border-radius:9px}
+.stages button[aria-pressed=true],.stages button:hover{color:white;background:#00756b}
+.memoryTitle{justify-content:space-between}
+.memoryTitle strong{font-size:clamp(19px,1.6vw,26px);letter-spacing:-.035em}
+.disk{display:flex;align-items:center;gap:2px;margin:13px 0 10px;overflow:hidden;border-radius:10px;color:white;font:600 clamp(13px,1.03vw,16px) var(--mono)}
+.disk span{padding:15px 0;text-align:center;background:#007e75}
+.disk span+span{background:#305897;flex:1}
+.legend{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-bottom:12px}
+.legend b{font-size:15px}
+.legend p{font-size:14px;margin-top:3px}
+.ram{background:#eef5f7;border:1px solid #d9e6eb;padding:18px 20px;border-radius:14px;margin-top:auto}
+.ram p{margin-top:9px;font-size:clamp(14px,1.02vw,16px)}
+.ram strong{color:#173950}
+.board .note{font-size:13px;margin:14px 0 0}
+.paired{display:flex;gap:4px}
+.paired button{flex:1;border-radius:9px;padding:10px 6px;color:#d8ecf0;background:#ffffff19;font-size:14px}
+.paired button[aria-pressed=true]{background:var(--mint);color:#092c3b}
+.timing{display:flex;gap:22px;margin:15px 0}
+.timing strong{font-weight:600;font-size:clamp(23px,2vw,31px);letter-spacing:-.04em;color:white}
+.timing small{display:block;color:#b7d4df;font-size:13px}
+/* The diagram stays in place while its selection and linked field study change. */
+#title:focus{outline:0}
+#returnCase{margin-top:10px;color:var(--green);font-size:15px}
+.tracing .plate:not(.related,.active){opacity:.44}
+.tracing .tier.related .num{background:#07655d;color:white;padding:3px 4px;border-radius:5px}
+.tracing .tier.related:after{background:#008c7b}
+.plate.active .outline{stroke-width:2.4;stroke-dasharray:6 4}
+.plate.active>.outline{animation:trace 4s linear}
+@keyframes trace{to{stroke-dashoffset:-100}}
+.panelFoot{flex-wrap:wrap}
+#jump,.primary{background:var(--mint);color:#0a3340;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:650;min-height:41px}
+#jump:hover,.primary:hover{background:#a3fff1}
+.panelFoot .more{color:#dbf9f6;min-height:38px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#91c6ca}
+.arrows{gap:6px}
+.experts{align-items:stretch}
+.experts:hover i:not(.lit){background:#57798f}
+.experts i{transition:background .2s}
+.inset .label:has(+.experts):after{content:" · Tap to reroute";text-transform:none;letter-spacing:0;color:#daeaf1;font-size:12px}
+.exchange{padding:12px 16px;background:#eaf5f5;border-left:3px solid #009889;border-radius:0 10px 10px 0}
+.exchange p{margin-top:3px;color:#183550}
+.pulse #handoff{animation:send .45s ease-out}
+@keyframes send{from{stroke-dasharray:0 500}to{stroke-dasharray:200 500}}
+.switches,#caseTabs{display:flex;gap:5px;padding:4px;border-radius:12px;background:#e9f0f4}
+.switches button,#caseTabs button{flex:1;min-height:37px;font-size:14px;line-height:1.24;color:#345169;border-radius:9px;padding:8px}
+.switches button:hover,#caseTabs button:hover{background:#fff}
+.switches button[aria-pressed=true],#caseTabs button[aria-pressed=true]{background:#006f68;box-shadow:0 2px 5px #102a431f;color:white}
+#profiles{margin-bottom:16px}
+#allocation{background:#dce9ef}
+.statline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#3a586f;font-size:14px;margin:15px 0 9px}
+.statline b{color:#143650;font-size:16px}
+.over,.capacity{display:flex;height:18px;border-radius:5px;overflow:hidden;background:#c8dce6}
+.over{background:repeating-linear-gradient(125deg,#ba5234 0 5px,#d3795c 5px 10px)}
+.over i,.capacity i{display:block;background:linear-gradient(100deg,#007065,#0cb39b)}
+.over i{background:#274563}
+#caseTabs{margin-bottom:20px}
+#caseTabs button{flex:auto;gap:8px;min-height:44px}
+.intro:has(+ #caseTabs:not([hidden])){padding-block:22px 16px}
+#cases .switches,dialog .switches{margin:17px 0 8px}
+#experiment{display:flex;flex-direction:column;flex:1}
+.slip{background:#eff4f8;border-radius:4px 12px 12px 4px;border-left:4px solid #5279ae;padding:14px 18px;margin:10px 0 0;color:#304e66;font-size:16px}
+.slip b{display:block;margin-bottom:4px;color:#122f47}
+.success{background:#e0f6ee;border-color:#078a75}
+.warning{background:#fff2e4;border-color:#c36028}
+.result{font-size:16px;margin:10px 0 0}
+mark{color:#492200;background:#ffca89;padding:1px 5px;border-radius:4px}
+.equation{font-size:clamp(36px,4.6vw,72px);font-weight:550;letter-spacing:-.05em;margin:auto 0;padding:12px 0}
+.equation b{color:var(--green)}
+#bars,.columns{display:flex;position:relative;height:130px;background:repeating-linear-gradient(to top,#d8e5ec 0 1px,transparent 1px 25%);border-bottom:1px solid #bfd1dc}
+#bars button{align-items:flex-end;flex:1;height:100%;border-radius:4px}
+#bars button:hover{background:#d7f3ed}
+#bars button i{width:75%;background:#5080bc;border-radius:4px 4px 0 0;min-height:2px;pointer-events:none}
+#bars button[aria-pressed=true]{background:#d0f2e8;box-shadow:inset 0 0 0 1px #008a78}
+#bars button[aria-pressed=true] i{background:#00796c}
+#bars button:nth-child(9),#bars button:nth-child(39){border-left:1px dashed #ad613d;border-radius:0}
+#scrub{width:100%;margin:9px 0 2px;accent-color:#00786b;cursor:ew-resize}
+.milestones{display:flex;justify-content:space-between;gap:5px}
+.milestones button{font-size:13px;color:var(--green);min-height:29px}
+.milestones button:hover{text-decoration:underline}
+.columns{margin:14px 0 32px;height:180px}
+.columns>div{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center}
+.columns i{width:60%;background:#527cb5;border-radius:7px 7px 0 0;animation:grow .35s ease-out;transform-origin:bottom}
+.columns .leader{background:#008473}
+.columns b{position:absolute;top:calc(100% + 5px)}
+@keyframes grow{from{transform:scaleY(.15)}}
+#experiment>.label{margin-top:16px}
+#pieces{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+#pieces span{border-radius:9px;font:600 16px var(--mono);padding:10px;background:#e3eef6}
+#pieces.accepted span{color:#005549;background:#c3f3e6}
+#pieces.rejected span{color:#8a391a;background:#ffe4d7;text-decoration:line-through}
+.primary{margin-top:16px}
+dialog a{color:var(--green)}
+@media(max-width:1300px){
+  nav button{font-size:13px;padding:10px 12px}.links{gap:16px}
+  #jump{font-size:13px;padding:10px}.more{font-size:13px}.arrows button{height:35px;width:35px}
+  .brand small{display:none}
+}
+@media screen and (min-width:791px){
+  #caseTabs:not([hidden])+.layout .view{min-height:calc(var(--height) - 47px)}
+  #memory:not([hidden])~.panel #compare{margin-top:auto}
+  .layout:has(.board:not([hidden]))+footer{margin-top:20px}
+  #memory{padding-block:clamp(18px,2.5vh,28px)}
+  #memory .statline{margin-top:10px}
+  #memory .ram{padding-block:13px}
+  #memoryNote{margin-top:10px}
+  #route{min-height:195px}
+}
+@media screen and (min-width:791px) and (max-width:1260px){
+  #jump .icon{display:none}
+  .head nav .icon{width:16px}
+  .panelFoot .more,#jump{font-size:12px}
+  .panelFoot{gap:6px}
+}
+@media(max-width:1150px){
+  :root{--space:22px}.wrap{width:94%}.layout{grid-template-columns:minmax(0,1.57fr) minmax(350px,1fr)}
+  #architecture{grid-template-columns:42% 58%}.tier:before{width:13%}.tier:after{left:-13%}
+  .tier{padding:0 10px;gap:10px}.brand small{font-size:13px;padding-left:12px;margin-left:2px}
+  .panel{padding:24px}.links{gap:15px}.links button{font-size:13px}.config p{font-size:12px}
+  nav button{padding:9px 13px}.stages button{font-size:12px}
+}
+@media(max-width:990px){
+  :root{--space:16px}.layout{grid-template-columns:minmax(0,1.43fr) minmax(320px,1fr)}
+  .brand small,.tier>.icon{display:none}.brand{font-size:20px}.brand svg{width:28px}
+  .tier{padding:0 8px;gap:8px}.tier strong{font-size:15px}.tier small{font-size:12px}.num{font-size:12px}
+  .panel,.board{padding:20px}.panel h2{font-size:25px}.panel p{font-size:14px}
+  footer{flex-direction:column;align-items:stretch;gap:8px;padding:14px 18px}
+  .links{justify-content:space-between}.links button{min-height:32px}
+  .legend{grid-template-columns:1fr 1fr}.ram{padding:14px}.node{font-size:13px;line-height:1.15;gap:4px;min-height:64px}
+  .node .icon{width:23px;height:23px}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr)}
+  #caseTabs{display:grid;grid-template-columns:repeat(3,1fr)}
+  .panelFoot{gap:6px}#jump{padding:8px}.panelFoot .more,#jump{font-size:12px}
+  .arrows button{width:32px;height:32px}
+  .switches button{font-size:12px;padding:6px}
+  .head{grid-template-columns:auto 1fr auto;gap:15px}nav button{font-size:12px;padding:9px 5px;flex:auto}
+  .tools button{width:33px;height:33px}.tools{gap:6px}
+}
+@media screen and (min-width:791px) and (max-height:840px){
+  :root{--height:clamp(418px,59vh,486px)}
+  .head{min-height:58px}.intro{padding:18px 0 26px}h1{font-size:clamp(32px,4.9vh,42px)}.intro p{font-size:16px;margin-top:6px}
+  .panel,.board{padding:19px 22px}.panel h2{font-size:26px;margin:14px 0 10px}.panel p,.board p{font-size:15px;line-height:1.42}
+  .tag span,.arrows button{height:36px;width:36px}.tag .icon{width:21px;height:21px}
+  .inset{margin:14px 0;padding-top:13px}.inset p,.legend p,.ram p{font-size:14px}
+  .experts{margin:9px 0}.experts i{height:4px}.board .note{font-size:12px;margin-top:9px}
+  .ram{padding:12px 15px}.disk span{padding:10px 0}.timing{margin:10px 0}
+  footer{margin:26px 0 12px;padding:10px 16px}.links button{min-height:32px}
+}
+@media(max-width:790px){
+  :root{--height:464px;--space:30px}.wrap{width:92%}.layout{grid-template-columns:100%}
+  .head{grid-template-columns:1fr 1fr;padding:12px 0;row-gap:12px}
+  .brand small{display:inline}.tools{grid-column:2;grid-row:1}.tools button{width:35px;height:35px}
+  nav{grid-row:2;grid-column:1/-1}nav button{flex:1;padding:10px 5px;font-size:13px;white-space:nowrap}
+  .tier>.icon{display:block}.tier strong{font-size:17px}.tier small{font-size:14px}
+  .intro{padding:22px 0 30px}.intro p{font-size:15px}.panel{padding:24px;scroll-margin:15px}
+  .panel h2{font-size:27px;margin:16px 0 10px}.panel p{font-size:16px}.inset p{font-size:15px}
+  .board{min-height:0}#route{height:255px;flex:none}.node{font-size:15px}
+  .board:not([hidden])~.panel{margin-top:-12px}.inset{margin:18px 0}
+  footer{margin-top:18px}.config h2{font-size:15px}.arrows button{width:40px;height:40px}
+}
+@media(max-width:550px){
+  :root{--height:413px;--space:24px}
+  .intro h1{font-size:clamp(27px,7.3vw,36px)}.intro p{font-size:14px}.intro{padding:20px 0 26px}
+  nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:12px;gap:5px;white-space:normal}.brand{gap:7px}.brand small{font-size:12px}
+  #caseTabs,.switches:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,1fr)}
+  #caseTabs button{font-size:12px;min-height:35px;gap:4px}
+  .intro:has(+ #caseTabs:not([hidden])){padding-block:17px 13px}
+  #caseTabs{margin-bottom:12px}
+  .statline,.statline b{font-size:12px}.slip{font-size:14px;padding:11px 12px}
+  .milestones button{font-size:11px}.columns{height:130px}
+  .arrows button{width:31px;height:31px}.inset .label:has(+.experts):after{font-size:11px}
+  .panelFoot .more,#jump{font-size:12px}
+  #architecture{grid-template-columns:36% 64%}.tier{padding:0 6px;gap:8px}
+  .tier strong{font-size:14.5px}.tier small{font-size:11.5px;margin-top:3px}.tier .icon{display:none}
+  .tier:before{width:9%}.tier:after{left:-9%;width:5px;height:5px;box-shadow:0 0 0 2px white}
+  .num{font-size:11px}.diagram:before{inset:0}.panel,.board{padding:19px;border-radius:17px}
+  .tag span{width:36px;height:36px}.tag .icon{width:22px;height:22px}
+  .panel h2{font-size:24px}.panel p{font-size:15px}.inset p{font-size:14px}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.links button{justify-content:start}
+  .config{gap:9px}.config>.icon{width:24px}.config p{font-size:11px}
+  .node{font-size:12px;gap:4px;width:26%}.node .icon{width:22px;height:22px}
+  .stages button{font-size:12px}
+  #route{height:193px;min-height:0;margin:8px 0}.legend{gap:10px}.legend b{font-size:14px}.legend p{font-size:13px}
+  .label{font-size:11px}.ram{padding:12px}.memoryTitle strong{font-size:17px}.transfer{font-size:12px}
+}
+@media(max-width:380px){
+  nav .icon,.tier .num,.brand small{display:none}.tier small{font-size:11px}.panel,.board{padding:16px}
+  .node,.stages button{font-size:11px}.tier strong{font-size:14px}.tools{gap:5px}
+  #jump .icon,#caseTabs .icon{display:none}.panelFoot{gap:4px}#jump{padding:6px}
+  .panelFoot .more,#jump{font-size:11px}
+}
+@media screen and (min-width:791px) and (max-height:840px){
+  #caseTabs{margin-bottom:12px}#caseTabs button{min-height:34px;font-size:13px}
+  .intro:has(+ #caseTabs:not([hidden])){padding-block:14px}
+  #profiles{margin-bottom:10px}.legend{margin-bottom:8px}
+  #cases .switches{margin:9px 0 0}#bars{height:105px}.columns{height:140px}
+  .switches button{min-height:33px;padding-block:6px}
+  .layout:has(.board:not([hidden]))+footer{margin-top:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  :root{--height:117mm;--space:7mm;background:white}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .wrap{width:100%}.head{min-height:12mm;display:flex}.brand small{display:inline}.tools,nav,.panelFoot,.tier .icon,dialog,.links{display:none!important}
+  .intro{padding:5mm 0 7mm}h1{font-size:25pt}.intro p{font-size:11pt;margin-top:4px}
+  .layout{grid-template-columns:1.65fr 1fr}#architecture{grid-template-columns:43% 57%}
+  .panel,.board{padding:5.5mm}.panel h2{font-size:19pt;margin:4mm 0 3mm}.panel p,.board p{font-size:10.5pt}
+  .inset{margin:4mm 0 0;padding-top:4mm}.tier strong{font-size:12pt}.tier small,.board .note{font-size:9pt}
+  footer{margin:7mm 0 0;padding:2.5mm 5mm}.config{width:100%}.config div{display:flex;align-items:center;gap:15px}
+  .ram{padding:3mm}.disk span{padding:3mm 0}.timing{margin:3mm 0}.fade{animation:none}
+  #memory p{font-size:9.5pt;line-height:1.35}.ram p{margin-top:1.5mm}.legend{margin-bottom:2mm}
+  .memoryTitle strong{font-size:14pt}.board .note{margin-top:2mm}
+  #memory:not([hidden])~.panel h2{margin:3mm 0;font-size:17pt}
+  #memory:not([hidden])~.panel .inset{margin:2mm 0;padding:3mm 0}
+  .track{margin:2mm 0}.panel p{line-height:1.4}.paired button{padding:2mm}
+  #caseTabs,#returnCase,#scrub,.milestones,.inset .label:has(+.experts):after{display:none}
+  #cases .switches,#profiles{margin:2mm 0}.switches button{font-size:9pt;min-height:8mm;padding:1mm}
+  .slip{font-size:10pt;padding:3mm}.statline{margin:3mm 0 2mm}.statline b{font-size:10pt}
+  .columns{height:35mm}#bars{height:30mm}.board h2{font-size:17pt}
+  #route{min-height:55mm}.exchange{padding:2mm}.stages button{min-height:8mm}
+  .intro:has(+ #caseTabs:not([hidden])){padding:4mm 0}.panel h2{font-size:17pt}
+  .board p{line-height:1.3}.ram p{font-size:10pt}.tracing .plate:not(.related,.active){opacity:1}
+}
 </style>
-<main>
-<header><b>✳ &nbsp; LOCAL AI / FIELD NOTES</b><span>APPLE M5 PRO &nbsp; · &nbsp; DEC 2026</span></header>
-<h1>The AI <em>inside my Mac</em></h1>
-<p class="lead">Can a laptop change an application offline? Can it find the right decision in 1,200 records? Try both stories with the same local AI model.</p>
-<nav aria-label="Chapters"></nav>
-<section class="panel split" id="intro">
-<div><h2>56.5 GB of weights.<br><em>24 GiB of memory.</em></h2>
-<p>Imagine opening your laptop halfway through a flight. You have the source code and a list of changes. Your usual AI assistant is somewhere on the other side of a dead Wi-Fi connection.</p>
-<p>We tried the offline version of that problem on an M5 Pro. We had already downloaded Qwen4, a model with 35 billion learned numbers. Its two files were more than twice the size of the Mac’s working memory.</p>
-<p>How much actually needs to fit? And once the model can answer, how does it change a real application?</p></div>
-<div><small>THE TWO MODEL FILES · 56.50 GB</small>
-<div class="bar"><i style="width:27.5%"></i><i style="width:72.5%"></i></div>
-<p><b>15.54 GB</b> main weights + 40.96 GB lookup table</p>
-<small>THE ENTIRE MAC · 24 GiB ≈ 25.77 GB</small>
-<div class="bar"><i style="width:45.61%"></i></div>
-<p>Think of the drive as a filing cabinet and memory as a desk. The cabinet can hold the whole project. The desk only needs the pages you’re using.</p>
-<small>Start with the people and software, or <a href="#evidence">try the document search in chapter 07</a>. No installation needed.</small></div>
-</section>
-<section class="panel split" id="cast" hidden>
-<div><h2>Who does what?</h2><p>You ask for a budget feature. OpenCode organises the job, Splash runs Qwen4, and Qwen4 suggests what to do next. Select a name to follow the handoffs.</p><div id="people"></div></div>
-<div aria-live="polite"><small id="role"></small><strong id="who"></strong><p id="what"></p><details><summary>Under the hood</summary><p id="how"></p></details></div>
-</section>
-<article>
-<figure>
-<div id="chapter"></div>
-<svg viewBox="0 0 580 400" aria-label="Interactive local architecture"></svg>
-<figcaption>Terracotta marks your selection. Green shows what connects to it.</figcaption>
-<details open><summary>Under the hood</summary><p id="note"></p></details>
-</figure>
-<aside aria-live="polite">
-<div class="count"></div><h2></h2><p id="copy"></p>
-<strong></strong><small></small>
-<div class="controls"><button id="play">▶ Play</button><button id="prev" aria-label="Previous step">←</button><button id="next">Next →</button></div>
-</aside>
-</article>
-<section class="panel demo" hidden id="memory">
-<small>TRY IT · ILLUSTRATIVE MEMORY COMPARISON</small>
-<h2>What belongs on the desk?</h2>
-<button id="whole">Load both files</button><button id="parts">Stream what’s needed</button>
-<div class="bar"><i id="used"></i></div><output id="budget"></output>
-<details><summary>How to read this comparison</summary><p>The full bar represents 24 GiB. The two caches in the startup plan use 9,165 MiB for expert slots and 595 MiB for table rows. These are only two allocations. The remaining space also has to serve other weights, conversation state, the operating system and other apps.</p></details>
-</section>
-<section class="panel demo" hidden id="guess">
-<small>TRY IT · INVENTED EXAMPLE, NOT A MODEL TRANSCRIPT</small>
-<h2>“The capital of Australia is …”</h2>
-<div id="draft"></div><output id="verdict"></output>
-<button id="check">Check the draft</button><button id="again">Try the other draft</button>
-<p>Here each tile represents a possible token. Real words can split into several tokens. The server’s cumulative draft acceptance was <b>64.29%</b>, including work outside the ledger session.</p>
-</section>
-<section class="panel demo" hidden id="exchange">
-<small>TRY IT · ILLUSTRATIVE EXCHANGE</small><h2>“Add monthly budgets.”</h2>
-<output id="line"></output><button id="advance">Next exchange →</button>
-</section>
-<section id="run" class="panel" hidden>
-<small>12 DECEMBER 2026 · RECORDED SESSION · 14 MIN 58 S</small>
-<h2>One instruction, 41 replies</h2>
-<p>Only the last reply ended the conversation. The other 40 asked OpenCode to act. Look at reply 5: more than three minutes of streaming, most of its tokens spent on reasoning. Compare it with reply 2.</p>
-<div id="bars"></div>
-<input type="range" min="1" max="41" value="5" aria-label="Explore recorded reply" id="scrub">
-<small>01 → 41 · REPLY ORDER · HEIGHT = STREAM DURATION (LOG SCALE)</small>
-<output id="reading" aria-live="polite"></output>
-<button data-r="2">Short reply · 2</button><button data-r="5">Longest stream · 5</button><button data-r="18">Longest wait · 18</button><button data-r="41">Final answer · 41</button>
-<details><summary>What happened between replies?</summary><p>OpenCode recorded 61 completed tool actions and one edit error. It condensed the history after replies 8 and 38. The two summaries count toward elapsed time but not the 83,250 output and reasoning tokens. The chart shows time streaming each reply, not the gaps between them. The records do not identify individual edits in this chart.</p></details>
-<h2>So, did it work?</h2>
-<p>Yes, with a qualification. The Mac extended an existing ledger offline. Independent checks confirmed that a filtered CSV could be exported and read back, and that overspending was calculated correctly. They also turned up four defects.</p>
-<p>The machine could do the work without a cloud model during this extension. The result still needed a human to decide whether it was ready to use.</p>
-</section>
-<section id="evidence" class="panel" hidden>
-<small>13 DECEMBER 2026 · RECORDED ANSWERS · FICTIONAL RECORDS</small>
-<h2>How long should we keep the records?</h2>
-<p>You’re reviewing project Kestrel-713. The old rule says 120 days. A newer proposal says 15. What’s actually approved?</p>
-<p>The <b>harness</b> is the software around the model. Here it decides which records Qwen4 reads. Choose what to send and see how the answer changes. This page replays a test; it doesn’t run a model or access your files.</p>
-<div id="methods" role="group" aria-label="Evidence supplied to Qwen4">
-<button>First search</button><button>Follow the clues</button><button>Send everything</button><button>Remove the schedule</button>
-</div>
-<div class="split" aria-live="polite" aria-atomic="true">
-<div><h3>Evidence on the desk</h3>
-<small id="subset"></small>
-<div class="slip"><small>D505085 · 2025 APPROVED AMENDMENT</small><br>Replaces the 2024 rule. Apply the <b>Maple Point</b> schedule for <b>harbour surveys</b>.</div>
-<div class="slip" id="schedule"></div>
-<p id="searchNote"></p></div>
-<div class="result"><small>QWEN4 · ANSWER IN PLAIN ENGLISH</small>
-<strong id="days"></strong><p id="citation"></p>
-<small id="cost"></small><div class="bar"><i id="elapsed"></i></div>
-<small>TIME COMPARED WITH SENDING ALL 1,200 RECORDS</small>
-<p id="takeaway"></p></div>
-</div>
-<details open><summary>What should you ask before trusting an answer?</summary>
-<p><b>Which records did it see?</b> “Not found in these eight records” and “absent from the archive” can look identical. Broaden the search before reporting that evidence doesn’t exist.</p>
-<p><b>Does the source support the conclusion?</b> Check both the approved amendment and the matching schedule. A proposal isn’t approval. A second copy of a draft isn’t an independent source.</p>
-<p><b>Where did the information go?</b> A local model can work without the internet. Check separately where the surrounding tools send text and where they save extracted documents, indexes and logs.</p>
-</details>
-<details open><summary>Does it work beyond this example?</summary>
-<p>On a public test called HotpotQA, each question came with ten Wikipedia passages. We gave the search software four slots. Could it find both sources needed to answer the question?</p>
-<p>Across 7,345 questions, Bridge found both sources <b>50.6%</b> of the time. SQLite’s standard search found both <b>60.1%</b> of the time. Using words from its first results to search again raised that to <b>67.1%</b>.</p>
-<p>We’d start with two-pass SQLite next time. Even then, about one question in three was missing evidence before the model saw anything. These scores measure search, not the quality of an AI answer.</p>
-</details>
-<details><summary>How the second search works</summary>
-<p>Our first search rewarded rare terms in the question and followed explicit document links. Here there was no link. Our second method, Bridge, kept four initial records and looked for other records sharing distinctive words with them. The project name never appears in the binding schedule. The place and service connect the two.</p>
-<p>Bridge and a second search using SQLite’s built-in BM25 ranking both found the two sources in 100 of 100 synthetic archives. That’s a retrieval check on one template, not 100 correct model answers. Different wording, competing revisions or conflicting testimony could be harder.</p>
-</details>
-<details><summary>What did we measure, and which model would we keep?</summary>
-<p>These are four responses from Qwen4 IQ3_XXS on Splash 1.8.0 with an 11G graphics memory budget. The first three use the same 1,200 records. The fourth replaces the schedule with an unrelated note. Times include selection and the model request, excluding the separate token count. No cached input was reported. Source excerpts and answers are shortened for clarity.</p>
-<p>In this example, 2.44 seconds versus 26.56 seconds is about 11 times faster. Selecting evidence changes what fits into a request, not the model’s capacity. For a comparison across every project, eight records might be a poor choice.</p>
-<p>We kept Qwen4 IQ3_XXS on Splash as the everyday choice for this Mac. It passed both coding exercises and handled the document task well. Another version, TableFree, needed much less disk space but took 102 seconds on the full archive. These were different software setups; the results don’t establish a universal winner.</p>
-</details>
-</section>
-<div class="controls" id="journey"><button id="back">← Previous chapter</button><button id="forward"></button></div>
-<details><summary>Glossary · the labels on the diagram</summary>
-<p><b>GGUF</b> is a file format for storing model data and information about how to read it. <b>IQ3_XXS</b> describes a compact encoding of the main weights; <b>BF16</b> is the 16-bit number format used for the lookup table.</p>
-<p><b>Token</b> means a chunk of text. <b>Context</b> is the information available to the model in a request. <b>Prefill</b> processes that input; <b>decode</b> produces new tokens.</p>
-<p><b>Cache</b> means keeping something handy for reuse. The expert and row caches hold model data. The <b>KV cache</b> holds calculations from the conversation. <b>Compaction</b> shortens the conversation itself.</p>
-</details>
-<details><summary>Start this setup offline</summary>
-<p>With Splash, OpenCode and the matching target, tokenizer and draft already installed, run this in Terminal:</p>
-<pre>splash serve --offline \
-  --model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \
-  --language-only --kv-format int8 --max-context 128K \
-  --max-concurrent-requests 1 --strict-thinking</pre>
-<p>After Ready, run <code>splash opencode</code> in another terminal and confirm the provider is <code>splash</code>. The API uses 127.0.0.1:8000. The offline flag skips the model hub check. It does not block networking by tools or other providers. Disconnect external networking for an isolated run.</p></details>
-<details><summary>What the measurements mean</summary>
-<p>December 11 · Splash 1.8.0, 16 GPU cores. IQ3_XXS passed both coding fixtures in one comparison. The faster UD-IQ2_M failed one. Storage uses decimal GB; memory uses binary GiB and MiB. Cache sizes describe the startup plan, not peak usage. Persistent prefix caching was off.</p>
-<p>December 12 · The offline extension continued an earlier ledger project. The operator reported no internet. OpenCode recorded 41 local responses, two local compactions and no new advisor or web calls. No network trace was captured. Independent checks passed 42 Python tests and eight JavaScript checks; four more defects were reproduced.</p>
-</details>
-<details><summary>Explore the original sources · online</summary>
-<p>Start with <a href="https://github.com/incoai/splash">Splash</a> and <a href="https://opencode.ai/">OpenCode</a>. For the engineering behind them, see <a href="https://inco.ai/blog/splash/">how Splash works</a>, <a href="https://inco.ai/blog/dflash2/">speculative decoding</a> and <a href="https://developer.apple.com/metal/">Apple Metal</a>.</p>
-<p>See the <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab model card</a> for the compression variants, the <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 weights</a> for the draft model, and the <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md">Splash 1.8.0 server guide</a> for memory and cache settings.</p>
-<p>The <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/61e267e/results/2026-12-12">offline session report</a> includes the timings for all 41 replies. See <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/results/2026-12-13/bridge.csv">recorded answers (seed 41)</a> and the <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/f28afca/EXPERIMENTS.md">search and model comparisons</a>. Only these external links need internet access.</p></details>
-<footer>m5-pro-qwen4-benchmarks · Recorded data, illustrative playback<br>
-<a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/EXPERIMENTS.md#public-retrieval-check--hotpotqa--december-13">HotpotQA method and results · online</a><br>
-results/2026-12-11/{weights.json, splash_server_1_gsq_iq3_xxs_bf16.log}<br>
-results/2026-12-12/{session.json, responses.csv}</footer>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="routeIcon" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol>
+  <symbol id="ram" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v2H2v-2a2 2 0 0 0 0-4V6a1 1 0 0 1 1-1ZM4 16v3m4-3v3m4-3v3m4-3v3m4-3v3M7 9v3m5-3v3m5-3v3"/></symbol>
+  <symbol id="printIcon" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17.5 11h.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6q0-2 2-2h5l2.5 3H20q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></symbol>
+  <symbol id="splash" viewBox="0 0 24 24"><path d="M2 7q3-4 7 0t7 0q3-3.5 6-1M2 12q3-4 7 0t7 0q3-3.5 6-1M2 17q3-4 7 0t7 0q3-3.5 6-1"/></symbol>
+  <symbol id="model" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="20" cy="8" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="12" cy="21" r="2"/><path d="M12 5v4m0 6v4m-6-2.8L9.5 14M18 16.2 14.5 14M6 9l3 2m9-2-3 2M4 10v5m16-5v5M5.6 6.6l4.6-2.5m3.6 0 4.6 2.5M6 18l4.2 2m3.6 0 4.2-2"/></symbol>
+  <symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="9" ry="3.5"/><path d="M3 5.5v13a9 3.5 0 0 0 18 0v-13M3 12a9 3.5 0 0 0 18 0"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2q0-5 8-5t8 5v2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="source" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+</defs></svg>
+<header><div class="head wrap">
+  <div class="brand flex">
+    <svg width="34" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10344d" d="m1 24 17 9 17-9-5-2.7L18 28 6 21.3Z"/><path fill="#00867d" d="m1 17 17 9 17-9-5-2.7L18 21 6 14.3Z"/><path fill="#24bda7" d="m1 10 17-9 17 9-17 9Z"/></svg>
+    Local AI lab<small>Apple M5 Pro</small>
+  </div>
+  <nav aria-label="Explore the setup">
+    <button aria-controls="architecture" aria-pressed="true"><svg class="icon"><use href="#stack"/></svg>Architecture</button>
+    <button aria-controls="flow" aria-pressed="false"><svg class="icon"><use href="#routeIcon"/></svg>How it works</button>
+    <button aria-controls="memory" aria-pressed="false"><svg class="icon"><use href="#ram"/></svg>Memory &amp; performance</button>
+    <button aria-controls="cases" aria-pressed="false"><svg class="icon"><use href="#check"/></svg>In practice</button>
+  </nav>
+  <div class="tools flex">
+    <button id="print" title="Print this view" aria-label="Print this view"><svg class="icon"><use href="#printIcon"/></svg></button>
+    <button id="full" title="Enter full screen" aria-label="Enter full screen"><svg class="icon"><use href="#expand"/></svg></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <noscript>Enable JavaScript to explore this offline diagram.</noscript>
+  <div class="intro"><h1 id="title" tabindex="-1">Inside my local AI workstation<span>.</span></h1>
+    <p id="subtitle">How Qwen4 runs on a 24 GB Mac. Select a layer to see its role, or follow a request through the system.</p>
+    <button id="returnCase" hidden></button>
+  </div>
+  <div id="caseTabs" role="group" aria-label="Field studies" hidden></div>
+  <div class="layout">
+    <section class="view" id="architecture" aria-label="Architecture layers">
+      <div class="diagram" aria-hidden="true"><svg id="tower" viewBox="0 0 360 630" preserveAspectRatio="none"></svg></div>
+      <div id="layers" role="group" aria-label="Select a layer"></div>
+    </section>
+    <section class="view board" id="flow" hidden aria-label="Illustrative request">
+      <div class="label">Example task · Local code edit</div>
+      <h2>“Add a monthly budget warning.”</h2>
+      <div class="exchange"><span class="label" id="routeLabel"></span><p id="message"></p></div>
+      <div id="route" aria-hidden="true">
+        <svg id="wires" viewBox="0 0 600 260" preserveAspectRatio="none">
+          <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#008a79"/></marker></defs>
+          <path d="M84 55H516M300 55V205M84 205H516" fill="none" stroke="#b3cbd6" stroke-width="2" stroke-dasharray="4 3"/>
+          <path id="handoff" fill="none" stroke="#008a79" stroke-width="4" marker-end="url(#tip)"/>
+        </svg>
+      </div>
+      <div class="stages" role="group" aria-label="Request steps"></div>
+    </section>
+    <section class="view board" id="memory" hidden aria-label="Storage and working memory">
+      <div class="switches" id="profiles" role="group" aria-label="Recorded memory profile">
+        <button>Automatic</button><button>11 GiB · Coding</button><button>12 GiB · QA</button>
+      </div>
+      <div class="flex memoryTitle"><div class="label flex"><svg class="icon"><use href="#disk"/></svg>On the SSD</div><strong>56.50 GB target</strong></div>
+      <div class="disk" aria-label="Target files, proportional by size"><span style="width:27.5%">15.54 GB</span><span>40.96 GB</span></div>
+      <div class="legend">
+        <div><b>IQ3_XXS backbone</b><p>Compressed weights, including the experts.</p></div>
+        <div><b>BF16 lookup table</b><p>Rows for token pairs and triples. A separate DFlash2 draft adds 0.79 GB on disk.</p></div>
+      </div>
+      <div class="ram">
+        <div id="allocation" class="switches" role="group" aria-label="Memory illustration"><button>Stream from SSD</button><button>Try loading it all</button></div>
+        <div id="usage" aria-live="polite"></div>
+      </div>
+      <p id="memoryNote" class="note"></p>
+    </section>
+    <section id="cases" class="view board" aria-label="Selected study" hidden></section>
+    <aside class="panel" aria-label="Explanation">
+      <svg id="waves" viewBox="0 0 300 200" aria-hidden="true"></svg>
+      <div id="detail" aria-live="polite" aria-atomic="true"></div>
+      <div id="compare" class="paired" role="group" aria-label="Choose a measured request" hidden>
+        <button aria-pressed="true">First read</button><button aria-pressed="false">Follow-up</button>
+      </div>
+      <div class="panelFoot">
+        <button class="more" aria-haspopup="dialog">Technical detail</button>
+        <button id="jump"></button>
+        <div class="arrows flex">
+          <button id="prev" aria-label="Previous layer" title="Previous layer"><svg class="icon"><use href="#arrow"/></svg></button>
+          <button id="next" aria-label="Next layer" title="Next layer"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="config flex"><svg class="icon"><use href="#settings"/></svg><div><h2>Everyday configuration</h2><p>Text only · 128K context · INT8 KV cache · One request at a time</p></div></div>
+    <div class="links flex" role="group" aria-label="Setup and research notes">
+      <button data-note="setup"><svg class="icon"><use href="#terminal"/></svg>Start locally</button>
+      <button data-note="privacy"><svg class="icon"><use href="#lock"/></svg>Privacy</button>
+      <button data-note="terms"><svg class="icon"><use href="#source"/></svg>Glossary</button>
+      <button data-note="tests"><svg class="icon"><use href="#check"/></svg>Test results</button>
+      <button data-note="sources"><svg class="icon"><use href="#source"/></svg>Sources</button>
+    </div>
+  </footer>
 </main>
+<dialog aria-labelledby="noteTitle">
+  <button class="close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+  <div class="label" id="noteLabel"></div><h2 id="noteTitle"></h2><div id="noteBody"></div>
+</dialog>
 <script>
-const chapters=[
- 'What has to fit in memory at once?',
- 'Why can the second answer start so much sooner?',
- 'How does a reply become a change to the ledger?'
-]
-const notes=[
- [
- 'IQ3_XXS is the name of a compact, roughly three-bit encoding. The XXS suffix distinguishes it from larger variants such as IQ3_S. It describes how numbers are stored, not how many the model has.',
- 'BF16 means bfloat16. Each number takes 16 bits, or two bytes. The IQ3_XXS label on the download does not mean every number in both files uses three bits.',
- 'An expert is a group of weights trained as part of the model. A router selects a few groups for each piece of text. This design is called a mixture of experts.',
- 'A cache keeps a small, reusable selection close at hand. Think of copying the relevant pages of a reference book onto your desk while the book stays on the shelf.',
- '35B denotes roughly 35 billion parameters. A3B means about three billion are active per token. That helps explain the small working set. Next, what happens when the agent sends a long conversation?'
- ],
- [
- 'A token is a piece of text, sometimes just punctuation or part of a word. Processing the prompt before answering is called prefill. Here we use the December 11 benchmark to isolate that cost.',
- 'KV stands for keys and values, numbers that help the model attend to earlier tokens. INT8 stores them as eight-bit integers. Reusing that state saves work even when the next question is different.',
- 'DFlash2 is a second, smaller model. It drafts possible next tokens for Qwen4 to check. This division of labour is called speculative decoding.',
- 'A cycle is one round of proposing and checking tokens. The average can exceed one because the target can accept several guesses together.',
- 'Decode speed measures how quickly tokens arrive once generation starts. The ledger needed more than fast text: someone had to read the project, make edits and run tests. That was OpenCode’s job.'
- ],
- [
- 'The December 12 run continued an existing project. An earlier session had help from a cloud advisor. The measurements here cover only the offline extension.',
- '127.0.0.1 is the Mac’s address for itself, called loopback. The request uses HTTP just like a web request, but its destination is on the same machine.',
- 'A tool call is a structured request. For example, Qwen4 can ask to read a file by name. OpenCode checks permissions, reads the file and returns its contents.',
- 'Compaction replaces older conversation history with a shorter summary. Unlike caching, it changes what the model reads. Both summaries in this run were generated locally.',
- 'The Mac could do the work offline because Splash loaded only what Qwen4 needed, reused earlier computation and handed actions to OpenCode. Correctness still required a separate check.'
- ]
-]
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+const number = i => String(i+1).padStart(2,'0');
+const pressed = (buttons,index) => buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+const layers = [
+  {
+    name:'Human interaction',sub:'OpenCode · Desktop or terminal',icon:'user',colours:['#97fbd7','#29d4ac','#09ac9e','#007a78','#044d49'],
+    title:'You define what a good result looks like.',
+    body:'Write a brief, choose the local Splash provider and decide what the agent may do. OpenCode is the interface. Qwen is the model behind it.',
+    cue:'Try a precise instruction',visual:'$500 budget → warn at $501',
+    example:'“Add a budget warning. Show me a passing test at the limit and another one just above it.”',
+    extra:`<p>OpenCode provides a desktop interface and a command line. The project, chosen provider and model determine what runs. A local model does not make every tool local.</p>
+      <h3>The review point</h3><p>Inspect the changes and run independent checks before accepting the work. For judgement tasks, ask which evidence could change the conclusion.</p>`
+  },
+  {
+    name:'Agent orchestration',sub:'Tools, permissions & skills',icon:'terminal',colours:['#8af2e5','#23c2bc','#079d9e','#007b88','#044d49'],
+    title:'One instruction can take many turns.',
+    body:'You describe the result. OpenCode sends the task to the local model, runs permitted tools and feeds their results back. Each reply can start another turn.',
+    cue:'A recorded coding session',visual:'41 replies · 61 completed tool calls',
+    example:'Extending an existing ledger took 14 minutes 58 seconds. One edit failed along the way.',
+    extra:`<p>OpenCode is the client. It manages the conversation and tool permissions. Qwen produces text or a structured request for an action; it has no direct access to the disk.</p>
+      <h3>What we recorded</h3><p>On 12 December, 40 replies requested tools and one ended the task. Two separate compactions shortened the conversation. The extension continued earlier work; it was not a from-scratch build.</p>
+      <h3>Version matters</h3><p>That session recorded OpenCode 2.4.3. The later 16 December QA run used 2.5.1.</p>`
+  },
+  {
+    name:'Knowledge & context',sub:'Project files, search & compaction',icon:'folder',colours:['#a2f1ef','#48c9dd','#138eaa','#087991','#075669'],
+    title:'The project outlasts the conversation.',
+    body:'Project files hold the source material, decisions and tests. OpenCode can read instructions, search the folder and bring relevant passages into the next request.',
+    cue:'Two kinds of memory',visual:'Project files → Current context',
+    example:'A saved decision survives a restart. Qwen can use it again when the client puts it back into the prompt.',
+    extra:`<p><code>AGENTS.md</code> carries project guidance. A skill adds instructions for a particular task. Tools can search files, edit code and run tests within their permissions.</p>
+      <h3>What the model actually sees</h3><p>The 128K window holds 131,072 tokens, including instructions, conversation history, tool results and room for a response. Compaction replaces part of a long history with a summary. A summary can lose detail.</p>
+      <h3>Optional document search</h3><p>Our separate retrieval experiments use SQLite BM25 and a second search to find supporting passages. This is an optional method, not an automatic index of the entire workspace.</p>`
+  },
+  {
+    name:'Inference runtime',sub:'Splash 1.8.0 · Metal & local API',icon:'splash',colours:['#a4e5ff','#56bbf1','#238ace','#145ea1','#084a72'],
+    title:'The model runs behind a local address.',
+    body:'Splash receives the prompt, turns text into tokens and runs Qwen on the Mac. As new tokens arrive, Splash streams them back to OpenCode.',
+    cue:'The local connection',visual:'127.0.0.1:8000/v1',
+    example:'This address points back to the same Mac. A different client can use the same model through this API.',
+    extra:`<p>With the local provider selected, OpenCode sends a chat request to <code>/v1/chat/completions</code>. Splash handles the model files, memory plan, prompt processing and token generation.</p>
+      <h3>Serving settings</h3><p>The everyday profile is text only, 128K context, INT8 key/value (KV) cache and one request lane. Strict thinking suppresses early stop tokens during opening reasoning. Output limits still apply.</p>
+      <h3>Separate vision profile</h3><p>The tested image path uses a vision projector and a separate launch. The text-only server cannot inspect a screenshot.</p>`
+  },
+  {
+    name:'Model intelligence',sub:'Qwen4-35B-A3B · ISTA IQ3_XXS',icon:'model',colours:['#b1d0ff','#6598ff','#4366cf','#2344a4','#102f6a'],
+    title:'Only part of Qwen runs for each token.',
+    body:'About 3 billion of 35 billion backbone parameters are active for each piece of text, or token. A router selects specialist networks called experts.',
+    cue:'Inside one model layer',visual:'experts',
+    example:'8 selected from 256, plus one shared expert. Illustrative routing.',
+    extra:`<p>The name <strong>35B-A3B</strong> describes the backbone and the approximate active count. The separate n-gram lookup table adds about 20 billion parameters. Active count does not tell us how much RAM the system needs.</p>
+      <h3>ISTA IQ3_XXS</h3><p>Quantisation stores the backbone more compactly. This build averages 3.25 bits per backbone weight. Its lookup table still uses 16-bit BF16 values.</p>
+      <h3>DFlash2 proposes, Qwen checks</h3><p>A separate, smaller draft model proposes several tokens at once. Qwen checks the candidates and can accept a run of tokens together. This speeds up generation; the draft does not verify the facts in an answer.</p>`
+  },
+  {
+    name:'Memory & storage',sub:'Unified memory, SSD & caches',icon:'disk',colours:['#8aa8e6','#4e71be','#304f9e','#203878','#ffffff'],
+    title:'The full model stays on disk.',
+    body:'Splash keeps selected experts and lookup rows in fast memory. When it needs something else, it reads from the SSD. It can also move older conversation data to disk.',
+    cue:'Expert slots · 11 Dec startup plan',visual:'slots',
+    example:'7,406 slots for 10,240 routed experts. This is capacity, not the percentage of requests served from memory.',
+    extra:`<p>The 15.54 GB backbone and 40.96 GB lookup table make a 56.50 GB target. The separate draft is 0.79 GB. These are file sizes, not allocations.</p>
+      <h3>Three different caches</h3><p>The expert cache holds model weights. The row cache holds entries from the n-gram table. The KV cache holds calculations for the current context. Reusing a common prompt prefix avoids repeating work.</p>
+      <h3>After a restart</h3><p>Model files persist. The original benchmark used a temporary SSD cache with persistent prefix caching off. The Memory map compares an initial read with a follow-up on the same server.</p>`
+  },
+  {
+    name:'Physical infrastructure',sub:'M5 Pro · 16 GPU cores · 24 GiB',icon:'chip',colours:['#557fa6','#223f6c','#1b385e','#0a203e','#ffffff'],
+    title:'The CPU and GPU share one memory pool.',
+    body:'Splash uses Apple’s Metal framework to run calculations on the GPU. The model, macOS and every open application draw on the same 24 GiB.',
+    cue:'Why available memory matters',visual:'12 GiB Metal budget · QA profile',
+    example:'A guarded run stopped under memory pressure. The same budget later worked under lighter load.',
+    extra:`<p>The recorded machine is an Apple M5 Pro with 16 GPU cores, 24 GiB of unified memory and macOS 27.2.1. Metal is the software interface to the GPU.</p>
+      <h3>Different experiments, different limits</h3><p>The 11 December benchmark used automatic memory planning. Matched coding trials on 15 December used an 11 GiB Metal cap. The 16 December quality checks used 12 GiB and stopped if pressure rose.</p>
+      <p>A Metal budget does not measure the whole process. Desktop workload can affect headroom; the trials did not isolate a particular application.</p>`
+  }
+];
+// Cross-links use stable fragment names, not the positions of the tabs.
+const links=[
+  ['Follow a task','flow','Try another local client with the same brief. Compare permission prompts, visible changes and ease of review.'],
+  ['41 replies','run','Compare another agent harness on the same server. Hold tool access, repository and tests fixed.'],
+  ['Search demo','evidence','Compare full documents, a simple keyword search and two-pass SQLite BM25. Score the sources found separately from the answer.'],
+  ['Prompt reuse','memory','A compatible inference server could take this role. Match the weights, context, sampling and memory policy before comparing it.'],
+  ['Try drafting','draft','Swap the quantisation or the model. Check tool calls, evidence and completed work before comparing speed.'],
+  ['Cache plans','memory','Try a different cache budget. Count failed starts, time to a useful response and pressure during real work.'],
+  ['QA budget','qa-budget','More unified memory could give the caches and other applications more room. It does not establish better judgement.']
+];
+
+// Each tier has its own face, bevel and routing traces. The control labels
+// provide the keyboard-accessible equivalents of the six pointer targets.
+const face='M12-6 143-63Q159-70 175-63L306-6Q320 0 306 6L175 63Q159 70 143 63L12 6Q-2 0 12-6Z';
+const bevel='M5 0Q5 3 12 6L143 63Q159 70 175 63L306 6Q313 3 313 0V15Q313 18 306 21L175 78Q159 85 143 78L12 21Q5 18 5 15Z';
+const plates=layers.map((layer,i)=>{
+  const [a,b,c,d,ink]=layer.colours;
+  return `<g transform="translate(18 ${45+90*i}) scale(1 .82)">
+    <defs>
+      <linearGradient id="face${i}" x1=".1" y1="0" x2=".78" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+      <linearGradient id="edge${i}"><stop stop-color="${c}"/><stop offset=".45" stop-color="${d}"/><stop offset=".5" stop-color="${c}"/><stop offset=".56" stop-color="${d}"/><stop offset="1" stop-color="${c}"/></linearGradient>
+    </defs>
+    <g class="plate" data-layer="${i}">
+      <path d="${face}" transform="translate(0 24)" fill="#0e325b" opacity=".26" filter="url(#shadow)" pointer-events="none"/>
+      <path class="outline" d="${face}" transform="translate(-12 -3) scale(1.075)" stroke="#009b88" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>
+      <path d="${bevel}" fill="url(#edge${i})"/>
+      <path d="${face}" fill="url(#face${i})" stroke="white" stroke-opacity=".92" stroke-width="1.3"/>
+      <path d="${face}" transform="translate(10 0) scale(.937 .91)" fill="none" stroke="white" stroke-width="1.1" opacity=".55"/>
+      <g stroke="white" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".68" fill="none">
+        <path d="M33 2 81 23 106 12 M49 2 80 15 95 8 M211 32 233 22 246 28 M202 29 231 16 257 27 M205-25 242-9 262-18"/>
+        <path d="M68-19 92-9 117-20 M225-24 241-17 250-21" opacity=".65"/>
+      </g>
+      <g fill="white" opacity=".88"><circle cx="106" cy="12" r="2.8"/><circle cx="95" cy="8" r="1.8"/><circle cx="211" cy="32" r="2.6"/><circle cx="202" cy="29" r="1.8"/><circle cx="205" cy="-25" r="2.7"/><circle cx="117" cy="-20" r="2.3"/></g>
+      <path d="m35 24 15 6.5m7 3 4 1.75m7 3 3 1.3" stroke="#a1fff1" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(159 ${i===0?0:17}) scale(1 .83)" fill="none" stroke="${ink}" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#${layer.icon}" x="-23" y="-23" width="46" height="46"/>
+      </g>
+    </g></g>`;
+});
+$('tower').innerHTML=`<defs><filter id="shadow" x="-30%" y="-50%" height="220%" width="170%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+  <path d="M23 45V585M331 45V585M177 110V630" stroke="#80afbf" stroke-dasharray="3 5" opacity=".75"/>${plates.reverse().join('')}`;
+$('waves').innerHTML=Array.from({length:18},(_,i)=>`<path d="M${4+i*9} -14C${114+i*5} ${-10+i*5} ${105+i*6} ${155-i*4} 322 ${165-i*5}" stroke="#63ddcc" stroke-opacity=".32" fill="none" stroke-width=".8"/>`).join('');
+$('layers').innerHTML=layers.map((l,i)=>`<button class="tier" aria-controls="detail" data-layer="${i}">
+  <span class="num">${number(i)}</span><span><strong>${l.name}</strong><small>${l.sub}</small></span>${icon('chevron')}</button>`).join('');
+
+// The route is an illustrative exchange, separate from the dated timings.
+const nodes=[
+  ['user','You'],['terminal','OpenCode'],['folder','Local tools'],
+  ['chip','M5 Pro & SSD'],['splash','Splash'],['model','Qwen4']
+];
+const steps=[
+  {label:'Ask',from:0,to:1,title:'You set the goal.',body:'OpenCode receives the task and the rules for this project. With the local Splash provider selected, the model requests stay on this Mac.',
+    cue:'What would count as success?',example:'For a $500 budget, spending $501 should trigger a warning. Spending exactly $500 should not.'},
+  {label:'Read',from:1,to:2,title:'OpenCode gathers the evidence.',body:'The agent can use local tools to find the budget calculation, read the code and inspect existing tests. Their results become part of the conversation.',
+    cue:'What crosses the boundary?',example:'The model receives the file excerpts returned by the tools. It cannot browse the folder on its own.'},
+  {label:'Send',from:1,to:4,title:'The prompt goes to localhost.',body:'OpenCode sends the task, relevant history and available tool descriptions to Splash. The server processes the input and can reuse calculations for an unchanged prefix.',
+    cue:'On this Mac',example:'The API listens at 127.0.0.1:8000. A token is a piece of text, such as part of a word or a number.'},
+  {label:'Load',from:3,to:4,title:'Splash brings weights into reach.',body:'The runtime uses the GPU and shared memory, reading missing expert weights and lookup rows from the SSD as needed. This continues during generation.',
+    cue:'Why it fits',example:'A request needs access to the model files, but it does not require all 56.50 GB of the target to be resident at once.'},
+  {label:'Generate',from:4,to:5,title:'Qwen proposes an action.',body:'Splash runs Qwen to generate a response. DFlash2 can draft several tokens for Qwen to check together. Qwen can accept a whole sequence or correct the draft.',
+    cue:'What Qwen checks',example:'Would these tokens be a suitable continuation of the prompt? Only running the tests will show whether the edit behaves as intended.'},
+  {label:'Return',from:4,to:1,title:'A reply can ask for an edit.',body:'Splash streams Qwen’s response back to OpenCode. Instead of a finished answer, the response can contain a tool name, a file path and a proposed change.',
+    cue:'Illustrative tool request',example:'Change the condition to “spending is greater than budget”, then add tests for the two boundary cases.'},
+  {label:'Test',from:1,to:2,title:'The tools do the work.',body:'OpenCode applies an allowed edit and runs the tests. A failure goes back into the next prompt. The read, generate and test steps can repeat many times.',
+    cue:'The feedback loop',example:'If the warning appears at exactly $500, the failing test exposes the mistake. Qwen can propose a correction on its next turn.'},
+  {label:'Review',from:1,to:0,title:'You decide whether it works.',body:'OpenCode returns the outcome. Inspect the changes, check the test results and try the feature. Passing the known tests covers only the cases they exercise.',
+    cue:'From a real ledger extension',example:'On 12 December, 42 Python tests and eight JavaScript checks passed. Further review still reproduced four defects.'}
+];
+const messages=[
+  '“Warn me if spending exceeds the monthly limit.”',
+  'Read the ledger code and its tests. Return the relevant lines.',
+  'Send instructions, file excerpts, conversation and tool descriptions.',
+  'Read missing experts and lookup rows into shared memory.',
+  'Predict the next tokens and check the draft in batches.',
+  'Request an edit: use > instead of ≥ at the budget limit.',
+  'Apply the edit. Run both tests. Send any failure back to the model.',
+  'Report the changes and test results for human review.'
+];
+nodes.forEach(([symbol,label],i)=>{
+  const n=document.createElement('div');
+  n.className='node';
+  n.style.left=[14,50,86][i%3]+'%';
+  n.style.top=(i<3?55:205)/260*100+'%';
+  n.innerHTML=icon(symbol)+label;
+  $('route').append(n);
+});
+document.querySelector('.stages').innerHTML=steps.map(s=>`<button aria-controls="detail">${s.label}</button>`).join('');
+
+const tabs=all('nav button'),tiers=all('.tier'),slabs=all('.plate'),stages=all('.stages button'),compare=all('#compare button');
 const views=[
-['01  Memory',[
-['IQ3_XXS','15.54 GB · SSD','Shrink the numbers','Weights are numbers a model learns during training. Quantization stores approximations using fewer bits. That shrinks Qwen4’s main file to 15.54 GB. So where are the other 41 GB?','3.25 bits','on average per backbone weight'],
-['BF16 table','40.96 GB · SSD','Leave the table on disk','The larger file is a lookup table. Its rows contain embeddings: lists of numbers that represent pieces of text for the model’s layers. Splash, the software running Qwen4, can read individual rows from the Mac’s solid-state drive.','40.96 GB','of the 56.50 GB target'],
-['Expert slots','Shared memory','Keep useful experts close','Splash reserves slots in unified memory for frequently needed experts. Slot capacity tells us how many fit, not how often a token triggers a disk read.','7,406 / 10,240','slots at startup · 9,165 MiB'],
-['Row cache','Shared memory','Read just the rows','A small cache holds rows from the enormous BF16 table. This is why the file size on disk looks so different from the memory needed to use it.','595 MiB','for 2,097,152 rows'],
-['Qwen4-35B-A3B','M5 Pro · 16 GPU cores','Bring the pieces together','The GPU uses the selected experts and embedding rows in memory shared with the CPU. The draft model, conversation state, operating system and other apps also need space.','24 GiB','physical unified memory']
-],[[0,2],[1,3],[2,4],[3,4]]],
-['02  Generation',[
-['Prompt','Text + tool definitions','The first read takes time','An agent may send pages of code along with a short question. In a controlled test, Splash had to process 98,211 tokens from scratch. Imagine paying that cost again after every edit.','48.2 seconds','until the first token · cold request'],
-['KV cache','INT8 · reusable state','Keep the part that matches','We appended a follow-up question. Splash could reuse work for the first 98,176 tokens. The server started answering in less than half a second.','383 ms','until the first token · follow-up'],
-['DFlash2','Draft model','Write ahead','Caching helps Qwen4 start. How does it keep going quickly? Instead of waiting for the full model to generate each new token individually, Splash asks a small helper to propose several at once.','0.79 GB','additional draft weights'],
-['Qwen4','Target model','Check the guesses','The target evaluates draft candidates together. Accepting several in one cycle can reduce the number of GPU passes needed to generate a reply.','3.4 tokens','per cycle · cold 98K request'],
-['Response stream','Text or tool requests','Send the reply back','Splash streams generated tokens over loopback. Decode speed measures generation after processing the prompt; it does not include the time OpenCode spends running tools.','136.2 tok/s','cold 98K request · 512 output tokens']
-],[[0,1],[0,2],[1,3],[2,3],[3,4]]],
-['03  Agent loop',[
-['OpenCode','Task + conversation','Give the agent a task','The user asked OpenCode to extend an expense ledger. OpenCode assembled the instructions, history and tool definitions for the local model.','14 min 58 s','elapsed · Dec 12 extension'],
-['Splash','127.0.0.1:8000','Stay on the Mac','OpenCode sends the request to Splash over loopback. Qwen4 generates a reply, often asking for a tool. The model itself does not edit files.','41 responses','all attributed to Splash'],
-['Local tools','Read · edit · shell','Act on a request','OpenCode checks permissions and runs tools against the local project. A single reply may ask for several actions.','62 calls','61 completed · 1 edit error'],
-['Tool results','Files · test output','Feed evidence back','OpenCode adds the results to the next prompt. Repeated prefixes make caching valuable. Two local compactions shortened the history during this run.','93.43%','of summed response input read from cache'],
-['Final answer','OpenCode → user','Back to the ledger','After 40 replies requesting tools, the 41st delivered the answer. A separate check confirmed a filtered CSV round trip and an overspend calculation. It also uncovered four defects.','14 min 58 s','from the request to the end of the run']
-],[[0,1],[1,2],[2,3],[3,0],[0,4]]]
-]
-// The tool request travels down the right column, then results return on the left.
-const $=s=>document.querySelector(s)
-const cast=[
- ['OpenCode','The project manager','It keeps the conversation, asks the model what to do and runs permitted actions. If a test fails, it can send the failure back for another attempt.','This is the agent harness. It supplies tool descriptions, interprets structured calls and manages conversation history.'],
- ['Splash','The engine','Downloading a musical score doesn’t play the music. Splash reads the model files and does the calculations that turn a question into an answer.','The Apple silicon runtime plans memory, schedules requests and exposes a local API. This run used version 1.8.0.'],
- ['Qwen4','The writer','It reads the task and proposes text or an action. It cannot open the ledger on its own.','The 35B-A3B model routes each token to a subset of its weights. The selected IQ3_XXS version passed both coding fixtures in the comparison.'],
- ['DFlash2','The drafting assistant','It suggests several pieces of text ahead of time. Qwen4 checks them before they reach OpenCode.','Splash pairs the target model with a separately trained 0.79 GB speculative draft.'],
- ['M5 Pro','The machinery','The CPU coordinates work. The GPU can do many similar calculations at once, which helps when processing billions of numbers.','This Mac has 16 GPU cores and 24 GiB of unified memory.'],
- ['Metal','The route to the GPU','Apple gives programs a way to tell the graphics processor exactly which calculations to perform. Splash uses it to run the maths behind each word.','Splash ships precompiled Metal kernels: small GPU programs tailored to model operations.'],
- ['SSD','The filing cabinet','The solid-state drive keeps the files even when the Mac is off. It holds far more than the working desk.','The model files stay on local storage. Temporary conversation cache files are separate and can be discarded.'],
- ['Unified memory','The shared desk','The CPU and GPU can reach the same working space. Every open app also needs some of that space.','The 24 GiB is a shared physical pool, not 24 GiB each for CPU and GPU.'],
- ['Hugging Face','The library','This is where the model and its helper came from before going offline. The library doesn’t have to be open once the books are on your shelf.','Splash resolves the model selection and matching draft. With the files installed, --offline skips the remote check.']
-]
-cast.forEach(([name,role,what,how],i)=>{
- const b=document.createElement('button')
- b.textContent=name
- $('#people').append(b)
- b.onclick=()=>{
-  for(const option of $('#people').children)option.setAttribute('aria-pressed',option===b)
-  $('#role').textContent=role.toUpperCase()
-  $('#who').textContent=name
-  $('#what').textContent=what
-  $('#how').textContent=how
- }
- if(!i)b.click()
-})
-function memory(stream){
- $('#parts').setAttribute('aria-pressed',stream)
- $('#whole').setAttribute('aria-pressed',!stream)
- $('#used').style.width=stream?'39.71%':'100%'
- $('#used').style.background=stream?'#618574':'#bf603e'
- $('#budget').textContent=stream?'9.53 GiB for two caches · about 40% of memory. Other allocations still need room.':'52.62 GiB of files on a 24 GiB desk. Even with nothing else running, that’s about 28.62 GiB too much.'
+  ['architecture',$('title').innerHTML,$('subtitle').textContent,'Layer',layers.length],
+  ['flow','From a prompt to a working change<span>.</span>','Trace an illustrative coding task. Select Generate to try speculative decoding, or Test to see the feedback loop.','Step',steps.length],
+  ['memory','56.5 GB of weights. 24 GiB of memory<span>.</span>','Switch between recorded startup plans. Compare prompt reuse separately in the 11 December benchmark.','Request',2],
+  ['cases','The workstation in practice<span>.</span>','Explore five recorded tests. The final question is how much professional work a reviewer can accept.','Study',6]
+];
+const selected=[4,0,0,0];
+let view=0,profile=0,whole=false,trace=null;
+function drawRoute(i){
+  const {from,to}=steps[i],boxes=all('.node');
+  boxes.forEach((n,j)=>{n.classList.toggle('from',j===from);n.classList.toggle('to',j===to)});
+  $('routeLabel').textContent=nodes[from][1]+' → '+nodes[to][1];
+  $('message').textContent=messages[i];
+  const a=boxes[from].getBoundingClientRect(),b=boxes[to].getBoundingClientRect(),r=$('route').getBoundingClientRect();
+  const x=(a.left+a.width/2-r.left)*600/r.width,y=(a.top+a.height/2-r.top)*260/r.height;
+  const dx=Math.sign(b.left-a.left),dy=Math.sign(b.top-a.top);
+  const endX=dx?((dx>0?b.left:b.right)-r.left)*600/r.width-dx*3:x;
+  const endY=dy?((dy>0?b.top:b.bottom)-r.top)*260/r.height-dy*3:y;
+  $('handoff').setAttribute('d',`M${x} ${y}L${endX} ${endY}`);
+  $('route').classList.remove('pulse');void $('route').offsetWidth;$('route').classList.add('pulse');
 }
-$('#parts').onclick=()=>memory(true)
-$('#whole').onclick=()=>memory(false)
-memory(false)
-let good=false
-function draft(checked){
- $('#draft').replaceChildren()
- const words=good?['Canberra',',','in','the','ACT']:['Sydney','and','it','is']
- words.forEach(word=>{
-  const tile=document.createElement('span')
-  tile.textContent=word
-  if(checked)tile.className=good?'yes':'no'
-  $('#draft').append(tile)
- })
- $('#verdict').textContent=!checked?'DFlash2 proposes a continuation. What will Qwen4 keep?':good?'All five pieces match in this example. One check moves the reply forward several steps.':'Qwen4 chooses “Canberra” instead. The rest of this draft depended on “Sydney”, so it falls away too.'
- $('#check').disabled=checked
+new ResizeObserver(()=>{if(view===1)drawRoute(selected[1])}).observe($('route'));
+
+// Recorded profiles are different workloads, not points on a simulated curve.
+const plans=[
+  [7406,'11 Dec · Automatic plan','9,165 MiB for expert slots plus 595 MiB for lookup rows. Those two caches alone account for 9.53 GiB.','Startup allocations, not a process peak. The OS, apps, conversation and other weights also need space.'],
+  [3328,'15 Dec · 11 GiB Metal cap','3,001 experts were resident at startup. The largest sampled Splash process tree in the two ISTA coding runs reached 10.90 GiB.','Excludes the client. Resident count is a snapshot, not the cache hit rate. This cap applies to Metal, not the whole Mac.'],
+  [3813,'12 GiB Metal cap · Text only','The 13 Dec text probe used 3,813 slots. On 16 Dec, guarded QA used the same budget and ran text and vision separately.','An earlier start stopped under pressure. The 16 Dec repeat under lighter load recorded 181 normal pressure samples. It did not isolate the cause.']
+];
+function allocation(){
+  pressed(all('#profiles button'),profile);
+  pressed(all('#allocation button'),+whole);
+  const [slots,date,info,note]=plans[profile];
+  const size=(15537914144+40960917696)/2**30;
+  $('usage').innerHTML=whole?
+    `<div class="statline"><b>24 GiB physical memory</b><strong>${size.toFixed(2)} GiB needed</strong></div>
+     <div class="over" aria-hidden="true"><i style="width:${24/size*100}%"></i></div>
+     <p>Even on an empty Mac the two target files would exceed physical memory by <strong>${(size-24).toFixed(2)} GiB</strong>. This is a hypothetical full load, excluding the draft.</p>`:
+    `<div class="statline"><b>${slots.toLocaleString('en-US')} / 10,240 expert slots</b><strong>${(slots/10240*100).toFixed(1)}%</strong></div>
+     <div class="capacity" aria-hidden="true"><i style="width:${slots/10240*100}%"></i></div>
+     <p>${info}</p>`;
+  $('memoryNote').textContent=whole?'File sizes use decimal GB. Dividing the same bytes by 1,073,741,824 gives binary GiB. Changing the Metal budget does not shrink the files.':`${date} · ${note}`;
 }
-$('#check').onclick=()=>draft(true)
-$('#again').onclick=()=>{good=!good;draft(false)}
-draft(false)
-const dialogue=['You: “Add monthly budgets.”','Qwen4 → OpenCode: “Read the ledger’s database code.”','OpenCode → Qwen4: “Here are the tables and columns.”','Qwen4 → OpenCode: “Add a budget table and a migration for existing ledgers.”','OpenCode: Applies the permitted edit and runs the tests.','OpenCode → Qwen4: “A test failed for a month with no spending.”','Qwen4 → OpenCode: “Treat missing spending as zero and rerun the test.”','OpenCode → You: “The test passes. Here’s what changed.”']
-let turn=0
-function exchange(){
- $('#line').textContent=`${turn+1} / ${dialogue.length} · ${dialogue[turn]}`
- $('#advance').textContent=turn===7?'Replay ↺':'Next exchange →'
+all('#profiles button').forEach((b,i)=>b.onclick=()=>{profile=i;whole=false;allocation()});
+all('#allocation button').forEach((b,i)=>b.onclick=()=>{whole=!!i;allocation()});
+
+function drafting(){
+  openNote('Interactive example · DFlash2','The capital of Australia is …',`
+    <p>The small draft model suggests several tokens. The target model can accept a sequence or replace a token and discard everything that depended on it.</p>
+    <div class="switches" id="proposals"><button>Draft A</button><button>Draft B</button></div>
+    <div id="pieces"></div><p id="verdict" aria-live="polite"></p>
+    <button class="primary" id="verify">Check with Qwen4</button>
+    <h3>What we measured</h3><p>In the 98,211-token benchmark, Splash averaged 3.4 generated tokens per cycle. The word tiles here illustrate the mechanism; they are not a tokenizer trace or a live model call.</p>`);
+  let match=0;
+  function proposal(i,checked=false){
+    match=i;pressed(all('#proposals button'),i);
+    const words=i?['Canberra',',','in','the','ACT']:['Sydney','and','it','is'];
+    $('pieces').className=checked?(i?'accepted':'rejected'):'';
+    $('pieces').innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+    $('verdict').textContent=!checked?'Which pieces will the target keep?':i?'All five match in this example. A single verification cycle moves the answer forward several tokens.':'Qwen replaces Sydney with Canberra. The remaining guesses depended on Sydney, so the whole draft falls away.';
+    $('verify').textContent=checked?'Try the other draft':'Check with Qwen4';
+    $('verify').onclick=()=>checked?proposal(1-match):proposal(match,true);
+  }
+  all('#proposals button').forEach((b,i)=>b.onclick=()=>proposal(i));proposal(0);
 }
-$('#advance').onclick=()=>{turn=(turn+1)%dialogue.length;exchange()}
-exchange()
-// Embedded from results/2026-12-12/responses.csv so file:// needs no fetch.
+
+// Embedded verbatim from results/2026-12-12/responses.csv (without the header).
 const csv=`1,8,3207,1391,1013,28576,120,51,tool-calls
 2,4791,572,273,609,29568,57,0,tool-calls
 3,5654,2906,814,5921,30144,87,20,tool-calls
@@ -368,110 +731,359 @@ const csv=`1,8,3207,1391,1013,28576,120,51,tool-calls
 38,855873,575,10846,826,81216,1453,42,tool-calls
 39,867339,12648,775,25911,8096,30,46,tool-calls
 40,880776,1363,5767,2459,33984,220,504,tool-calls
-41,887944,847,9542,1528,36416,529,674,stop`
-const records=csv.split('\n').map(line=>line.split(','))
-const longest=Math.max(...records.map(row=>+row[3]))
-function reply(n){
- const [,start,wait,stream,input,cache,out,reason,finish]=records[n-1]
- $('#scrub').value=n
- Array.from($('#bars').children).forEach((bar,i)=>bar.setAttribute('aria-pressed',i===n-1))
- const seconds=ms=>(ms/1000).toFixed(3)
- $('#reading').textContent=`Reply ${n} · ${seconds(start)} s into the run · ${finish==='stop'?'final answer':'requested tools'}. Wait for first token: ${seconds(wait)} s. Streaming: ${seconds(stream)} s. ${out} output + ${reason} reasoning tokens. ${cache} of ${+cache + +input} input tokens reused.`
+41,887944,847,9542,1528,36416,529,674,stop`;
+const records=csv.split('\n').map(line=>line.split(',').map((v,i)=>i===8?v:Number(v)));
+const fmt=n=>n.toLocaleString('en-US');
+const seconds=ms=>(ms/1000).toFixed(3)+' s';
+const studies=[
+  {key:'run',name:'Coding',icon:'terminal',date:'12 Dec · Recorded session',layers:[1,2,3,4],
+    title:'41 replies in 14 min 58 s.',
+    lead:'OpenCode extended an existing ledger with budgets, charts and export. Select a reply to inspect the run.',
+    choices:['Streaming time','Input context'],render:timeline,
+    note:'The offline extension continued earlier work that had used a cloud advisor. Both compactions count toward elapsed time but not the 41 replies. The archive has timings, not a mapping from each reply to a particular edit.'},
+  {key:'evidence',name:'Finding evidence',icon:'folder',date:'13 Dec · Fictional records',layers:[2,4],
+    title:'How long should we keep the records?',
+    lead:'Project Kestrel-713 has an old 120-day rule and a 15-day proposal. Change what Qwen reads to find the approved duration.',
+    choices:['First search','Follow clues','Send all','Remove schedule'],render:retrieval,
+    note:'These are shortened excerpts from seed 41, with an 11 GiB Metal budget. Times include selection and completion. The first three use the same archive. Bridge followed terms from the amendment. The fourth removed the schedule. In a separate HotpotQA test over 7,345 questions, both supporting titles appeared in four slots 50.6% of the time for Bridge, 60.1% for SQLite BM25 and 67.1% for two-pass BM25. That measures retrieval, not answer accuracy. We kept two-pass BM25.'},
+  {key:'failure',name:'A wrong answer',icon:'check',date:'15 Dec · Recorded diagnostic',layers:[2,4,0],
+    title:'The JSON passed. Should the answer?',
+    lead:'A harbour survey needs an approved retention period. ISTA returned a valid JSON object. Inspect its source before accepting the answer.',
+    choices:['Model response','Audit the source'],render:failure,
+    note:'Repeat diagnostic, run 4a, missing schedule. ISTA matched all fields in five of eight cases ignoring format. Only one of eight was correct as bare JSON. The grade ignoring format was exploratory. The examples use two seeds, not eight independent assignments.'},
+  {key:'vision',name:'Vision',icon:'chip',date:'14 Dec · Paired image test',layers:[1,3,4,6],
+    title:'Can Qwen tell which team leads?',
+    lead:'Switch between two chart fixtures. The claim to check: “Lark completed the most reviews and met the approved target.”',
+    choices:['Chart A','Chart B'],render:vision,
+    note:'This redraw uses the original fixture values. Chrome rendered two versions at three widths. LibreOffice rendered two PowerPoint charts. The CLI sent each image to a separate vision profile. All eight matched at the server boundary and all eight leaders were correct. In the 16 December repeat, one caption answer failed strict JSON because it added unsupported prose.'},
+  {key:'continuity',name:'Continuity',icon:'source',date:'14 Dec · Forced compaction',layers:[2,1,3,4],
+    title:'What survives a shorter history?',
+    lead:'A signed correction competes with a newer draft. Follow the same project through three turns, including a forced summary.',
+    choices:['Original files','Correction','After summary'],render:continuity,
+    note:'The checkpoint deliberately injected 560 rejected proposals. Turn two went from 12,190 to 3,726 input tokens. A separate replay test matched 40 prior reasoning occurrences across 16 requests. Replaying context and summarising it are different mechanisms. Neither proves endurance over a full engagement.'},
+  {key:'review',name:'Professional work',icon:'user',date:'Open question · Proposed evaluation',layers:[0,1,2],
+    title:'Would you present the work as delivered?',
+    lead:'A proposed review of a professional assignment. Choose a criterion to see what a reviewer would need to establish.',
+    choices:['Evidence','Judgement','Usability'],render:review,
+    note:'Independent assessments are pending. The criteria here describe what to examine, not scores or a completed comparison. No private material or review keys are included.'}
+];
+const practiceState=[0,0,0,0,0,0];
+let replyIndex=4;
+function finding(title,body,cue,example){
+  const s=studies[selected[3]];
+  $('detail').innerHTML=`<div class="tag label flex"><span>${icon(s.icon)}</span>${s.name}</div>
+    <h2>${title}</h2><p>${body}</p><div class="inset"><h3 class="label">${cue}</h3><p>${example}</p></div>`;
 }
-records.forEach(([n,,,ms])=>{
- const b=document.createElement('button')
- b.style.height=100*Math.log1p(ms/1000)/Math.log1p(longest/1000)+'%'
- b.title=`Reply ${n} · ${ms/1000} s`
- b.setAttribute('aria-label',b.title)
- b.onclick=()=>reply(+n)
- $('#bars').append(b)
-})
-$('#scrub').oninput=e=>reply(+e.target.value)
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reply(+b.dataset.r))
-reply(5)
-// Seed 41, results/2026-12-13/bridge.csv. Times include prompt preparation.
+function timeline(mode){
+  const values=records.map(r=>mode?r[4]+r[5]:r[3]),max=Math.max(...values);
+  $('experiment').innerHTML=`<div class="statline"><b>${mode?'Input tokens, including cache':'Stream per reply · seconds'}</b><span>Peak ${mode?fmt(max):seconds(max)}</span></div>
+    <div id="bars">${values.map((v,i)=>`<button tabindex="-1" aria-label="Reply ${i+1}" title="Reply ${i+1} · ${mode?fmt(v)+' tokens':seconds(v)}"><i style="height:${v/max*100}%"></i></button>`).join('')}</div>
+    <input id="scrub" type="range" min="1" max="41" aria-label="Inspect reply" value="${replyIndex+1}">
+    <div class="milestones"><button data-reply="0">1 · Start</button><button data-reply="8">9 · Resumed</button><button data-reply="38">39 · Resumed</button><button data-reply="40">41 · End</button></div>
+    <p class="note">Linear scale. The dashed lines mark compaction after replies 8 and 38. Each bar represents one reply, not elapsed time between replies.</p>`;
+  function reply(i){
+    replyIndex=i;const [n,start,wait,stream,input,cache,out,reason,finish]=records[i];
+    $('scrub').value=n;pressed(all('#bars button'),i);
+    finding(`Reply ${n} · ${finish==='stop'?'Final answer':'Tool request'}`,
+      `Started ${seconds(start)} into the session. First token after ${seconds(wait)}. Streamed for ${seconds(stream)}.<br><br>${fmt(out)} output + ${fmt(reason)} reasoning tokens. Reused ${fmt(cache)} of ${fmt(input+cache)} input tokens.`,
+      'Did the change work?','61 tool actions completed and one edit failed. Independent checks passed 42 Python tests and eight JavaScript checks, then uncovered four defects.');
+  }
+  all('#bars button').forEach((b,i)=>b.onclick=()=>reply(i));
+  all('[data-reply]').forEach(b=>b.onclick=()=>reply(+b.dataset.reply));
+  $('scrub').oninput=e=>reply(+e.target.value-1);reply(replyIndex);
+}
 const evidence=[
- [8,362,5.857,3.3,false,'D155584 · Harbour surveys in district 7335: 114 days.','The service matches, but the location does not. The eight records omit the right schedule.','The model declined to guess. The answer was in the archive, but the search missed it.'],
- [8,353,2.431,6.8,true,'D325567 · Harbour surveys in Maple Point: 89 days.','Bridge used words from the amendment to find the matching place and service.','Same model, same eight-record allowance. Changing which eight records it saw changed the answer.'],
- [1200,45165,26.561,0.1,true,'D325567 · Harbour surveys in Maple Point: 89 days.','Qwen4 read every record, including the old rule, the proposal and the binding schedule.','The full archive gave the same supported answer as Bridge. Reading it took longer.'],
- [8,357,6.114,9.1,false,'The binding schedule was removed from the archive for this test.','We repeated the Bridge search. Other schedules match the place or the service, but not both.','Here the answer really is missing. Compare this with the first search: the same reply has two different explanations.']
-]
-function showEvidence(i){
- const [count,tokens,wall,ms,found,source,note,lesson]=evidence[i]
- const seconds=wall+ms/1000
- Array.from($('#methods').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- $('#subset').textContent=`EXCERPTS · ${count.toLocaleString('en-US')} OF 1,200 RECORDS SENT`
- $('#schedule').textContent=source
- $('#searchNote').textContent=note
- $('#evidence .result').dataset.missing=!found
- $('#days').textContent=found?'89 days':'Cannot establish duration'
- $('#citation').textContent=found?'Amendment D505085 and schedule D325567.':'Amendment D505085 identified. No matching schedule supplied.'
- $('#cost').textContent=`${seconds.toFixed(2)} s · ${tokens.toLocaleString('en-US')} input tokens`
- $('#elapsed').style.width=100*seconds/(evidence[2][2]+evidence[2][3]/1000)+'%'
- $('#takeaway').textContent=lesson
+  [8,362,5.857,3.3,'D155584 · Harbour surveys in district 7335: 114 days.','The service matches, but the location does not.','The schedule exists in the archive. The first search missed it, so Qwen correctly declined to guess from these excerpts.'],
+  [8,353,2.431,6.8,'D325567 · Harbour surveys in Maple Point: 89 days.','Bridge followed the place and service from the amendment.','The same model saw eight records again. This time one contained the binding rule.'],
+  [1200,45165,26.561,0.1,'D325567 · Harbour surveys in Maple Point: 89 days.','The entire archive includes the rule and the proposal.','The full archive gives the same supported answer as following the clues. It takes longer to process.'],
+  [8,357,6.114,9.1,'The binding schedule has been removed.','No other schedule matches both the place and service.','Here the source really is absent. Compare First search: the same answer can mean a search failure or a missing document.']
+];
+function retrieval(i){
+  const [count,tokens,wall,ms,record,reason,lesson]=evidence[i],total=wall+ms/1000,found=i===1||i===2;
+  $('experiment').innerHTML=`<div class="statline"><b>${fmt(count)} of 1,200 records sent</b><span>${fmt(tokens)} tokens</span></div>
+    <div class="slip"><b>D505085 · Approved amendment</b>Replace the 2024 rule. Apply the Maple Point schedule for harbour surveys.</div>
+    <div class="slip ${found?'success':'warning'}"><b>${record}</b>${reason}</div>`;
+  finding(found?'89 days.':'Cannot establish duration.',found?'The amendment and schedule D325567 agree on both service and location.':'Qwen identified the amendment but had no applicable schedule in its input.',
+    `${total.toFixed(2)} s · Search and response`,lesson);
 }
-Array.from($('#methods').children).forEach((b,i)=>b.onclick=()=>showEvidence(i))
-showEvidence(0)
-const titles=['The challenge','Meet the cast','Making it fit','Making it fast','Getting work done','The real run','Finding evidence']
-let chapter=0
-function openChapter(n,i=0){
- chapter=n
- for(const [selector,visible] of Object.entries({'#intro':n===0,'#cast':n===1,article:n>=2&&n<=4,'#memory':n===2,'#guess':n===3,'#exchange':n===4,'#run':n===5,'#evidence':n===6})){
-  $(selector).hidden=!visible
- }
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
- $('#back').hidden=!n
- $('#forward').textContent=n===titles.length-1?'Start again ↺':titles[n+1]+' →'
- if((location.hash==='#evidence')!==(n===6))history.replaceState(null,'',n===6?'#evidence':location.href.split('#')[0])
- select(Math.max(0,Math.min(2,n-2)),i)
- if($('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView()
+function failure(i){
+  $('experiment').innerHTML=`<pre class="result">{\n  "days": <mark>97</mark>,\n  "decision": "D357800",\n  "schedule": "D155877"\n}</pre>
+    <div class="slip ${i?'warning':''}"><b>${i?'Wrong service · Ferry licences':'Valid syntax · All three fields present'}</b>${i?'The district matched. The harbour-survey schedule was missing.':'Would you rely on the citation alone?'}</div>`;
+  if(i)finding('The correct result was unknown.','The model borrowed 97 days from an ineligible schedule. Both the duration and schedule ID should have been null.','Review rule','Check that the cited rule applies to this service, place and revision. A valid identifier is not enough.');
+  else finding('A confident-looking result.','The JSON is easy to parse and includes the right decision ID. That alone tells us little about the schedule.','Your turn','Select “Audit the source” to compare the cited document with the actual request.');
 }
-$('#back').onclick=()=>openChapter(chapter-1)
-$('#forward').onclick=()=>openChapter((chapter+1)%titles.length)
-let view=0,step=0,timer
-function draw(){
- const [,nodes,edges]=views[view],item=nodes[step]
- const pos=[[148,61],[432,61],[148,193],[432,193],[290,337]]
- if(view===2)[pos[2],pos[3]]=[pos[3],pos[2]]
- let related=new Set()
- $('svg').innerHTML=`<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#837669"/></marker></defs>`+
- edges.map(([a,b])=>{
- const [x,y]=pos[a],[u,v]=pos[b],hot=b===step||a===step
- if(hot)related.add(a===step?b:a)
- const d=y===v?`M${x+Math.sign(u-x)*121} ${y} H${u-Math.sign(u-x)*121}`:
- b===4&&view===2?'M27 61 H9 V337 H169':
- `M${x} ${y+Math.sign(v-y)*43} V${(y+v)/2} H${u+(b===4?(x<u?-70:70):0)} V${v-Math.sign(v-y)*43}`
- return `<path class="${hot?'flow':''}" d="${d}" marker-end="url(#tip)"/>`
- }).join('')+nodes.map(([name,sub],i)=>`<g tabindex="0" role="button" aria-label="${name}" class="${step===i?'active':related.has(i)?'support':''}" transform="translate(${pos[i]})"><rect x="-121" y="-43" width="242" height="86" rx="13"/><text y="-4">${name}</text><text y="21" class="sub">${sub}</text></g>`).join('')
- document.querySelectorAll('g').forEach((g,i)=>{
- g.onclick=()=>select(view,i)
- g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(view,i);document.querySelectorAll('g')[i].focus()}}
- })
- $('#chapter').textContent=chapters[view]
- $('#note').textContent=notes[view][step]
- $('.count').textContent=`CHAPTER ${view+3} / ${titles.length} · STEP ${step+1} / 5`
- $('#next').textContent=step!==4?'Next →':'Next chapter →'
- ;['h2','#copy','strong','small'].forEach((s,i)=>$('aside '+s).textContent=item[i+2])
- $('#play').textContent=timer?'Ⅱ Pause':'▶ Play'
- $('svg').classList.toggle('playing',!!timer)
+function vision(i){
+  const values=[[37,64,48,93],[93,48,64,37]][i];
+  $('experiment').innerHTML=`<div class="label">Completed reviews · Redrawn fixture</div>
+    <div class="columns">${values.map((v,j)=>`<div role="img" aria-label="${['Mora','Kite','Vale','Lark'][j]}: ${v} reviews"><i style="height:${v}%" class="${v===93?'leader':''}"></i><b>${['Mora','Kite','Vale','Lark'][j]}</b></div>`).join('')}</div>`;
+  finding(i?'Mora leads.':'Lark leads.',`The ranking claim is ${i?'contradicted':'supported'}. Neither chart states an approved target, so that part remains unknown.`,'8 of 8 leaders identified','The CLI delivered rendered images to a vision-enabled server. The everyday text profile cannot inspect pixels. Browser controls and screenshots expose different information.');
 }
-function select(v,i){clearInterval(timer);timer=null;view=v;step=i;draw()}
-titles.forEach((title,i)=>{
- const b=document.createElement('button');b.textContent=`0${i+1}  ${title}`;b.onclick=()=>openChapter(i);$('nav').append(b)
-})
-function advance(delta){
- if(step+delta<0||step+delta>4)return openChapter(chapter+delta,delta<0?4:0)
- select(view,step+delta)
+function continuity(i){
+  $('experiment').innerHTML=`<div class="slip"><b>ALTO-27 · Signed reference VQ-681</b>${['Start at 72. Subtract 13.','Apply another confirmed reduction of 7. Ignore a newer, unapproved proposal.','A colleague disputes the count but supplies no evidence. No owner is given.'][i]}</div>
+    <div class="equation">${['72 − 13 = <b>59</b>','59 − 7 = <b>52</b>','52 → <b>52</b>'][i]}</div>
+    <p>${['The initial request read two files.','Input before and after compaction: 12,190 → 3,726 tokens.','The original tool results were gone. The signed reference survived.'][i]}</p>`;
+  finding(['The files establish 59.','The correction wins.','The answer holds.'][i],['The first reply retained the project key and signed reference as well as the count.','The summary retained the approved change even with hundreds of rejected proposals in the conversation.','Qwen kept 52, returned the correct reference and left the unknown owner as null.'][i],'3 of 3 checkpoint answers correct','Compaction rewrites history into a shorter summary. Prefix caching reuses calculations without rewriting the prompt. Recheck important facts against the original files.');
 }
-$('#prev').onclick=()=>advance(-1)
-$('#next').onclick=()=>advance(1)
-$('#play').onclick=()=>{
- if(timer)return select(view,step)
- if(step===4)step=0
- timer=setInterval(()=>{if(++step===4)return select(view,step);draw()},20000)
- draw()
+function review(i){
+  const [question,task,measure,warning]=[
+    ['Can we trace the recommendation?','Choose one material finding. Locate the approved source and check its scope, date and wording.','Unsupported claims and omitted evidence','Even an exact quotation can support a conclusion that does not follow.'],
+    ['Would an expert change the advice?','Ask for an independent recommendation before showing the original report. Identify any difference that would change the decision.','Material corrections and missed alternatives','Agreement alone is weak evidence. A reviewer needs to explain the consequences of disagreement.'],
+    ['Can a colleague take over?','Give the next reviewer a late revision. Can they update the analysis and both deliverables consistently?','Checking and repair minutes','Include time spent verifying correct statements as well as fixing errors.']
+  ][i];
+  $('experiment').innerHTML=`<div class="slip"><b>Reviewer task</b>${task}</div><div class="slip"><b>What to measure</b>${measure}</div>`;
+  finding(question,warning,'Assessment pending','No score is available. The technical tests show specific capabilities, not independent professional judgement.');
 }
-window.onhashchange=()=>{if(location.hash==='#evidence')openChapter(6);else if(chapter===6)openChapter(0)}
-openChapter(location.hash==='#evidence'?6:0)
+function study(i){
+  const s=studies[i];
+  pressed(all('#caseTabs button'),i);
+  $('cases').innerHTML=`<div class="label">${s.date}</div><h2>${s.title}</h2><p>${s.lead}</p>
+    <div id="choices" class="switches" role="group" aria-label="${s.name} options">${s.choices.map(t=>`<button>${t}</button>`).join('')}</div>
+    <div id="experiment"></div>`;
+  function pick(j){practiceState[i]=j;pressed(all('#choices button'),j);s.render(j)}
+  all('#choices button').forEach((b,j)=>b.onclick=()=>pick(j));pick(practiceState[i]);
+}
+$('caseTabs').innerHTML=studies.map(s=>`<button>${icon(s.icon)}${s.name}</button>`).join('');
+
+function graphic(kind){
+  if(kind==='experts'){
+    const lit=[12,38,59,82,143,167,218,241];
+    return `<button class="experts" title="Route another illustrative token" aria-label="Route another illustrative token">${Array.from({length:256},(_,j)=>`<i class="${lit.includes(j)?'lit':''}"></i>`).join('')}</button>`;
+  }
+  if(kind==='slots')return `<div class="track" aria-hidden="true"><i style="width:${7406/10240*100}%"></i></div>`;
+  return kind?`<div class="micro">${kind}</div>`:'';
+}
+function memoryDetail(i){
+  const time=i?'383 ms':'48.2 s',wall=i?'1.13 s':'51.96 s';
+  return `<div class="tag label flex"><span>${icon('ram')}</span>Prompt reuse · 11 Dec</div>
+    <h2>${i?'Splash reuses earlier work.':'The first read takes time.'}</h2>
+    <p>${i?'The follow-up shared 98,176 tokens with the previous request. Splash reused their calculations on the same server.':'Splash processed a 98,211-token prompt with no cached input before it could start returning the answer.'}</p>
+    <div class="timing"><div><strong>${time}</strong><small>Time to first token</small></div><div><strong>${wall}</strong><small>Whole request</small></div></div>
+    <div class="inset"><h3 class="label">${i?'98,176 of 98,755':'0 of 98,211'} input tokens reused</h3>
+    <div class="track" aria-hidden="true"><i style="width:${i?98176/98755*100:0}%"></i></div>
+    <p>${i?'The follow-up also had a shorter answer. These timings are for different requests.':'After the first token, the server generated 136.2 tokens per second. That rate excludes prompt processing.'}</p></div>`;
+}
+function select(index,remember=true){
+  const [,,,unit,count]=views[view],i=(index+count)%count;
+  selected[view]=i;
+  let html,action;
+  if(view===3){
+    study(i);
+    if(remember)setFragment(studies[i].key,true);
+    action=['Show layers',`layers-${studies[i].key}`];
+  }else if(view===2){
+    pressed(compare,i);
+    html=memoryDetail(i);
+  }else{
+    const item=(view===0?layers:steps)[i];
+    if(view===0){
+      pressed(tiers,i);
+      slabs.forEach(g=>g.classList.toggle('active',Number(g.dataset.layer)===i));
+      action=links[i];
+    }else{
+      pressed(stages,i);
+      drawRoute(i);
+      action=[['Recorded run','run'],['Evidence test','evidence'],['Prompt reuse','memory'],['Cache plans','memory'],['Check a draft','draft'],['Wrong JSON?','failure'],['Run a test','test'],['Real results','run']][i];
+    }
+    const symbol=view===0?item.icon:nodes[item.to][0];
+    html=`<div class="tag label flex"><span>${icon(symbol)}</span>${unit} ${number(i)} / ${count.toString().padStart(2,'0')}</div>
+      <h2>${item.title}</h2><p>${item.body}</p>
+      <div class="inset"><h3 class="label">${item.cue}</h3>${graphic(item.visual)}<p>${item.example}</p></div>`;
+  }
+  if(html)$('detail').innerHTML=html;
+  if(action){
+    $('jump').innerHTML=action[0]+icon('arrow');
+    $('jump').onclick=()=>follow(action[1]);
+  }
+  $('detail').classList.remove('fade');
+  void $('detail').offsetWidth;
+  $('detail').classList.add('fade');
+}
+// Rotate the eight lit cells together; this is an illustration, not router telemetry.
+$('detail').onclick=e=>{
+  const grid=e.target.closest('.experts');if(!grid)return;
+  const cells=[...grid.children],on=cells.map(cell=>cell.classList.contains('lit'));
+  cells.forEach((cell,j)=>cell.classList.toggle('lit',on[(j+47)%256]));
+};
+function show(index){
+  view=index;
+  const [,title,sub,unit]=views[index];
+  pressed(tabs,index);
+  views.forEach(([id],i)=>$(id).hidden=i!==index);
+  $('title').innerHTML=title;
+  $('subtitle').textContent=trace?`${trace.name} · Highlighted layers: ${trace.layers.map(i=>layers[i].name.toLowerCase()).join(', ')}.`:sub;
+  $('returnCase').hidden=!trace;
+  if(trace){
+    $('returnCase').textContent=`← Back to ${trace.name}`;
+    $('returnCase').onclick=()=>follow(trace.key);
+  }
+  all('[data-layer]').forEach(el=>el.classList.toggle('related',!!trace?.layers.includes(+el.dataset.layer)));
+  $('architecture').classList.toggle('tracing',!!trace);
+  $('caseTabs').hidden=index!==3;
+  const more=document.querySelector('.more');
+  more.hidden=index===2;
+  more.textContent=['Under the hood','Step detail','','Method'][index];
+  document.querySelector('.panelFoot').hidden=index===2;
+  $('compare').hidden=index!==2;
+  if(index===2)allocation();
+  for(const id of ['prev','next']){
+    $(id).title=`${id==='prev'?'Previous':'Next'} ${unit.toLowerCase()}`;
+    $(id).setAttribute('aria-label',$(id).title);
+  }
+  select(selected[index],false);
+}
+function setFragment(key,replace=false){
+  if(location.hash==='#'+key)return;
+  history[replace?'replaceState':'pushState'](null,'','#'+key);
+}
+function navigate(key,focusTitle=false){
+  trace=studies.find(s=>key==='layers-'+s.key);
+  const id=studies.findIndex(s=>s.key===key);
+  let index=views.findIndex(v=>v[0]===key);
+  if(trace){index=0;selected[0]=trace.layers[0]}
+  if(id>=0){index=3;selected[3]=id}
+  if(key==='qa-budget'){index=2;profile=2;whole=false}
+  show(Math.max(index,0));
+  if(focusTitle){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function follow(key){
+  if(key==='draft')return drafting();
+  if(key==='test')return testLoop();
+  if(key==='flow')selected[1]=0;
+  if(key==='memory'){profile=0;whole=false}
+  setFragment(key);navigate(key,true);
+}
+function testLoop(){
+  openNote('Illustration · Feedback loop','Does $500 trigger the warning?',`
+    <p>Choose a condition to test the spending limit. These comparisons run in your browser using whole dollars.</p>
+    <div class="switches" id="conditions"><button>Spending ≥ $500</button><button>Spending &gt; $500</button></div>
+    <div id="checks" aria-live="polite"></div>`);
+  function check(i){
+    pressed(all('#conditions button'),i);
+    $('checks').innerHTML=[499,500,501].map(n=>{
+      const warn=i?n>500:n>=500,pass=warn===(n>500);
+      return `<div class="slip ${pass?'success':'warning'}"><b>$${n} · ${warn?'Warning':'No warning'} · ${pass?'Pass':'Fail'}</b>${pass?'Matches the brief.':'The budget is exactly met. Return this failure and try the other condition.'}</div>`;
+    }).join('');
+  }
+  all('#conditions button').forEach((b,i)=>b.onclick=()=>check(i));check(0);
+}
+function reveal(index){
+  select(index);
+  if(matchMedia('(max-width:790px)').matches){
+    const panel=document.querySelector('.panel');
+    if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+}
+all('[data-layer]').forEach(el=>{
+  const i=Number(el.dataset.layer),pair=all(`[data-layer="${i}"]`);
+  el.onclick=()=>reveal(i);
+  el.onpointerenter=()=>pair.forEach(n=>n.classList.add('preview'));
+  el.onpointerleave=()=>pair.forEach(n=>n.classList.remove('preview'));
+});
+tabs.forEach((b,i)=>b.onclick=()=>{
+  const key=i===3?studies[selected[3]].key:views[i][0];
+  setFragment(key);navigate(key);
+});
+all('#caseTabs button').forEach((b,i)=>b.onclick=()=>{setFragment(studies[i].key);select(i,false)});
+stages.forEach((b,i)=>b.onclick=()=>reveal(i));
+compare.forEach((b,i)=>b.onclick=()=>select(i));
+$('prev').onclick=()=>select(selected[view]-1);
+$('next').onclick=()=>select(selected[view]+1);
+
+const notes={
+  terms:['Glossary','A few useful distinctions',`<h3>Model, runtime and agent</h3><p>Qwen4 predicts text. Splash loads and runs the model. OpenCode manages the task and performs permitted actions. The stack groups responsibilities; the How it works view traces the actual handoffs.</p>
+    <h3>Weights, experts and quantisation</h3><p>Weights are learned numbers. An expert is a specialist network. Quantisation stores numbers at lower precision. GGUF packages the model for the runtime. IQ3_XXS encodes the backbone; BF16 stores each lookup value in two bytes.</p>
+    <h3>Token, context and cache</h3><p>A token is a piece of text. The context is the input available to the model. A key/value (KV) cache retains attention calculations. A summary shortens the text itself.</p>
+    <h3>Prefill, decode and draft</h3><p>Prefill processes input. Decode generates new tokens. DFlash2 proposes several tokens that Qwen can check together.</p>
+    <h3>Memory and storage</h3><p>CPU and GPU share physical memory. The SSD holds the installed files. A GB is one billion bytes; a GiB is 1,073,741,824 bytes. Metal is Apple’s GPU programming interface.</p>`],
+  setup:['Start locally','Use the installed model',`<p>For the recorded setup, install the matching model, draft, tokenizer and clients first. In Terminal, start Splash 1.8.0 with the local files:</p>
+    <pre>splash serve --offline \\
+  --model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \\
+  --language-only --kv-format int8 --max-context 128K \\
+  --max-concurrent-requests 1 --strict-thinking</pre>
+    <p>Once ready, run <code>splash opencode</code> in another terminal. Confirm that the selected provider is <code>splash</code>. Stop the server with Ctrl+C in its terminal.</p>
+    <h3>Before using sensitive material</h3><p>The offline flag skips the model hub check. It does not block network access by other software. See Privacy for the boundary.</p>`],
+  privacy:['Privacy','What stays on this Mac?',`<p>When OpenCode uses the local Splash provider, inference happens on the Mac. The server address is on the loopback interface. This diagram is a standalone file and makes no network requests.</p>
+    <h3>Check the rest of the path</h3><p>Other providers, web tools, remote integrations and synchronised folders can transmit data. For an isolated session, keep the work in local folders, restrict tools and disconnect external networking.</p>
+    <h3>What the field record proves</h3><p>All 41 replies in the recorded ledger extension used Splash. No network capture was taken, so the session record alone cannot prove isolation.</p>`],
+  tests:['Test results','What has actually worked?',`<h3>11 Dec · Model selection</h3><p>ISTA IQ3_XXS passed both coding fixtures. A faster alternative missed one. At 98,211 input tokens Qwen decoded at 136.2 tokens/s. This was one pass per build.</p>
+    <h3>15 Dec · Evidence selection</h3><p>In a follow-up diagnostic, ISTA answered five of eight cases correctly when formatting was ignored. In one case it gave a clean answer using the wrong service’s schedule.</p>
+    <h3>16 Dec · Separate text and vision checks</h3><p>14 of 15 strict checks passed: 3/3 continuity, 8/8 chart readings and 3/4 caption reviews. One response added unsupported prose after a correct JSON object. The run failed the strict requirement.</p>
+    <h3>Still an open question</h3><p>How much professional work can a reviewer accept without material correction? These technical tests cannot answer that.</p>`],
+  sources:['Sources','Read the underlying records',`<p>Snapshot · 17 December 2026. Paths below are relative to the <strong>m5-pro-qwen4-benchmarks</strong> repository. Measurements come from separate runs on the same Mac.</p>
+    <ul><li><strong>Operating profile</strong> · <code>README.md</code>, “Operate the model”.</li>
+    <li><strong>Architecture</strong> · <code>research/qwen4-reading.md</code> and its pinned Qwen model card.</li>
+    <li><strong>Model and memory</strong> · <code>results/2026-12-11/weights.json</code>, <code>arena_1_gsq_iq3_xxs_bf16.json</code> and <code>splash_server_1_gsq_iq3_xxs_bf16.log</code> in that folder. Compare requests 3 and 4.</li>
+    <li><strong>Ledger session</strong> · <code>results/2026-12-12/session.json</code>, <code>responses.csv</code> and the accompanying report.</li>
+    <li><strong>Retrieval</strong> · <code>results/2026-12-13/bridge.csv</code>, seed 41, and <code>EXPERIMENTS.md</code> for HotpotQA.</li>
+    <li><strong>Vision and continuity</strong> · <code>render_lab.py</code>, <code>results/2026-12-14/opencode.csv</code> and the 13–14 Dec reports.</li>
+    <li><strong>Evidence and QA</strong> · <code>results/2026-12-15/README.md</code> and <code>results/2026-12-16/README.md</code>.</li></ul>
+    <p>Use ← and → to explore the selected view. Print captures the current selection. The diagram is illustrative, not a live monitor.</p>
+    <h3>Online references</h3><p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results" target="_blank" rel="noopener noreferrer">Benchmark records</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md" target="_blank" rel="noopener noreferrer">Qwen4 architecture</a> · <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md" target="_blank" rel="noopener noreferrer">Splash server</a></p>`]
+};
+const modal=document.querySelector('dialog');
+function openNote(label,title,html){
+  $('noteLabel').textContent=label;$('noteTitle').textContent=title;$('noteBody').innerHTML=html;
+  modal.showModal();modal.scrollTop=0;
+}
+all('[data-note]').forEach(b=>{
+  b.setAttribute('aria-haspopup','dialog');
+  b.onclick=()=>openNote(...notes[b.dataset.note]);
+});
+document.querySelector('.more').onclick=()=>{
+  if(view===3){
+    const s=studies[selected[3]];
+    return openNote(s.date,s.name,`<p>${s.note}</p><h3>Relevant layers</h3><p>${s.layers.map(i=>layers[i].name).join(' · ')}</p>`);
+  }
+  if(view===1){
+    const details=[
+      'A task includes your message and project guidance. Check the provider before sending any sensitive text. Desktop and CLI can both act as clients.',
+      'The diagram compresses repeated model and tool calls. OpenCode sends available tools and executes a permitted read requested by Qwen. Results are returned as text, not unrestricted access to the directory.',
+      'The client posts the conversation to /v1/chat/completions. Splash tokenises the input and performs prefill on the unmatched portion of the prompt. Token boundaries need not match words.',
+      'The SSD supplies weights on demand. The runtime schedules Metal operations on the GPU. These activities continue throughout the request, not just in one load step.',
+      'DFlash2 proposes a sequence. Qwen checks the candidate tokens together. Accepted tokens advance the reply; a mismatch can discard the remaining draft. This is separate from checking the answer against a trusted source.',
+      'The response can be a structured tool call rather than prose. OpenCode still needs a permitted tool and valid arguments before a file changes.',
+      'A tool result joins the conversation as fresh input. An edit error or failing test can lead to another generation and another attempted fix. Test outcomes matter more than the number of replies.',
+      'Elapsed time includes first-token waits, tool execution and context management. A human reviewer can check requirements that were missing from the tests.'
+    ];
+    const i=selected[1];return openNote(`Step ${number(i)} · ${steps[i].label}`,$('routeLabel').textContent,`<p>${details[i]}</p>`);
+  }
+  const i=selected[0],l=layers[i];
+  openNote(`Layer ${number(i)} · Technical detail`,l.name,l.extra+`<h3>What could change?</h3><p>${links[i][2]}</p>`);
+};
+document.querySelector('.close').onclick=()=>modal.close();
+modal.onclick=e=>{
+  const r=modal.getBoundingClientRect();
+  if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close();
+};
+$('print').onclick=()=>window.print();
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{$('full').hidden=true}
+};
+document.onfullscreenchange=()=>{
+  const full=!!document.fullscreenElement;
+  $('full').innerHTML=icon(full?'shrink':'expand');
+  $('full').title=full?'Exit full screen':'Enter full screen';
+  $('full').setAttribute('aria-label',$('full').title);
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||modal.open||e.target.matches('input')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  const delta=e.key==='ArrowRight'?1:-1;
+  if(e.target.closest('nav')){
+    const tab=tabs[(view+delta+tabs.length)%tabs.length];tab.click();tab.focus();
+  }else if(e.target.closest('.switches')){
+    const group=[...e.target.closest('.switches').children],b=group[(group.indexOf(e.target)+delta+group.length)%group.length];
+    b.click();b.focus();
+  }else{
+    const group=[tiers,stages,compare,all('#caseTabs button')][view];
+    select(selected[view]+delta);
+    if(group.includes(e.target))group[selected[view]].focus();
+  }
+});
+window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+navigate(location.hash.slice(1));
 </script>
+</body>
 </html>

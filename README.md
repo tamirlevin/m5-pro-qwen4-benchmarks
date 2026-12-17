@@ -6,9 +6,9 @@
 
 **[December 14 · Does OpenCode retain context and deliver screenshots?](results/2026-12-14/)** In isolated local runs, the default Splash template retained reasoning across turns, Qwen kept the approved answer through one forced checkpoint, and eight rendered chart images arrived byte-for-byte. Includes a reusable [deliverable QA skill](.opencode/skills/deliverable-qa/SKILL.md) and an offline regression runner.
 
-**[Explore the interactive guide: The AI inside my Mac →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)**
+**[Explore the interactive guide: Inside my local AI workstation →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)**
 
-Follow the model from disk to a coding agent, then explore the timings of all 41 replies.
+Select any of seven layers, follow a request through OpenCode and Splash, or see how 56.50 GB of target weights run on 24 GiB of unified memory. **In practice** connects the architecture to recorded outcomes, including all 41 replies in a coding session and a well-formatted answer that cited the wrong schedule.
 
 **[Start with the document search demo →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html#evidence)** Compare four recorded answers to one question. Can you tell whether a source is missing or the search simply missed it? Uses fictional records and runs entirely in your browser.
 
