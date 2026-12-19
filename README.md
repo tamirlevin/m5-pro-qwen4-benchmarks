@@ -35,6 +35,10 @@ OpenCode with **Qwen4 IQ3_XXS on Splash 1.8.0**, text-only, one request at a tim
 
 **[Follow the research, day by day](HISTORY.md)** · [Four builds compared](BENCHMARK.md#four-quant-benchmark--december-11) · [Model files](BENCHMARK.md#why-these-candidates) · [Test limitations](BENCHMARK.md#evidence-and-test-protocol)
 
-## A side project: Interlinks
+## How the research shapes the workstation
 
-**[Explore the idea graph →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#tree/invalidate?graph=kind)** What could predicting the next word have in common with knowing when professional advice has expired? Follow two paths between those ideas, challenge the analogy or take the question into a chat. [Offline copy](docs/interlinks.html)
+**[Research Wire →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html)** See how my daily research agent checks new claims against earlier experiments and brings back questions worth investigating. [One-page PDF](docs/mission.pdf)
+
+**[Interlinks →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#clinical/checkpoint?graph=kind)** A clinical case raised a question about local AI: can a summary keep the estimate but lose “subject to approval”? Trace the connection from the paper to what we actually tested with Qwen.
+
+For offline use, download [Research Wire](docs/mission.html) and [Interlinks](docs/interlinks.html) into the same folder and open `mission.html`.

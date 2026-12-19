@@ -18,6 +18,7 @@ header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header b{font:normal 33px Georgia,serif;letter-spacing:-1px;margin-right:auto}
 header b:before{content:"◯◯";color:#84dbbe;font:24px system-ui;letter-spacing:-9px;margin-right:20px}
 header small{color:#c1d8d5}header button{background:#26474f;border-color:#567075;font-size:14px}
+header a{font-size:14px;color:#9aedd4;text-decoration:none;padding:7px;border-radius:6px}
 main{display:grid;grid-template-columns:285px minmax(0,1fr);gap:4%;padding-top:32px}
 h1,h2,p{margin:0 0 14px}h1{font:normal clamp(30px,3.1vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em}
 h2{font-size:19px}p{max-width:74ch}
@@ -73,7 +74,7 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
 @media(max-width:760px){main{display:block;padding-top:14px}#list{max-height:155px;margin:3px 0 22px}aside select{width:100%}header small{display:none}header b{font-size:27px}.panel,article{padding:16px}header>div{padding-block:14px}.row select{flex-basis:100%}}
 @media print{header,aside,#controls,details,.row{display:none}main{display:block}.cards{display:block}.cards button{width:100%}article,.panel,button{break-inside:avoid}}
 </style>
-<header><div><b>Interlinks</b><small id="stamp"></small><button id="chart" aria-pressed="false" aria-controls="network">Graph</button><button id="ideas">Conjectures</button><button id="bring">Bring an idea +</button><button id="export">Export map ↓</button></div></header>
+<header><div><b>Interlinks</b><a href="mission.html">← Research Wire</a><small id="stamp"></small><button id="chart" aria-pressed="false" aria-controls="network">Graph</button><button id="ideas">Conjectures</button><button id="bring">Bring an idea +</button><button id="export">Export map ↓</button></div></header>
 <section id="network" aria-label="Connection graph" hidden>
 <div class="row"><label for="group">Arrange by</label><select id="group"><option value="domain">Field</option><option value="kind">Evidence status</option></select>
 <button id="linkMode" aria-pressed="false">Trace to another node</button><button id="example">Find a missing link</button><button id="reading" class="lead">Read details ↓</button></div>
@@ -116,8 +117,11 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
 </main>
 <script type="application/json" id="map">
 {
- "date":"2026-12-18",
+ "date":"2026-12-19",
  "nodes":[
+  ["clinical","A provisional diagnosis becomes a fact","Knowledge","External","A clinical case describes how a suspected diagnosis can travel without its uncertainty, supporting evidence or conditions for reassessment.","One illustrative case does not measure frequency or show that AI summaries behave the same way.","What must travel with the label when responsibility changes hands?","https://doi.org/10.1515/dx-2026-0105"],
+  ["qualifier","Can a summary keep the number but lose the caveat?","Knowledge","Conjecture","A handoff might turn an estimate into a commitment if approval status is separated from the figure. Keeping the two together may help.","A plausible failure mode, not a demonstrated Qwen defect. Ambiguous instructions or calculation errors can also explain a wrong answer.","Does placing approval beside a figure help the next reader reject a newer unsigned estimate?",""],
+  ["checkpoint","What survived a Qwen handoff?","Workflow","Observed","After one forced OpenCode compaction, the original tool results were absent but local Qwen4 still returned the correct approved answer.","One short control. We did not vary where the approval conditions appeared or establish long-session reliability.","Would the model retain both the decision and its conditions when a newer unsigned figure appears?","https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/4d73254b4a94d628e8fb3c8f299341002ad2593e/results/2026-12-14/README.md#1-reasoning-and-retained-instructions"],
   ["forecast","Can a draft predict memory demand?","Inference","Conjecture","A draft predicts likely words. It might also tell us which expert weights to bring into memory before the main model needs them. Favour groups of guesses that share costly reads, without changing which answers the target model accepts.","Routing may be knowable too late. If existing prefetch already hides the wait, another predictor only adds work.","Do useful guesses share enough cold experts to reduce waiting, compared with simply tracking recent misses?",""],
   ["compile","Which parts of judgement can we compile?","Knowledge","Conjecture","Repeated checks such as matching service, region and approval might become explicit rules. A small learned filter could prioritise ambiguous cases. Keep the final judgement with a reviewer.","A filter trained on yesterday’s exceptions can hide tomorrow’s surprise. Cheap rules might do the job better.","Which decisions can be verified mechanically, and which exceptions would be dangerous to suppress?",""],
   ["invalidate","When does a correct answer expire?","Knowledge","Conjecture","Treat a recommendation like a cached result with dependencies. A changed definition could reopen the claims, formulas and slides that use it, even if the headline number stayed the same.","There is no guaranteed list of semantic dependencies. A change detector may order checks but cannot certify unchanged advice.","What would force us to revisit an old decision even if none of its quoted figures changed?",""],
@@ -135,6 +139,10 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
   ["anchor","When context becomes a constraint","Workflow","Observed","An assembler anecdote was mistaken for a requirement to build around 8086 limits. The real interest was unconventional use of hardware.","One conversation illustrates a failure mode; it does not establish its prevalence or cause.","Which assumption came from the brief, and which did we supply ourselves?",""]
  ],
  "edges":[
+  ["clinical","qualifier","A diagnosis can lose the word suspected. Could a forecast lose subject to approval? That is an analogy to check, not a result about AI."],
+  ["qualifier","checkpoint","The approved value survived one short handoff. That does not isolate whether a detached qualification is as safe as one beside the value."],
+  ["qualifier","invalidate","Advice may become stale because the world changed, or look valid because the handoff dropped a condition. The first needs new evidence; the second needs the original source."],
+  ["checkpoint","qa","Test the decision in the finished work too. A correct answer in chat does not prove that every affected chart uses the approved figure."],
   ["forecast","tree","Extend the cost of a speculative branch from likelihood alone to the extra reads it would require."],
   ["forecast","splash","The value of an early prediction depends on which experts are already resident."],
   ["forecast","batch","Candidates that share weights might share a fetch, just as known prefill batches can."],
@@ -272,7 +280,7 @@ $('launch').onclick=()=>{
  }
 };
 // Same graph, two orderings. Hold node positions fixed while the selection changes.
-const labels={forecast:'Memory forecast',compile:'Compile judgement',invalidate:'Expiry of advice',attention:'Next minute',
+const labels={clinical:'Clinical case',qualifier:'Lost caveat?',checkpoint:'Qwen handoff',forecast:'Memory forecast',compile:'Compile judgement',invalidate:'Expiry of advice',attention:'Next minute',
  splash:'Splash',tree:'TensorFold',logic:'LOP3-NET',asm:'llm.asm',batch:'MacFlash',cache:'Prefix reuse',
  search:'Second search',scope:'Wrong schedule',math:'Arithmetic',qa:'Deliverable QA',anchor:'Anchoring'};
 const palette={Hardware:'#265993',Inference:'#00695d',Knowledge:'#994701',Workflow:'#79468b',
@@ -351,7 +359,7 @@ function render(){
  $('chart').setAttribute('aria-pressed',String(!$('network').hidden));
  if(!$('network').hidden)$('group').value=mode;
  tracing=false;
- const n=current=nodes.get(id)||all[0],dest=to!==n.id&&nodes.get(to);
+ const n=current=nodes.get(id)||nodes.get('forecast'),dest=to!==n.id&&nodes.get(to);
  list();
  $('target').innerHTML='<option value="">Explore one idea</option>'+all.filter(m=>m!==n).map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('');
  $('target').value=dest?dest.id:'';

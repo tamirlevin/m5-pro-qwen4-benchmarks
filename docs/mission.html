@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Research Wire · An agent on a mission</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f8f5;--ink:#102c32;--teal:#006c60;--line:#cedad6;--muted:#476067;--mint:#8cf4ce;--gold:#ffcc86;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse at 7% 51%,#dcf1e86e,transparent 38%);min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d88428;outline-offset:3px}
+button,header,.tools,.brand,.bar,.tabs,footer,.note{display:flex;align-items:center}
+button{gap:9px;justify-content:center;transition:background .18s,color .18s}
+svg{display:block}
+.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(92%,1530px);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,footer,.bar{justify-content:space-between;gap:14px}
+header{height:clamp(64px,8.4svh,90px);border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-size:21px;letter-spacing:-.045em;font-weight:700}
+.brand svg{width:35px;height:35px;color:var(--teal)}
+.brand span{font-size:14px;letter-spacing:0;font-weight:450;color:var(--muted);padding-left:18px;margin-left:8px;border-left:1px solid #acbfba}
+.tools{gap:10px}
+.outline{border:1px solid #b8ccc6;border-radius:30px;height:39px;font-size:14px;font-weight:570;padding:0 16px}
+.outline:hover{background:#dfeee8}
+.square{width:39px;padding:0}
+[hidden]{display:none!important}
+main{margin:auto 0;padding:clamp(16px,3.1svh,42px) 0}
+h1{font-size:clamp(38px,min(4.65vw,7.35svh),80px);font-weight:590;letter-spacing:-.062em;line-height:1.05;text-wrap:balance}
+em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;color:var(--teal)}
+.lede{font-size:clamp(16px,1.32vw,22px);color:var(--muted);margin-top:12px;letter-spacing:-.012em;line-height:1.45;text-wrap:pretty}
+.layout{display:grid;grid-template-columns:1.62fr 1fr;gap:3.3vw;margin-top:clamp(19px,3.6svh,46px)}
+.diagram{display:grid;grid-template-columns:35% 65%;position:relative;isolation:isolate;min-width:0}
+.diagram:before{content:"";position:absolute;inset:0 65% 0 0;background:radial-gradient(#508a892f .8px,transparent 1px) 0 0/13px 13px;mask-image:radial-gradient(ellipse,#000 24%,transparent 75%);z-index:-1}
+#tower{height:100%;position:absolute;inset:0;width:35%;overflow:visible;pointer-events:none}
+#tower .slice{cursor:pointer;pointer-events:auto;transition:translate .24s}
+#tower .slice.active,#tower .slice:hover{translate:0 -5px}
+#tower .rim{opacity:0}
+#tower .active .rim{opacity:1}
+#rows{grid-column:2;display:grid;grid-template-rows:repeat(6,1fr)}
+.layer{position:relative;justify-content:flex-start;text-align:left;gap:clamp(10px,1.15vw,24px);min-height:clamp(68px,9.15svh,108px);padding:10px 12px;border-bottom:1px solid var(--line)}
+.layer:before{content:"";position:absolute;left:-11%;width:11%;border-top:1px solid #87aba9;top:50%}
+.layer:after{content:"";position:absolute;left:-11%;height:6px;width:6px;border-radius:50%;background:var(--tone);top:calc(50% - 3px)}
+.layer:last-child{border:0}
+.layer .number{font:550 clamp(12px,.93vw,15px) ui-monospace,monospace;letter-spacing:.02em;color:var(--tone)}
+.layer b{display:block;font-size:clamp(17px,1.42vw,24px);font-weight:630;letter-spacing:-.025em;line-height:1.25}
+.layer .explain{display:block;margin-top:4px;color:var(--muted);font-size:clamp(14px,1.09vw,18px);line-height:1.32;text-wrap:pretty}
+.layer .icon{margin-left:auto;color:#748e8d;width:15px}
+.layer:is(:hover,[aria-pressed=true]){background:#e1eee8;border-radius:12px;border-color:transparent}
+.layer[aria-pressed=true]{box-shadow:inset 3px 0 var(--tone)}
+.panel{background:radial-gradient(ellipse at 100% 0,#1b484d,transparent 62%),#0b2b34;color:white;border-radius:22px;padding:clamp(20px,2vw,38px);align-self:stretch;display:flex;flex-direction:column;box-shadow:0 12px 30px #092e3312;min-width:0}
+.label{font:600 11px/1.45 ui-monospace,'SFMono-Regular',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.panel .label{color:var(--mint)}
+.tabs{gap:2px;border-radius:28px;padding:3px;background:#041c25a6}
+.tabs button{font-size:13px;border-radius:24px;color:#d8e8eb;padding:7px 13px;font-weight:530}
+.tabs button[aria-pressed=true]{background:#ddf6ed;color:#0f3939}
+.tabs button:hover{box-shadow:inset 0 0 0 1px #cef9f466}
+#detail{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;margin-top:15px}
+h2{font-size:clamp(25px,min(2.42vw,4.1svh),41px);letter-spacing:-.042em;font-weight:550;line-height:1.13;text-wrap:balance}
+.panel p{font-size:clamp(15px,1.16vw,19px);line-height:1.47;color:#d0e0e2;text-wrap:pretty}
+.panel p strong{color:white;font-weight:620}
+.note{align-items:flex-start;border-top:1px solid #bed9d83b;gap:13px;padding-top:16px}
+.note .icon{color:var(--gold);margin-top:2px}
+.note p{color:white}
+.note .label{color:var(--gold);display:block;margin-bottom:6px}
+.network{display:block;width:100%;height:clamp(108px,15vh,180px);overflow:visible}
+.network text{font:550 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#e1f5f0;text-anchor:middle}
+.network .path{stroke:#8aefcd;stroke-width:1.6;fill:none}
+.network .branch{stroke:#86c4c9;stroke-opacity:.36;fill:none}
+.network .light{stroke-dasharray:2 88;stroke:#ffce8a;stroke-linecap:round;stroke-width:4;animation:travel 6s linear infinite}
+@keyframes travel{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
+.bars{display:grid;gap:16px}
+.score{display:grid;grid-template-columns:5em 1fr 3em;align-items:center;gap:12px;font-size:14px;letter-spacing:.02em}
+.score span{display:flex;gap:4px}
+.score i{background:var(--mint);width:100%;height:19px;border-radius:3px}
+.score:nth-child(2) i{background:#9bcdfb}
+.score i:last-child{background:#ffffff18}
+.bars small{color:#bacfd1}
+.snippet{border:1px solid #9dd5d34d;background:#08252d;padding:16px 18px;border-radius:12px}
+.snippet p{font-size:clamp(17px,1.4vw,24px);margin-top:8px;color:white;line-height:1.3;letter-spacing:-.02em}
+.subtle{color:#b6d3d4;font-size:13px}
+.fade{animation:enter .24s ease both}
+@keyframes enter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);min-height:clamp(62px,8svh,90px);padding:13px 0;color:var(--muted);font-size:clamp(13px,1.05vw,17px)}
+footer div{display:flex;align-items:center;gap:11px}
+footer svg{color:var(--teal)}
+footer strong{color:var(--ink)}
+.link{color:var(--teal);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.graphLink{display:block;color:var(--mint);text-decoration:none;border-radius:10px}
+.graphLink:hover{background:#ffffff0a}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer a:focus-visible{outline-color:var(--teal)}
+.link:hover{text-decoration:underline}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:20px;width:min(600px,92%);padding:28px;max-height:89svh}
+dialog::backdrop{background:#021d27ad;backdrop-filter:blur(6px)}
+dialog h2{margin:14px 0 18px}
+dialog p{color:var(--muted);margin:12px 0;font-size:16px;line-height:1.5}
+dialog b{color:var(--ink)}
+dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:14px;margin-bottom:0}
+@media(min-width:1600px){.layout{gap:50px}}
+@media(max-height:900px) and (min-width:961px){
+ .layer{padding-block:7px}
+ .snippet{padding:12px 15px}.snippet p{font-size:17px;margin-top:5px}
+ main{padding-block:18px}.layout{margin-top:24px}
+ .panel{padding:22px 25px}
+}
+@media(max-height:780px) and (min-width:961px){
+ header{height:58px}main{padding:12px 0}.layout{margin-top:18px}.layer{padding-block:7px;min-height:66px}
+ .lede{margin-top:8px;font-size:16px}.panel{padding:20px 24px}#detail{gap:10px;margin-top:12px}
+ .network{height:105px}.note{padding-top:12px}footer{min-height:53px;padding:10px 0}
+ .snippet{padding:10px 13px}.snippet p{font-size:16px}
+}
+@media(max-width:1130px){
+ .wrap{width:94%}.layout{gap:2vw;grid-template-columns:1.48fr 1fr}.diagram{grid-template-columns:30% 70%}
+ #tower{width:30%}.layer{padding-left:8px;padding-right:5px;gap:8px}.layer .icon{width:13px}
+ .panel{padding:19px}.tabs button{font-size:12px;padding:7px 10px}.panel .label{font-size:10px}
+ .network{height:120px}
+}
+@media(max-width:960px){
+ .wrap{width:90%}.brand span{display:none}.layout{grid-template-columns:1fr;gap:22px}
+ .diagram{grid-template-columns:31% 69%}#tower{width:31%}.layer{min-height:80px;padding-block:10px;gap:16px}
+ .layer b{font-size:19px}.layer .explain{font-size:16px}.panel{padding:26px}
+ #detail{gap:18px}.network{height:150px}.panel p{font-size:17px}.panel h2{font-size:30px}
+ h1{font-size:clamp(39px,6vw,54px)}footer{flex-wrap:wrap}main{padding:24px 0}
+}
+@media(max-width:600px){
+ .brand{font-size:17px;gap:6px}.brand svg{width:27px}.outline{font-size:12px;height:35px;padding:0 11px;gap:6px}.square{width:35px;padding:0}
+ .tools{gap:6px}.tools .icon{width:16px}.tools button:first-child .icon{display:none}
+ h1{font-size:clamp(36px,9.1vw,49px)}.lede{font-size:16px}
+ .layout{margin-top:16px}.diagram{grid-template-columns:23% 77%}#tower{width:23%}
+ .layer{min-height:75px;gap:7px;padding:8px 3px 8px 7px}
+ .layer b{font-size:16px}.layer .explain{font-size:14px;line-height:1.3}.layer .number{font-size:10px;align-self:flex-start;margin-top:4px}
+ .layer:before,.layer:after,.layer .icon{display:none}
+ .panel{padding:20px 17px;border-radius:16px}.panel p{font-size:15px}.panel h2{font-size:26px}
+ .panel .bar{flex-wrap:wrap;gap:8px}.tabs button{font-size:12px;padding:7px 10px}.network{height:auto}
+ .score{font-size:12px;gap:8px}.score span{gap:2px}
+ footer{padding-bottom:24px;align-items:flex-start}footer div{align-items:flex-start}
+ dialog{padding:18px}dialog p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.light{display:none}}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
+ .wrap{width:100%;min-height:0}header{height:48px}.tools,footer button,footer a,dialog,.light{display:none}
+ main{padding:16px 0}h1{font-size:42px}.lede{font-size:16px}.layout{margin-top:16px;grid-template-columns:1.51fr 1fr;gap:20px}
+ .layer{min-height:70px;padding:8px;gap:8px}.layer b{font-size:17px}.layer .explain{font-size:14px}
+ .panel{padding:19px}.panel p{font-size:15px}.panel h2{font-size:25px}.network{height:120px}
+ #detail{gap:10px}footer{min-height:44px}.brand span{display:block}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="loop" viewBox="0 0 24 24"><path d="M20 8A9 9 0 1 0 21 15M20 2v6h-6"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1Zm10 1v15"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" transform="rotate(-38 20 20)"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="21" ry="7"/><circle cx="20" cy="20" r="3" fill="currentColor"/></g><circle cx="32" cy="9" r="3.5" fill="#da7129"/></svg>Research Wire<span>Intelligence, knowledge and the quality of work</span></div>
+ <div class="tools"><button id="run" class="outline"><svg class="icon"><use href="#clock"/></svg>How it runs</button><button class="outline square" id="fullScreen" title="Full screen" aria-label="Full screen"><svg class="icon"><use href="#full"/></svg></button></div>
+</header>
+<main>
+ <h1>What helps people do <em>better work?</em></h1>
+ <p class="lede">Every morning my research agent looks across disciplines for ways to improve judgement, catch mistakes earlier and reduce rework.</p>
+ <div class="layout">
+  <section class="diagram" aria-label="Six parts of the research mission">
+   <svg id="tower" aria-hidden="true" preserveAspectRatio="none"></svg>
+   <div id="rows"></div>
+  </section>
+  <aside class="panel" id="example" aria-label="Applications">
+   <div class="bar"><span class="label">In practice</span>
+    <div class="tabs" role="group" aria-label="Examples"><button aria-pressed="true" id="advice">Advice</button><button aria-pressed="false" id="local">Local AI</button></div>
+   </div>
+   <div id="detail" aria-live="polite"></div>
+  </aside>
+ </div>
+</main>
+<footer>
+ <div><svg class="icon"><use href="#loop"/></svg><span><strong>I review what changes.</strong> A new connection goes into Interlinks. A test needs my approval. Its result informs the next brief.</span></div>
+ <a class="link" id="explore" href="interlinks.html#clinical/checkpoint?graph=kind">Explore Interlinks →</a>
+ <button class="link" id="evidence"><svg class="icon"><use href="#book"/></svg>Evidence &amp; sources</button>
+</footer>
+</div>
+<dialog aria-labelledby="modalTitle"><div class="bar"><div class="label">Research Wire</div><button class="outline square" id="closeModal" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div><div id="modalBody"></div></dialog>
+<script>
+const $=q=>document.querySelector(q);
+const layers=[
+ ['Set a question','Current focus: how much work has to be redone after sign-off?','#137165','#9cf5cd','#20ac85',
+ 'The question sets the direction, not the answer.',
+ 'I can change the research brief from anywhere. The agent follows a question over time and looks for evidence that could overturn my assumptions.',
+ 'A useful distinction','Was the original work wrong, or did the requirements change later? Only the first is necessarily a defect.'],
+ ['Search independently','Papers, practitioners and releases first. Then my tips, X posts and the AI Signal newsletter.','#087677','#6de8dc','#099f9d',
+ 'Search before seeing my shortlist.',
+ 'Every morning the agent scans the last 36 hours and any missed interval. At least one search goes beyond technology. Only then does it compare the inbox and newsletter.',
+ 'Why the order matters','It leaves room for evidence outside my interests. A tip that repeats a press release is still one source.'],
+ ['Check the claim','Trace the original evidence. Look for contrary results, weak comparisons and missing context.','#1866a4','#83cef6','#3983cb',
+ 'Did the agent really need twice as many repairs?',
+ 'One study found 13.7% of agent changes were reverted or repaired within 28 days, versus 7.0% of human changes. Agent changes were also larger.',
+ 'After comparing like with like','Within the same repository and size band, the gap was 1.1 percentage points. The interval included zero. The raw comparison alone cannot establish cause.'],
+ ['Check what we know','Search earlier experiments, decisions and corrections before calling a finding new.','#5449a0','#b9bcff','#8373d3',
+ 'Two publishers. One identical model file.',
+ 'A tip pointed to a model that looked new. The agent checked the earlier trial and corrected its assessment.',
+ 'What changed','The existing trial covered finding an answer in supplied records. A claim about recall without those records was a different question worth keeping.'],
+ ['Connect ideas','Use Interlinks, our knowledge graph, to find shared mechanisms and test where analogies break.','#814784','#ecbfe3','#b768ae',
+ 'When should a finding change a test?',
+ 'The medical case raised a question our Qwen test had not answered: does a caveat survive if it is written separately from the figure?',
+ 'Where the analogy stops','A clinical handover is not an AI summary. The link changes what we would check, not what we can claim.'],
+ ['Deliver a private briefing','Up to three findings: what changed, how strong the evidence is and what to do next.','#995420','#ffda95','#eb9347',
+ 'What would I do differently tomorrow?',
+ 'A short private briefing separates the evidence from the recommendation. The research log keeps sources, rejected claims and reasons to reconsider. A quiet day needs no headline.',
+ 'The human decision','I choose what to apply, investigate or leave alone. An interesting idea can remain a question without becoming another project.']
+];
+const examples=[
+ ['One question, several fields','A software repair, an amended forecast and a corrected diagnosis can all reveal a missed assumption.'],
+ ['A discovery outside technology','A search for handover errors surfaced a clinical case about the loss of uncertainty. Nobody had suggested the paper.'],
+ ['What else could explain the gap?','Compare similar changes in the same repository before blaming the author.'],
+ ['Evidence of a match','Different publishers offered the same file. Its digital fingerprint matched our copy.'],
+ null,
+ ['A decision from the lab','Keep the model until a challenger completes more tasks under the same memory limit.']
+];
+const icons=[
+ '<circle r="22"/><circle r="14"/><circle r="5"/><path d="M2-2 25-25m-1 1-1-8-9 9 1 8 8 1 9-9Z"/>',
+ '<circle cx="-3" cy="-3" r="17"/><path d="m9 9 15 15M-13-3q2-8 9-10"/>',
+ '<path d="M0-26q10 6 21 7v15Q21 12 0 26-21 12-21-4v-15Q-10-20 0-26Zm-10 24L-2 6 11-9"/>',
+ '<ellipse rx="22" ry="8" cy="-16"/><path d="M-22-16v32a22 8 0 0 0 44 0v-32M-22 0a22 8 0 0 0 44 0"/>',
+ '<path d="m-16-14 13 10m7 1 13-11M-4 3l-12 12M4 4l13 12"/><circle r="6"/><circle cx="-20" cy="-17" r="5"/><circle cx="21" cy="-17" r="5"/><circle cx="-20" cy="18" r="5"/><circle cx="21" cy="19" r="5"/>',
+ '<path d="M-18-24H7L18-13v37h-36Zm24 0v12h12M-10-3h20M-10 6h20M-10 15H2"/>'
+];
+const graph=`<a class="graphLink" href="${$('#explore').getAttribute('href')}" aria-label="Trace the clinical case to the Qwen handoff in Interlinks" title="Explore this path in Interlinks"><svg class="network" viewBox="0 0 390 144" role="img" aria-label="Interlinks: a clinical case raises a question about lost caveats in a local Qwen handoff.">
+ <path class="branch" d="M48 82 6 50 81 25 48 82 115 108 194 51 80 25M115 108l48 16 31-73 86-28 62 59 35-36-97-23-21 93-65-65M259 116l83-34"/>
+ <g fill="#42717a" stroke="#88bdb9"><circle cx="6" cy="50" r="3"/><circle cx="81" cy="25" r="5"/><circle cx="115" cy="108" r="5"/><circle cx="163" cy="124" r="3"/><circle cx="280" cy="23" r="4"/><circle cx="377" cy="46" r="5"/><circle cx="259" cy="116" r="3"/></g>
+ <path id="edge" class="path" d="M48 82Q118 38 194 51Q270 38 342 82" pathLength="90"/><use href="#edge" class="path light"/>
+ <g fill="#18474c" stroke="#98f1d1"><circle cx="48" cy="82" r="12"/><circle cx="342" cy="82" r="12"/></g>
+ <g fill="#8cf4ce"><circle cx="48" cy="82" r="5"/><circle cx="342" cy="82" r="5"/></g>
+ <circle cx="194" cy="51" r="22" fill="#ffcb8420" stroke="#ffcb84"/><circle cx="194" cy="51" r="9" fill="#ffcb84"/>
+ <text x="49" y="120">Clinical case</text><text x="194" y="14" style="fill:#ffda95">Lost caveat?</text><text x="339" y="120">Qwen handoff</text></svg></a>`;
+const cases=[
+ ['Could a forecast become a promise?',
+ 'The agent found a medical case where a suspected diagnosis became an accepted fact. Could our local AI remember “18 months” but drop “subject to approval”?',
+ 'What would change my mind?','Qwen kept the approved answer in one short test. If it loses the caveat in a longer handoff, I’d change the briefing format before changing models.'],
+ ['Should I change the model on my Mac?',
+ 'A new Qwen4 build scored closer to the original model on a published measure. Our lab checked a different outcome: how often did the code actually work?',
+ 'My deployment decision','Keep ISTA for now. Both builds passed seven of eight attempts and failed different repairs. This small trial gave me no reason to switch.']
+];
+let selected=-1,example=0;
+const rows=$('#rows'),tower=$('#tower');
+rows.innerHTML=layers.map(([title,description,tone],i)=>`<button class="layer" style="--tone:${tone}" aria-pressed="false" aria-controls="detail"><span class="number">0${i+1}</span><span><b>${title}</b><span class="explain">${description}</span></span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>`).join('');
+function diagram(){
+ const height=rows.clientHeight,width=tower.clientWidth;
+ const size=Math.min(width*.85, height/2.04);
+ const shape='M-131 -6 -10 -54 Q0 -58 10 -54L131 -6 Q144 0 131 6L10 54 Q0 58 -10 54L-131 6Q-144 0 -131 -6Z';
+ const scale=size/278,sy=Math.min(scale,height/6/124);
+ tower.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ tower.innerHTML='<defs><filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs>'+
+ layers.map((r,i)=>{
+  const y=rows.children[i].getBoundingClientRect().top-rows.getBoundingClientRect().top+rows.children[i].offsetHeight/2;
+  const factor=width<115?1.48:1;
+  return `<g data-id="${i}" class="slice ${selected===i?'active':''}" transform="translate(${width*.45} ${y-4}) scale(${scale} ${sy})">
+   <defs><linearGradient id="g${i}" x2=".84" y2=".6"><stop stop-color="${r[3]}"/><stop offset="1" stop-color="${r[4]}"/></linearGradient></defs>
+   <path d="${shape}" fill="#103038" opacity=".21" transform="translate(0 23)" filter="url(#shade)" pointer-events="none"/>
+   <path d="${shape}" fill="${r[2]}" transform="translate(0 14)"/>
+   <path d="M-137.5 0v14q0 3 7 6l121 48q9 4 19 0l121-48q7-3 7-6V0Z" fill="${r[2]}"/>
+   <path d="M-137 0v14q0 3 7 6l121 48 9 2V50Z" fill="${r[4]}" opacity=".78"/>
+   <path d="${shape}" fill="url(#g${i})" stroke="white" stroke-width="1.5"/>
+   <path class="rim" d="${shape}" transform="scale(.94 .88)" stroke="white" stroke-width="3" fill="none"/>
+   <g transform="translate(0 -8) scale(${factor} ${factor*.83})" fill="none" stroke="#102f3c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${icons[i]}</g>
+  </g>`;
+ }).reverse().join('');
+}
+function display(i=-1){
+ selected=i;
+ const a=i<0?cases[example]:[layers[i][5],layers[i][6],layers[i][7],layers[i][8]];
+ [...rows.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ tower.querySelectorAll('.slice').forEach(g=>g.classList.toggle('active',Number(g.dataset.id)===i));
+ $('#advice').setAttribute('aria-pressed',i<0&&!example);
+ $('#local').setAttribute('aria-pressed',i<0&&!!example);
+ $('.panel .label').textContent=i<0?'In practice':`Layer 0${i+1}`;
+ const bars=`<div class="bars">${['ISTA','QUASAR'].map(n=>`<div class="score"><b>${n}</b><span aria-hidden="true">${'<i></i>'.repeat(8)}</span>7 / 8</div>`).join('')}<small>Passed coding attempts · M5 Pro, 24 GiB · 15 Dec 2026</small></div>`;
+ const illustration=i===4||i<0&&!example?graph:i<0?bars:`<div class="snippet"><span class="label">${examples[i][0]}</span><p>${examples[i][1]}</p></div>`;
+ $('#detail').innerHTML=`<h2>${a[0]}</h2><p>${a[1]}</p>${illustration}<div class="note"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><div><span class="label">${a[2]}</span><p>${a[3]}</p></div></div>`;
+ $('#detail').classList.remove('fade');void $('#detail').offsetWidth;$('#detail').classList.add('fade');
+}
+function layer(i){
+ display(i===selected?-1:i);
+ if(matchMedia('(max-width:960px)').matches)$('#example').scrollIntoView({block:'nearest'});
+}
+[...rows.children].forEach((b,i)=>b.onclick=()=>layer(i));
+tower.onclick=e=>{const g=e.target.closest('[data-id]');if(g)layer(Number(g.dataset.id))};
+$('#advice').onclick=()=>{example=0;display()};
+$('#local').onclick=()=>{example=1;display()};
+const modal=$('dialog');
+function show(title,body){
+ $('#modalBody').innerHTML=`<h2 id="modalTitle">${title}</h2>${body}`;modal.showModal();modal.scrollTop=0
+}
+$('#run').onclick=()=>show('How it runs',`
+ <p><b>I set the direction.</b> A versioned Markdown file in a private GitHub repository holds the research question. I can edit it from any authorised device.</p>
+ <p><b>At 09:30 in Melbourne</b>, OpenCode on a laptop at home runs one search assignment. It checks the brief at a single revision. A saved copy can cover a failed brief retrieval, not a network outage.</p>
+ <p><b>Cloud reasoning, public evidence.</b> GPT-6.3 Astra reasons over published sources and our public research record. The agent checks what it found against Interlinks, a curated graph of ideas, evidence and conjectures.</p>
+ <p><b>Read on my schedule.</b> A private GitHub issue holds the briefing. I review the sources and decide whether to change a practice or test an idea. An approved change can inform the next brief.</p>
+ <p class="aside">The M1 at home hosts the schedule. The M5 is one place to read the results and test local models. Neither defines the research agenda. Client work stays outside the wire.</p>`);
+$('#evidence').onclick=()=>show('Evidence &amp; sources',`
+ <p><b>Advice:</b> “When provisional diagnostic labels become inherited diagnoses”, <i>Diagnosis</i>, 18 Dec 2026. DOI 10.1515/dx-2026-0105. The 19 December wire connected it to advice expiry. A 14 December OpenCode test retained the approved answer after one forced summary. Losing the caveat in the fictional 18-month example is a hypothesis, not an observed failure.</p>
+ <p><b>Local AI:</b> Matched ISTA and QUASAR IQ3_XXS trials, 15 Dec 2026. Same coding prompts and 11G Metal budget, alternating order. Coding results alone do not establish general ability. The lab ran these tests, not the research agent.</p>
+ <p><b>Other examples:</b> S. Khare, “What happens after an agent pull request merges”, 17 Dec 2026, 200 repositories. TableFree file identity from the 13 December lab record and 19 December briefing. Interlinks excerpt: clinical case → lost caveat? → Qwen handoff.</p>
+ <p class="aside"><b>As of 19 December 2026:</b> The scheduled briefing arrived at 09:33 Melbourne time. Remote mission retrieval and fallback were checked separately afterwards. The diagram depicts the configured workflow, not live activity.</p>`);
+$('#closeModal').onclick=()=>modal.close();
+const fs=$('#fullScreen');fs.hidden=!document.fullscreenEnabled;
+fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
+document.addEventListener('fullscreenchange',()=>{fs.title=document.fullscreenElement?'Exit full screen':'Full screen';fs.setAttribute('aria-label',fs.title)});
+display();diagram();new ResizeObserver(diagram).observe(rows);
+window.addEventListener('beforeprint',diagram);
+</script>
+</body>
+</html>
