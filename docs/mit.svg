@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="22" role="img" aria-label="Open source: MIT">
+  <title>Open source: MIT</title>
+  <rect width="130" height="22" rx="4" fill="#006c5a"/>
+  <path fill="#173548" d="M4 0H90V22H4Q0 22 0 18V4Q0 0 4 0"/>
+  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="45" y="15">Open source</text>
+    <text x="110" y="15" font-weight="bold">MIT</text>
+  </g>
+</svg>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 24 GB Lab · Local AI on Apple silicon</title>
+<meta name="description" content="Qwen4 on a 24 GB Mac caught a bug that slipped through 147 tests. It also cited the wrong rule. Explore the evidence and the open-source benchmark.">
+<meta property="og:title" content="The 24 GB Lab · How much work can you trust local AI to do?">
+<meta property="og:description" content="A local AI agent found a bug that 147 tests missed. The same model gave a convincing answer using the wrong rule. What would you trust it with?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/">
+<meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/24gb-lab.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The 24 GB Lab. Qwen4 35B on an M5 Pro: 56.5 GB on disk, 24 GB of RAM.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0b2032;--muted:#435d68;--teal:#006c5a;--line:#c8d9dc;--mint:#65f6ca;--night:#061423;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f9f8}
+body,h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #ed9030;outline-offset:5px}
+.width{width:min(88%,1240px);margin:auto}
+.night{background:radial-gradient(ellipse at 77% 51%,#113f50,transparent 49%),var(--night);color:#f7fcff;position:relative;isolation:isolate;overflow:hidden}
+.night:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#75c9da59 1px,transparent 1.1px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent 36%,black)}
+header,nav,.brand,.actions,footer,.bar{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:86px;border-bottom:1px solid #b3dce42e}
+.brand{font-size:24px;font-weight:680;letter-spacing:-.032em;gap:.41em}
+.brand svg{width:1.52em;height:1.52em;color:var(--mint)}
+nav{gap:clamp(18px,3vw,48px);color:#deeeee;font-size:15px;font-weight:550}
+nav a,.actions a,.read{text-decoration:none}
+nav a:hover,.actions a:hover,.read:hover{color:var(--mint);text-decoration:underline}
+.hero{display:grid;align-items:center;grid-template-columns:55% 45%;position:relative;min-height:clamp(525px,43vw,645px);padding:55px 0}
+.hero img{position:absolute;width:54%;right:-5.2%;z-index:-1}
+.tag,.caption{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.105em;text-transform:uppercase}
+.tag{color:#a5cacc;display:flex;gap:14px;align-items:center}
+.tag:before{content:"";width:33px;height:2px;background:var(--mint)}
+h1{font-size:clamp(47px,6.18vw,86px);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.06;letter-spacing:-.042em;margin:24px 0;font-weight:700}
+h1 span{color:var(--mint)}
+.hero p{font-size:clamp(18px,1.51vw,22px);line-height:1.45;color:#c9dce5;max-width:24em;text-wrap:pretty;letter-spacing:-.014em}
+.actions{gap:30px;margin-top:31px;font-size:16px;font-weight:600;flex-wrap:wrap}
+.actions .primary{padding:14px 21px;color:var(--night);background:var(--mint);border-radius:9px}
+.actions .primary:hover{color:var(--night);background:#a1ffde;text-decoration:none}
+.caption,.read{color:var(--teal)}
+.read{font-weight:630}
+.read:hover{color:#0a5348}
+h2{font-size:clamp(34px,3.4vw,52px);letter-spacing:-.045em;line-height:1.08;margin:12px 0 18px;text-wrap:balance}
+.result{display:grid;grid-template-columns:40% 52%;gap:8%;padding:clamp(48px,5vw,85px) 0}
+.result p,.examples p,.lesson p{color:var(--muted);margin-bottom:20px;text-wrap:pretty}
+.chart{margin:0;align-self:center}
+.bar{display:grid;grid-template-columns:6em 1fr 3.3em 6em;gap:12px;font-size:16px;line-height:1.4;margin:15px 0;font-variant-numeric:tabular-nums}
+.bar b{font:600 14px ui-monospace,Menlo,monospace}
+.bar i{height:16px;background:#dbe6e6;border-radius:3px;overflow:hidden}
+.bar i:before{content:"";display:block;width:var(--w);background:#7397ab;height:100%}
+.bar.kept{color:#006558;font-weight:700}
+.bar.kept i:before{background:#078c76}
+.bar strong{color:#9e4027}
+figcaption,.small{font-size:14px;color:var(--muted)}
+figcaption{border-top:1px solid var(--line);padding-top:12px}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:clamp(48px,5vw,85px) 0}
+.examples h2{font-size:clamp(25px,2.2vw,36px);letter-spacing:-.045em;line-height:1.13;margin:12px 0}
+.lesson{padding:28px 32px;background:#e2f4ee;border-left:4px solid #078c76}
+.lesson p{max-width:74ch;margin:0 0 12px;font-size:19px;color:var(--ink)}
+.credit{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.credit img{display:block}
+footer{border-top:1px solid var(--line);gap:20px;padding:30px 0 45px;flex-wrap:wrap}
+footer nav{color:var(--teal);flex-wrap:wrap}
+footer nav a:hover{color:#0a5348}
+.cardOnly{display:none}
+@media(max-width:970px){
+ .width{width:90%}.hero{min-height:460px}.hero img{width:53%}.actions{gap:16px;font-size:15px}
+ .result{grid-template-columns:1fr;gap:27px}.chart{max-width:690px;width:100%}
+}
+@media(max-width:760px){
+ header{height:66px}.brand{font-size:20px}header nav a:not(:last-child){display:none}
+ .hero{display:flex;flex-direction:column;padding:38px 0 0;align-items:flex-start}
+ .tag{font-size:11px}h1{font-size:min(11.6vw,70px);margin:18px 0}
+ .hero img{position:relative;width:min(100%,395px);right:0;align-self:center;margin:5px 0}
+ .hero p{font-size:18px}.actions{margin-top:22px}.actions .primary{padding:12px 14px}
+ .bar{grid-template-columns:5.8em 1fr 3.1em 5.1em;gap:6px;font-size:14px}.bar b{font-size:12px}
+ .examples{grid-template-columns:1fr;gap:36px}.result,.examples{padding:34px 0}.lesson{padding:20px}
+ footer nav{gap:15px}footer{padding-bottom:30px}
+}
+/* Capture just .night at 1280 × 640 with class "cover" to regenerate the share image. */
+.cover .night{width:1280px;height:640px}
+.cover .width{width:1136px}
+.cover header{height:auto;padding-top:68px;border:none}
+.cover .brand{font-size:39px}
+.cover .hero{min-height:0;display:block;padding-top:91px}
+.cover .hero img{width:610px;right:-56px;top:-91px}
+.cover h1{font-size:86px;margin:0 0 40px}
+.cover .cardOnly{display:block;font-size:37px;font-weight:500;letter-spacing:-.03em;color:#d4e5f1}
+.cover nav,.cover .tag,.cover .actions,.cover .hero p{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="night">
+ <div class="width">
+  <header>
+   <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M1 11 20 1l19 10-19 10z"/><path d="m1 20 5-2.6 14 7.4 14-7.4 5 2.6-19 10z" opacity=".77"/><path d="m1 29 5-2.6 14 7.4 14-7.4 5 2.6-19 10z" opacity=".48"/></svg>
+    The 24 GB Lab
+   </div>
+   <nav aria-label="Explore"><a href="#benchmark">Benchmark</a><a href="how-it-works.html">Workstation</a><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks">GitHub ↗</a></nav>
+  </header>
+  <div class="hero">
+   <div>
+    <div class="tag">Local AI &nbsp;/&nbsp; Apple silicon</div>
+    <h1>56.5 GB on disk.<br><span>24 GB of RAM.</span></h1>
+    <div class="cardOnly">Running Qwen4 35B on an M5 Pro</div>
+    <p>On my M5 Pro, Qwen4 caught a bug that slipped through 147 tests. It also gave me a precise answer to a question it couldn’t settle. How do I know when to trust it?</p>
+    <div class="actions">
+     <a class="primary" href="#results">See both cases ↓</a>
+     <a href="how-it-works.html#memory">See how it fits →</a>
+    </div>
+   </div>
+   <img alt="" src="lab-chip.svg" width="660" height="620" style="height:auto">
+  </div>
+ </div>
+</div>
+<div class="width">
+ <section class="examples" id="results" aria-label="Two tests of trust">
+  <article>
+   <div class="caption">The bug it caught</div>
+   <h2>Two buttons, one wrong request</h2>
+   <p>Clicking <strong>Build</strong> sent the same request as <strong>Republish</strong>. Qwen wrote a test that exposed the bug and changed one line. All 150 tests passed. Replaying the clicks in Chrome against a simulated service confirmed that only Republish now asked to publish again.</p>
+   <a class="read" href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results/2026-12-13#ai-signal">Inspect the fix ↗</a>
+  </article>
+  <article>
+   <div class="caption">The mistake I caught</div>
+   <h2>“97 days” sounded convincing</h2>
+   <p>How long should I keep harbour survey records? In my fictional archive the relevant schedule was missing. Qwen found a rule for the same region and gave me a number. When I checked the source, it was for ferry licences.</p>
+   <a class="read" href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results/2026-12-15#evidence-diagnostic">Follow the evidence ↗</a>
+  </article>
+ </section>
+ <aside class="lesson">
+  <p><strong>What I look for now is a way to check the answer.</strong> I can replay a click. For a deadline, I need to see the rule and verify that it covers the right case. That’s how I judge what a new model buys me on the same 24 GB Mac.</p>
+  <a class="read" href="how-it-works.html#evidence">Try the evidence challenge →</a>
+ </aside>
+ <section class="result" id="benchmark">
+  <div>
+   <div class="caption">Inside the workstation</div>
+   <h2>Why I kept the runner&#8209;up</h2>
+   <p>The fastest of four Qwen4 builds failed a coding test. <strong>IQ3_XXS</strong> passed both and still generated 136.2 tokens per second after reading 98,211 tokens.</p>
+   <p>How does it fit? Of the 56.5 GB on disk, 40.96 GB is a lookup table. Splash reads entries from SSD as needed. My run used a 595 MiB cache for those lookups.</p>
+   <a class="read" href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md">Measurements and setup commands ↗</a>
+  </div>
+  <figure class="chart">
+   <div class="small">Tokens/s after 98,211 input tokens · Coding tests passed</div>
+   <div class="bar"><b>UD-IQ2_M</b><i style="--w:100%"></i>143.6 <strong>1 of 2</strong></div>
+   <div class="bar kept"><b>IQ3_XXS</b><i style="--w:94.85%"></i>136.2 <span>2 of 2</span></div>
+   <div class="bar"><b>IQ3_S</b><i style="--w:80.22%"></i>115.2 <span>2 of 2</span></div>
+   <div class="bar"><b>UD-Q4_K_M</b><i style="--w:56.2%"></i>80.7 <span>2 of 2</span></div>
+   <figcaption>11 Dec 2026 · Qwen4-35B-A3B · Splash 1.8.0 · Text only<br>One run per build. Speed and coding were measured separately.</figcaption>
+  </figure>
+ </section>
+ <footer>
+  <div class="credit small"><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/LICENSE"><img src="mit.svg" width="130" height="22" alt="Open source: MIT licence"></a> Free to use and adapt · <a href="https://github.com/tamirlevin">@tamirlevin</a></div>
+  <nav aria-label="Research"><a href="mission.html">Research Wire</a><a href="interlinks.html#clinical/checkpoint?graph=kind">Interlinks</a><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/HISTORY.md">Lab notes ↗</a></nav>
+ </footer>
+</div>
+</main>
+</body>
+</html>
