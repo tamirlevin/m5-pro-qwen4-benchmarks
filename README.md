@@ -2,27 +2,15 @@
 
 # The 24 GB Lab · Local AI on Apple silicon
 
-I wanted to know how much work I could hand to an AI running entirely on the Mac I already owned. I set one limit: whatever I tried had to work within its **24 GB of memory**, alongside the applications I use every day.
+I wanted to ask an AI about private documents without sending them off my laptop. My Mac has an M5 Pro chip and 24 GB of memory. Qwen4, the AI I chose, takes up 56.5 GB. Could it run at all?
 
-Getting a model to run was the first hurdle. Then it found a mistake I hadn’t asked it to look for.
+It could, because [most of it stays on disk](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/#story). So I put it to work on the app I use to publish a daily news digest. All 147 tests were passing. Qwen wrote three more, and one failed: [the Build button was sending the same instruction as Republish](results/2026-12-13/README.md#ai-signal). It fixed that by changing one line.
 
-## How an AI found a publishing mistake that 147 tests missed
+I could check the fix by replaying the clicks. How would I check advice about which files I could safely delete? I made up two archives and asked Qwen how long to keep the survey records. [Both answers came with a deadline and a source.](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/#results) Only one source backed up the answer.
 
-I use a web app to put together a daily news digest. When I’m preparing an edition, I want to be able to build it without asking the app to replace one that’s already live.
+When I started, the limit was memory. Now it's how much I can check. I tried asking a second AI to review Qwen's advice on a made-up contract. [Both suggested asking the supplier to hold its price.](results/2026-12-24/README.md) Even if the supplier had agreed, I'd still have been $800 over budget.
 
-I asked Qwen, the AI running on my laptop, to investigate an old problem with the app’s admin page. While it was there, Qwen wrote a test to see whether the browser sent different instructions when I clicked **Build** and **Republish**.
-
-Both clicks asked the server to republish.
-
-Qwen changed one line. I could [replay both clicks](results/2026-12-13/#ai-signal) against a simulated service and see the requests change. Nothing went live during the test.
-
-## What would it take to trust the same AI with my documents?
-
-I tried giving Qwen a job that involved reading policy. Imagine inheriting a set of harbour survey files and having to decide when you can dispose of them. What would you need to see before you pressed delete?
-
-I built a fictional archive and left out the one rule that would settle the question. Qwen still found a deadline. [I followed its citation, then tried the job with a second AI.](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/#results)
-
-That gave me another way to check Qwen’s work. It had drafted advice on a contract after the cheaper supplier said it couldn’t start on time. [Would a second opinion catch the mistake before I sent the recommendation?](results/2026-12-24/README.md)
+That's the question I'm left with: how much time does AI save me once I count the time I spend checking its work?
 
 ## What I run on the Mac
 
