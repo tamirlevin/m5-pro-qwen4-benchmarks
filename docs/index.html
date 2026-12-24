@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/24gb-lab.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="The 24 GB Lab. A 56 GB AI on a 24 GB laptop. Two stacks drawn to scale: the model on disk and the laptop’s memory.">
+<meta property="og:image:alt" content="The 24 GB Lab. A 56 GB AI on a 24 GB laptop. Two stacks drawn approximately to scale: the model on disk, and the laptop’s memory under its M5 Pro chip.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
@@ -132,7 +132,7 @@ footer nav a:hover{color:#0a5348}
   </header>
   <div class="hero">
    <div>
-    <div class="tag">A field test on a 24 GB Mac</div>
+    <div class="tag">A field test on an M5 Pro Mac</div>
     <h1>A 56 GB AI<br><span>on a 24 GB laptop</span></h1>
     <div class="cardOnly">Getting it to run was<br>the first problem.</div>
     <p>It runs entirely on the Mac I already owned, and it can do real work. Getting it to run was the first problem. The next ones were more interesting.</p>
@@ -141,7 +141,7 @@ footer nav a:hover{color:#0a5348}
      <a href="how-it-works.html">How I run AI locally →</a>
     </div>
    </div>
-   <img alt="Two stacks drawn to scale, one layer per gigabyte. Qwen4 takes 56.5 GB on disk: a 41 GB lookup table and 15.5 GB of working parts. The laptop has 24 GB of memory." src="lab-scale.svg" width="740" height="640" style="height:auto">
+   <img alt="Two stacks drawn approximately to scale, about one layer per gigabyte. Qwen4 takes 56.5 GB on disk: a 41 GB lookup table and 15.5 GB of working parts. The laptop has an M5 Pro chip and 24 GB of memory." src="lab-scale.svg" width="740" height="640" style="height:auto">
   </div>
  </div>
 </div>
@@ -149,15 +149,15 @@ footer nav a:hover{color:#0a5348}
  <article>
   <p class="limit">The limit: memory</p>
   <h2 id="story">Will it fit?</h2>
-  <p>I wanted a capable AI that could work on my documents without sending them anywhere. The one I chose, Qwen4, takes up <strong>56.5 GB</strong>. My laptop has <strong>24 GB</strong> of memory, and I need some of that for everything else I do.</p>
-  <p>It works because the whole model never has to be in memory at once. About 41 GB of it is a lookup table that stays on the SSD. The rest includes 10,240 small specialists, and only 320 of them work on each word. A program called Splash keeps as many as it can in memory and <a href="how-it-works.html">fetches the others as they’re needed</a>.</p>
+  <p>I wanted a capable AI that could work on my documents without sending them anywhere. The one I chose, Qwen4, takes up <strong>56.5 GB</strong>. My laptop has an M5 Pro chip and <strong>24 GB</strong> of memory, and I need some of that memory for everything else I do.</p>
+  <p>It works because the whole model never has to be in memory at once. About 41 GB of it is a lookup table that stays on the SSD. The rest includes 10,240 small specialists, and only 320 of them work on each token (a word or part of one). A program called Splash keeps as many as it can in memory and <a href="how-it-works.html">fetches the others as they’re needed</a>.</p>
   <figure class="wide">
    <div class="panel">
     <div class="say"><p id="words"><i>Most</i> <i>of</i> <i>me</i> <i>is</i> <i>still</i> <i>on</i> <i>the</i> <i>disk.</i></p><button id="play" type="button">Write it again</button></div>
-    <canvas id="experts" role="img" aria-label="10,240 dots in 40 groups of 256, one for each specialist. 7,406 are bright because they fit in memory. The other 2,834 are dim because they stay on the SSD. As each word is written, eight dots in every group light up."></canvas>
-    <div class="key"><span style="--c:#21a88f">In memory · 7,406</span><span style="--c:#27496b">On the SSD · 2,834</span><span style="--c:#fff">Working on this word</span><span style="--c:#ffb454">Fetched from the SSD</span></div>
+    <canvas id="experts" role="img" aria-label="10,240 dots in 40 groups of 256, one for each specialist. 7,406 are bright because there is room for that many in memory. The other 2,834 are dim because they wait on the SSD. As each token is written, eight dots in every group light up."></canvas>
+    <div class="key"><span style="--c:#21a88f">Room in memory · 7,406</span><span style="--c:#27496b">Waiting on the SSD · 2,834</span><span style="--c:#fff">Working on this token</span><span style="--c:#ffb454">Fetched from the SSD</span></div>
    </div>
-   <figcaption>Every dot is one specialist. The counts come from my first benchmark. Which dots light up is illustrative, and it’s slowed down: the real thing writes about 136 tokens (words or parts of words) a second. In a later working session, 97% of the specialists it called on while writing were already in memory.</figcaption>
+   <figcaption>Every dot is one specialist. The counts come from my first benchmark. Which ones are in memory changes as it works, so the pattern here is illustrative. It’s also slowed down: the M5 Pro writes about 136 tokens a second. In a later working session, 97% of calls to specialists while writing found them already in memory.</figcaption>
   </figure>
   <p>I tried four versions. The fastest failed a coding test, so <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#four-quant-benchmark--december-11">I kept the runner-up</a>. It can read a 98,000-token prompt in under a minute.</p>
   <p>So it fitted. Was it any use?</p>
@@ -191,7 +191,7 @@ footer nav a:hover{color:#0a5348}
   <p class="limit">The limit: my attention</p>
   <h2 id="second-reader">Where it’s going</h2>
   <p>When I started, the limit was memory. Now it’s how much I can check.</p>
-  <p>So the lab has grown. An AI agent on a second Mac <a href="mission.html">scans new research every morning</a>. I choose what’s worth testing, and every newcomer has to earn its place on the same 24 GB. The latest used about a third less memory, but <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/README.md">it approved a sum that was wrong</a>. I kept Qwen.</p>
+  <p>So the lab has grown. An AI agent on a second Mac <a href="mission.html">scans new research every morning</a>. I choose what’s worth testing, and every newcomer has to earn its place on the same 24 GB. The latest used about a third less memory at peak, but <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/README.md">it approved a sum that was wrong</a>. I kept Qwen.</p>
  </article>
  <section class="more" id="benchmark">
   <h2>Inside the 24 GB Lab</h2>
