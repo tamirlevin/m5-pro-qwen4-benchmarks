@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 640" fill="none" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">
+<title>Qwen4 takes 56.5 GB on disk. The laptop has 24 GB of memory. One layer is one gigabyte.</title>
+<defs>
+<linearGradient id="gl"><stop stop-color="#0f8f7c"/><stop offset="1" stop-color="#3fe0ba"/></linearGradient>
+<linearGradient id="gr"><stop stop-color="#1fae94"/><stop offset="1" stop-color="#0a6a62"/></linearGradient>
+<linearGradient id="gt" x2="1" y2="1"><stop stop-color="#a9ffe6"/><stop offset="1" stop-color="#2cc7a5"/></linearGradient>
+<linearGradient id="bl"><stop stop-color="#1c4da8"/><stop offset="1" stop-color="#4b93ff"/></linearGradient>
+<linearGradient id="br"><stop stop-color="#2f70dd"/><stop offset="1" stop-color="#153c86"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#1fd0ac" stop-opacity=".34"/><stop offset="1" stop-color="#1b6ea0" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.g.l{fill:url(#gl)}.g.r{fill:url(#gr)}.g.t{fill:url(#gt)}
+.b.l{fill:url(#bl)}.b.r{fill:url(#br)}.b.t{fill:#5b9fff}
+.o.l,.o.r{fill:#9fe9ff;fill-opacity:.05;stroke:#9fdcee;stroke-opacity:.42;stroke-width:.8}
+.o.t{fill:#9fe9ff;fill-opacity:.07;stroke:#d8faff;stroke-width:1.6}
+.face{paint-order:stroke;font-size:47px;font-weight:750;letter-spacing:-.04em}
+.big{font-size:27px;font-weight:680;letter-spacing:-.02em;fill:#fff}
+.sub{font-size:23px;fill:#b5d0da;letter-spacing:-.01em}
+.line{stroke:#8fc6d2;stroke-width:1.5}
+</style>
+<ellipse cx="370" cy="360" rx="370" ry="270" fill="url(#glow)"/>
+<path class="b l" d="M20 502.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 502.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 495.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 495.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 488.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 488.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 481.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 481.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 474.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 474.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 467.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 467.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 460.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 460.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 453.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 453.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 446.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 446.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 439.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 439.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 432.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 432.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 425.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 425.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 418.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 418.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 411.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 411.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 404.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 404.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 397.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 397.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 390.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 390.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 383.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 383.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 376.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 376.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 369.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 369.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 362.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 362.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 355.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 355.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 348.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 348.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 341.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 341.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 334.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 334.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 327.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 327.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 320.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 320.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 313.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 313.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 306.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 306.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 299.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 299.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 292.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 292.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 285.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 285.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 278.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 278.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 271.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 271.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 264.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 264.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 257.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 257.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 250.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 250.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 243.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 243.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 236.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 236.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 229.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 229.6v5.4l-150 75v-5.4z"/>
+<path class="b l" d="M20 222.6v5.4l150 75v-5.4z"/><path class="b r" d="M320 222.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 215.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 215.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 208.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 208.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 201.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 201.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 194.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 194.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 187.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 187.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 180.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 180.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 173.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 173.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 166.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 166.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 159.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 159.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 152.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 152.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 145.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 145.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 138.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 138.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 131.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 131.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 124.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 124.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 117.6v5.4l150 75v-5.4z"/><path class="g r" d="M320 117.6v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M20 113.5v2.5l150 75v-2.5z"/><path class="g r" d="M320 113.5v2.5l-150 75v-2.5z"/>
+<path class="g t" d="M170 38.5l150 75-150 75-150-75z"/>
+<text transform="matrix(.894 .447 -.894 .447 170 113.5)" text-anchor="middle" y="15" class="face" fill="#052a2c">56.5 GB</text>
+<path class="b l" d="M420 504.6v3.4l150 75v-3.4z"/><path class="b r" d="M720 504.6v3.4l-150 75v-3.4z"/>
+<path class="g l" d="M420 498.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 498.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 491.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 491.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 484.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 484.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 477.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 477.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 470.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 470.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 463.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 463.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 456.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 456.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 449.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 449.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 442.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 442.4v5.4l-150 75v-5.4z"/>
+<path class="g l" d="M420 435.4v5.4l150 75v-5.4z"/><path class="g r" d="M720 435.4v5.4l-150 75v-5.4z"/>
+<path class="g t" d="M570 360.4l150 75-150 75-150-75z"/>
+<path class="o l" d="M420 425.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 425.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 418.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 418.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 411.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 411.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 404.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 404.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 397.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 397.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 390.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 390.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 383.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 383.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 376.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 376.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 369.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 369.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 362.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 362.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 355.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 355.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 348.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 348.6v5.4l-150 75v-5.4z"/>
+<path class="o l" d="M420 341.6v5.4l150 75v-5.4z"/><path class="o r" d="M720 341.6v5.4l-150 75v-5.4z"/>
+<path class="o t" d="M570 266.6l150 75-150 75-150-75z"/>
+<text transform="matrix(.894 .447 -.894 .447 570 341.6)" text-anchor="middle" y="15" class="face" stroke="#0b2a3a" stroke-width="7" stroke-linejoin="round" fill="#fff">24 GB</text>
+<path class="line" d="M324 162h36M324 236h36"/>
+<text x="368" y="158" class="big">Working parts</text><text x="368" y="186" class="sub">15.5 GB</text>
+<text x="368" y="232" class="big">Lookup table</text><text x="368" y="260" class="sub">41 GB</text>
+<text x="170" y="620" text-anchor="middle" class="big">Qwen4 on disk</text>
+<text x="570" y="620" text-anchor="middle" class="big">My laptop’s memory</text>
+</svg>

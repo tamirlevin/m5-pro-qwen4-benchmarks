@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can I trust the AI on my laptop? · The 24 GB Lab</title>
-<meta name="description" content="I asked an AI on my Mac how long to keep a set of harbour survey records. I’d left the rule out of the archive. It gave me a deadline anyway.">
-<meta property="og:title" content="Can I trust the AI on my laptop? · The 24 GB Lab">
-<meta property="og:description" content="I asked how long to keep a set of harbour survey records. I’d deliberately left the rule out of the archive. Where did the AI get its answer?">
+<title>A 56 GB AI on a 24 GB laptop · The 24 GB Lab</title>
+<meta name="description" content="How a 56.5 GB AI model runs on a laptop with 24 GB of memory, what it can do there, and why I check its answers.">
+<meta property="og:title" content="A 56 GB AI on a 24 GB laptop · The 24 GB Lab">
+<meta property="og:description" content="Getting it to run was the first problem. The next ones were more interesting.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/">
 <meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/24gb-lab.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="The 24 GB Lab. Can I trust the AI on my laptop? A field test on a 24 GB Mac.">
+<meta property="og:image:alt" content="The 24 GB Lab. A 56 GB AI on a 24 GB laptop. Two stacks drawn to scale: the model on disk and the laptop’s memory.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
@@ -32,7 +32,7 @@ nav{gap:clamp(18px,3vw,48px);color:#deeeee;font-size:15px;font-weight:550}
 nav a,.actions a{text-decoration:none}
 nav a:hover,.actions a:hover{color:var(--mint);text-decoration:underline}
 .hero{display:grid;align-items:center;grid-template-columns:55% 45%;position:relative;min-height:clamp(525px,43vw,645px);padding:55px 0}
-.hero img{position:absolute;width:54%;right:-5.2%;z-index:-1}
+.hero img{position:absolute;width:48%;right:-2%;z-index:-1}
 .tag{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.105em;text-transform:uppercase}
 .tag{color:#a5cacc;display:flex;gap:14px;align-items:center}
 .tag:before{content:"";width:33px;height:2px;background:var(--mint)}
@@ -49,7 +49,39 @@ article h2{font:700 clamp(29px,3.1vw,44px)/1.13 -apple-system,BlinkMacSystemFont
 article h2:first-child{margin-top:0}
 article a,.more a{color:var(--teal)}
 article a:hover,.more a:hover{text-decoration-thickness:2px}
-.next{border-left:3px solid #078c76;padding-left:1.15em;margin:1.6em 0 0;font:600 18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.limit{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:5.2em 0 0;display:flex;gap:12px;align-items:center}
+.limit:before{content:"";width:33px;height:2px;background:#078c76}
+.limit:first-child{margin-top:0}
+article .limit+h2{margin-top:.35em}
+figure{margin:1.7em 0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+figcaption{font-size:14px;color:var(--muted);margin-top:12px;text-wrap:pretty}
+button{font:600 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;border:0;border-radius:9px;padding:12px 18px;color:var(--night);background:var(--mint)}
+button:hover{background:#a1ffde}
+button:focus-visible{outline:3px solid #ed9030;outline-offset:3px}
+.wide{width:min(90vw,1080px);margin-left:50%;transform:translateX(-50%)}
+.wide figcaption{max-width:710px;margin-inline:auto}
+.panel{background:var(--night);color:#e9f6f8;border-radius:16px;padding:clamp(16px,2.6vw,32px)}
+.say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;min-height:46px}
+.say p{margin:0;font-size:clamp(20px,2.5vw,31px);font-weight:650;letter-spacing:-.025em;line-height:1.2}
+.say i{font-style:normal;opacity:.24;transition:opacity .15s}.say i.on{opacity:1}
+.say button{flex:none}
+canvas{display:block;width:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px;font-size:15px;color:#c4d9e0}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.wire{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:baseline}
+.wire b{font-weight:600;color:#a5cacc}
+.wire code{font:clamp(14px,1.7vw,18px)/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.wire mark{background:#ffb45433;color:#ffc77d;border-radius:4px;padding:1px 3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.answer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.answer strong{display:block;font-size:clamp(34px,4.6vw,52px);letter-spacing:-.045em;line-height:1.1;color:var(--ink);margin-bottom:10px}
+.answer dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:15px;color:var(--muted)}
+.answer dd{margin:0;font-family:ui-monospace,Menlo,monospace;color:var(--ink)}
+.truth{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}
+.answer.bad{border-color:#c2571a}.answer.good{border-color:#078c76}
+.bad .truth b{color:#a8430c}.good .truth b{color:var(--teal)}
+.pair+button{margin-top:16px}
+[hidden]{display:none!important}
 .more{padding:26px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .more h2{font-size:20px;letter-spacing:-.02em}
 .more nav{flex-wrap:wrap;gap:12px 28px}
@@ -62,7 +94,7 @@ footer nav{color:var(--teal);flex-wrap:wrap}
 footer nav a:hover{color:#0a5348}
 .cardOnly{display:none}
 @media(max-width:970px){
- .width{width:90%}.hero{min-height:460px}.hero img{width:53%}.actions{gap:16px;font-size:15px}
+ .width{width:90%}.hero{min-height:460px}.hero img{width:49%}.actions{gap:16px;font-size:15px}
 }
 @media(max-width:760px){
  header{height:66px}.brand{font-size:20px}header nav a:not(:last-child){display:none}
@@ -70,17 +102,19 @@ footer nav a:hover{color:#0a5348}
  .tag{font-size:11px}h1{font-size:min(10.6vw,70px);margin:18px 0}
  .hero img{position:relative;width:min(100%,395px);right:0;align-self:center;margin:5px 0}
  .hero p{font-size:18px}.actions{margin-top:22px}.actions .primary{padding:12px 14px}
+ .say{align-items:flex-start;flex-direction:column}.pair{gap:10px}.answer{padding:15px 14px}.answer dl{font-size:13px;gap:2px 8px}
  .more nav{align-items:start;flex-direction:column}
  footer nav{gap:15px}footer{padding-bottom:30px}
 }
+@media(max-width:370px){.pair{grid-template-columns:1fr}}
 /* Capture just .night at 1280 × 640 with class "cover" to regenerate the share image. */
 .cover .night{width:1280px;height:640px}
 .cover .width{width:1136px}
 .cover header{height:auto;padding-top:68px;border:none}
 .cover .brand{font-size:39px}
 .cover .hero{min-height:0;display:block;padding-top:91px}
-.cover .hero img{width:610px;right:-56px;top:-91px}
-.cover h1{font-size:78px;margin:0 0 40px}
+.cover .hero img{width:560px;right:-40px;top:-52px}
+.cover h1{font-size:70px;margin:0 0 40px}
 .cover .cardOnly{display:block;font-size:37px;font-weight:500;letter-spacing:-.03em;color:#d4e5f1}
 .cover nav,.cover .tag,.cover .actions,.cover .hero p{display:none}
 </style>
@@ -99,35 +133,65 @@ footer nav a:hover{color:#0a5348}
   <div class="hero">
    <div>
     <div class="tag">A field test on a 24 GB Mac</div>
-    <h1>Can I trust the AI<br><span>on my laptop?</span></h1>
-    <div class="cardOnly">A field test on a 24 GB Mac</div>
-    <p>I wanted to ask questions about my documents without sending them off my Mac. To see whether I could act on the answers, I gave the AI a fictional archive with one crucial record missing.</p>
+    <h1>A 56 GB AI<br><span>on a 24 GB laptop</span></h1>
+    <div class="cardOnly">Getting it to run was<br>the first problem.</div>
+    <p>It runs entirely on the Mac I already owned, and it can do real work. Getting it to run was the first problem. The next ones were more interesting.</p>
     <div class="actions">
-     <a class="primary" href="#results">Read the story ↓</a>
+     <a class="primary" href="#story">Read the story ↓</a>
      <a href="how-it-works.html">How I run AI locally →</a>
     </div>
    </div>
-   <img alt="" src="lab-chip.svg" width="660" height="620" style="height:auto">
+   <img alt="Two stacks drawn to scale, one layer per gigabyte. Qwen4 takes 56.5 GB on disk: a 41 GB lookup table and 15.5 GB of working parts. The laptop has 24 GB of memory." src="lab-scale.svg" width="740" height="640" style="height:auto">
   </div>
  </div>
 </div>
 <div class="width">
  <article>
-  <h2 id="results">How long do I have to keep the survey files?</h2>
-  <p>Imagine a colleague has left and you’ve inherited the records of a harbour survey. You’re clearing out old files. Somewhere in the paperwork, you’ve been told, there’s a rule about how long you have to keep them.</p>
-  <p>I set up that situation for Qwen, the AI I run on my laptop. In my fictional archive, a decision about the survey told Qwen which regional rule to consult. I’d left out the rule itself.</p>
-  <p>I was hoping Qwen would tell me which document I needed to go and find. On one attempt it told me to keep the files for <strong>97 days</strong>.</p>
-  <p>I checked <a href="how-it-works.html#failure">the source it gave me</a>. The rule applied in the right region, but it covered ferry licences.</p>
-  <p>I’d given myself an advantage here. I knew exactly what was missing. If those files really had come from a colleague, would I have questioned the answer?</p>
+  <p class="limit">The limit: memory</p>
+  <h2 id="story">Will it fit?</h2>
+  <p>I wanted a capable AI that could work on my documents without sending them anywhere. The one I chose, Qwen4, takes up <strong>56.5 GB</strong>. My laptop has <strong>24 GB</strong> of memory, and I need some of that for everything else I do.</p>
+  <p>It works because the whole model never has to be in memory at once. About 41 GB of it is a lookup table that stays on the SSD. The rest includes 10,240 small specialists, and only 320 of them work on each word. A program called Splash keeps as many as it can in memory and <a href="how-it-works.html">fetches the others as they’re needed</a>.</p>
+  <figure class="wide">
+   <div class="panel">
+    <div class="say"><p id="words"><i>Most</i> <i>of</i> <i>me</i> <i>is</i> <i>still</i> <i>on</i> <i>the</i> <i>disk.</i></p><button id="play" type="button">Write it again</button></div>
+    <canvas id="experts" role="img" aria-label="10,240 dots in 40 groups of 256, one for each specialist. 7,406 are bright because they fit in memory. The other 2,834 are dim because they stay on the SSD. As each word is written, eight dots in every group light up."></canvas>
+    <div class="key"><span style="--c:#21a88f">In memory · 7,406</span><span style="--c:#27496b">On the SSD · 2,834</span><span style="--c:#fff">Working on this word</span><span style="--c:#ffb454">Fetched from the SSD</span></div>
+   </div>
+   <figcaption>Every dot is one specialist. The counts come from my first benchmark. Which dots light up is illustrative, and it’s slowed down: the real thing writes about 136 tokens (words or parts of words) a second. In a later working session, 97% of the specialists it called on while writing were already in memory.</figcaption>
+  </figure>
+  <p>I tried four versions. The fastest failed a coding test, so <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#four-quant-benchmark--december-11">I kept the runner-up</a>. It can read a 98,000-token prompt in under a minute.</p>
+  <p>So it fitted. Was it any use?</p>
 
-  <h2 id="second-reader">Could another AI help me check the work?</h2>
-  <p>On Christmas Eve I found myself wondering what was missing from a document I read every morning. It’s a <a href="mission.html">briefing on new research</a> prepared by an AI on another Mac. I’d been checking whether it had covered the sources I’d asked it to read. But how would I know if it had left out something worth trying?</p>
-  <p>I asked for a separate search of the previous day’s releases. It turned up Neutrino-2, a new AI small enough to run on my laptop. It hadn’t appeared in the brief.</p>
-  <p>Before I trusted Neutrino to check Qwen’s work, I gave it a harbour survey of its own. This time I included the rule. Neutrino found it and gave me the right answer: <strong>85 days</strong> for harbour surveys in Cedar Bay.</p>
-  <p>I could have marked that as a pass. Then I looked up the decision Neutrino cited to show why that rule applied to the survey.</p>
-  <p><strong>It belonged to a different project.</strong> Someone following that reference would have found instructions to keep the files for 70 days.</p>
-  <p>That changed what I’d ask the AI to bring me. I’d want the rule, and alongside it the passage that says the rule covers my project. I’d read those two passages before I pressed delete.</p>
-  <p class="next">I still wanted to know whether Neutrino could spot a mistake in someone else’s work. <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/README.md">So I gave it Qwen’s advice on a contract →</a></p>
+  <p class="limit">The limit: ability</p>
+  <h2 id="work">Can it do real work?</h2>
+  <p>Working without an internet connection, it added budgets, charts and undo to an expense app <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-12/README.md">in 15 minutes</a>. A separate check then found four bugs in the result.</p>
+  <p>Next I gave it a web app I use every day. All 147 of the app’s tests were passing. Qwen wrote a test that showed the Build button sending the same instruction as Republish, then <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-13/README.md#ai-signal">fixed it by changing one line</a>.</p>
+  <figure>
+   <div class="panel wire">
+    <b>Before</b><code>Build → POST /api/refresh<mark>?republish=1</mark></code>
+    <b>After</b><code>Build → POST /api/refresh</code>
+   </div>
+   <figcaption>What one click on Build asked the server to do. I replayed it in a browser against a simulated service, so nothing went live.</figcaption>
+  </figure>
+  <p>I could check both jobs by running the code. What about an answer I couldn’t run?</p>
+
+  <p class="limit">The limit: trust</p>
+  <h2 id="results">Can I believe it?</h2>
+  <p>I made up two archives and asked Qwen how long I had to keep some of the records. These are two of its answers. Which one would you act on?</p>
+  <figure>
+   <div class="pair">
+    <div class="answer" data-as="bad"><strong>97 days</strong><dl><dt>Decision</dt><dd>D357800</dd><dt>Rule</dt><dd>D155877</dd></dl><div class="truth"><b>Wrong.</b> That rule is for ferry licences.</div></div>
+    <div class="answer" data-as="good"><strong>85 days</strong><dl><dt>Decision</dt><dd>D129583</dd><dt>Rule</dt><dd>D737485</dd></dl><div class="truth"><b>Right.</b> That rule is for harbour surveys, which is what I asked about.</div></div>
+   </div>
+   <button id="check" type="button" hidden>Check the sources</button>
+  </figure>
+  <p>I’d removed one document from the first archive: the rule that would settle the question. The right reply was that something was missing. On one attempt Qwen gave me a deadline anyway, <a href="how-it-works.html#failure">backed by a rule for something else</a>.</p>
+  <p>I can click a button and see what it does. A wrong deadline looks exactly like a right one.</p>
+
+  <p class="limit">The limit: my attention</p>
+  <h2 id="second-reader">Where it’s going</h2>
+  <p>When I started, the limit was memory. Now it’s how much I can check.</p>
+  <p>So the lab has grown. An AI agent on a second Mac <a href="mission.html">scans new research every morning</a>. I choose what’s worth testing, and every newcomer has to earn its place on the same 24 GB. The latest used about a third less memory, but <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/README.md">it approved a sum that was wrong</a>. I kept Qwen.</p>
  </article>
  <section class="more" id="benchmark">
   <h2>Inside the 24 GB Lab</h2>
@@ -143,5 +207,48 @@ footer nav a:hover{color:#0a5348}
  </footer>
 </div>
 </main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// Sources: hidden until the reader has had a chance to choose.
+const cards=[...document.querySelectorAll('.answer')],check=$('check');
+const reveal=on=>{cards.forEach(c=>{c.querySelector('.truth').hidden=!on;c.classList.toggle(c.dataset.as,on)});check.textContent=on?'Hide the sources':'Check the sources';check.setAttribute('aria-expanded',on)};
+check.hidden=false;reveal(false);check.onclick=()=>reveal(check.getAttribute('aria-expanded')!=='true');
+
+// 40 layers x 256 experts. 7,406 slots (11 December log). Eight per layer per token (model card).
+const canvas=$('experts'),ctx=canvas.getContext('2d'),words=[...$('words').children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=24;const random=()=>{seed=seed*1664525+1013904223>>>0;return seed/4294967296};
+const order=Array.from({length:10240},(_,i)=>i);
+for(let i=order.length-1;i;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const held=new Uint8Array(10240);order.slice(0,7406).forEach(i=>held[i]=1);
+let active=new Set,timer;
+function draw(){
+ const width=canvas.clientWidth,cols=width<620?5:10,rows=40/cols,step=width/(cols*17-1),ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=width*ratio;canvas.height=(rows*17-1)*step*ratio;canvas.style.height=(rows*17-1)*step+'px';ctx.scale(ratio,ratio);
+ for(let i=0;i<10240;i++){
+  const layer=i>>8,k=i&255,x=((layer%cols)*17+(k&15)+.5)*step,y=(Math.floor(layer/cols)*17+(k>>4)+.5)*step,on=active.has(i);
+  ctx.fillStyle=on?(held[i]?'#fff':'#ffb454'):held[i]?'#21a88f':'#27496b';
+  ctx.beginPath();ctx.arc(x,y,step*(on?.56:.33),0,7);ctx.fill();
+ }
+}
+function pick(){
+ active=new Set;
+ for(let layer=0;layer<40;layer++)for(let n=0;n<8;){
+  const want=random()<.973?1:0,i=layer*256+Math.floor(random()*256);
+  let j=i;while(held[j]!==want||active.has(j))j=layer*256+(j+1)%256;
+  active.add(j);n++;
+ }
+}
+function play(){
+ clearInterval(timer);let n=0;
+ if(still){words.forEach(w=>w.classList.add('on'));pick();draw();return}
+ words.forEach(w=>w.classList.remove('on'));
+ const tick=()=>{if(n===words.length){clearInterval(timer);return}words[n++].classList.add('on');pick();draw()};
+ tick();timer=setInterval(tick,580);
+}
+draw();$('play').onclick=play;addEventListener('resize',draw);
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();play()}},{threshold:.45}).observe(canvas);
+})();
+</script>
 </body>
 </html>

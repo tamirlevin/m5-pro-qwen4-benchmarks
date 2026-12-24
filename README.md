@@ -1,4 +1,4 @@
-[![The 24 GB Lab — Can I trust the AI on my laptop? A field test on a 24 GB Mac.](docs/24gb-lab.png)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/)
+[![The 24 GB Lab — A 56 GB AI on a 24 GB laptop. Getting it to run was the first problem.](docs/24gb-lab.png)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/)
 
 # The 24 GB Lab · Local AI on Apple silicon
 
