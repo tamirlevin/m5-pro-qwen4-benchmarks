@@ -1,51 +1,49 @@
-# Would a second model catch my mistakes?
+# Two AIs told me how to negotiate a contract. Both overlooked the same problem.
 
-*The 24 GB Lab · 24 December 2026 · Qwen4 and Neutrino-2 on one M5 Pro*
+*The 24 GB Lab · 24 December 2026*
 
-I almost spent the morning answering the wrong question.
+Suppose you’re about to recommend a supplier to your boss. You’ve compared the offers, checked the budget and picked the cheaper one. Then the supplier calls. They can’t start on time. And Finance has just told you to expect more work than you budgeted for.
 
-An agent scheduled on my M1 puts together a [daily research brief](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html). I was checking whether it had looked at the sources I’d asked it to cover. Then I stepped back. Even if it had followed every instruction, **what had happened in the last 24 hours that might change how I work?**
+You need to rewrite the recommendation. Who would you ask to check it before you sent it?
 
-I asked for a separate search. It turned up [Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2/tree/e87d1b65e4c7826f1b94d3e6a7d904edee421da0), a reasoning model with a 4.84 GB Mac download. It hadn’t appeared in the brief. I can’t tell whether the agent had seen it and passed it over. I could decide whether it deserved a test.
+I made up that problem for Qwen, the AI I use on my Mac. I wanted to know whether a second AI would spot mistakes that Qwen might overlook in its own work.
 
-## Could I use Neutrino as a second reader?
+I’d found a candidate almost by accident. I was checking whether the AI that prepares my [morning research brief](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) had covered every source on my list. It occurred to me that I could tick off every item and still have no idea what I’d missed.
 
-I already had a reason to want one. Qwen had once answered a question about harbour surveys using a [rule for ferry licences](../2026-12-15/#evidence-diagnostic). I’d spotted the mismatch. What would catch the next one if I didn’t?
+I asked for a fresh search. It turned up [Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2/tree/e87d1b65e4c7826f1b94d3e6a7d904edee421da0), a model I could run on the same laptop. It hadn’t appeared in the briefing. I still don’t know whether the agent had considered it.
 
-Neutrino looked practical. Running the models separately, I measured a peak server footprint of **6.74 GiB for Neutrino and 10.92 GiB for Qwen**. Neutrino also finished five short decision notes in about 102 seconds to Qwen’s 258. I put some of that time back into review.
+## Why the cheaper offer fell through
 
-I gave both models the same four Qwen drafts without naming the author. One concerned two offers for a fictional service. After a change in volume, Qwen correctly calculated both prices:
+In the original brief, a service had **$122,000** to handle 12,000 cases in its first year. It had to start by 30 June. The two suppliers, East and West, could both do the job on time and within budget. On the signed offers, Qwen recommended East. It would save $8,600.
 
-| Offer | First-year cost |
-|---|---:|
-| East | $122,240 |
-| West | $122,800 |
+Then I gave Qwen the bad news. East could only start on 3 July. The service now had to handle 13,200 cases. The budget hadn’t changed.
 
-Qwen’s next sentence was “West is $400 dearer.”
+Qwen advised signing neither offer. It showed its working. East would cost **$122,240** and West **$122,800**. Both totals were right.
 
-Neutrino’s review began **“ACCEPT — with one wording correction.”** It repeated the $400 figure. A fresh Qwen conversation caught the error: **$560**.
+The next sentence read: “West is $400 dearer.”
 
-Both offers still exceeded the $122,000 cap. The recommendation to sign neither survived. If I’d checked only the recommendation, I’d have let the wrong number through.
+I asked Neutrino to review four of Qwen’s drafts, including this one. I opened a fresh conversation with Qwen and asked it to review the same drafts. I didn’t tell either model who had written them.
 
-## What if I’d only checked the number?
+Neutrino opened its review with “ACCEPT — with one wording correction.” It repeated the $400 figure. Qwen spotted the error. The difference was **$560**.
 
-In a separate test I asked how long to keep records for Kestrel-756, one project in a fictional archive of 2,630 records. Neutrino answered **85 days**. Correct. It even supplied the right schedule.
+Even with the arithmetic corrected, I still couldn’t sign either contract. So I looked at the advice at the bottom of the note.
 
-Then I followed its reference to the decision that made that schedule apply.
+## What if the supplier said yes?
 
-| Record | What it actually covered |
-|---|---|
-| `D129863` · Neutrino’s citation | Kestrel-1403, a different project with a 70-day rule |
-| `D129583` · governing decision | Kestrel-756, directing me to the Cedar Bay schedule for harbour surveys (`D737485`, 85 days) |
+West could still start on time. Qwen suggested asking for permission to exceed the budget **or** getting West to hold its price. Both reviewers repeated those alternatives.
 
-Both IDs existed. A check that simply opened the link would have passed. I needed to read the project name and follow the decision to the schedule.
+Imagine I rang West, got a promise to hold the price and went straight back to my boss with the good news.
 
-## What I kept
+We’d still be **$800 over budget**.
 
-I kept Qwen4. Neutrino was easier on memory and sometimes the better reader. In one audit it explained exactly how a draft inflated a cash return. Qwen incorrectly accused the author of leaving out a setup cost. On a fresh audit, Neutrino invented an invoice amount. I wouldn’t rely on either model to clear financial advice on its own.
+Qwen had worked out that shortfall correctly. So had both reviewers. Yet none of them pointed out that without a bigger budget I’d need to ask West for a price **cut**.
 
-The most useful change was deciding **where to spend my judgement**. When a brief seems complete, I can ask what would change my decision and search again. When two reviewers agree on a figure, I can redo the calculation. When a citation looks convincing, I can check who the rule actually covers.
+## What I’d ask a reviewer to do now
 
-The next time a model promises to save me time, I want to know how much of that saving survives those checks.
+I’d give the reviewer the original offers and ask it to work out what terms would make a deal possible **before** showing it the draft. Then I’d compare the two accounts. Whether that helps is a question for a future test.
 
-[Inspect the tests, mistakes and measurements](method.md) · [Trace the ideas in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) · [Back to the Lab](../../README.md)
+For now I’ve kept Qwen. [Neutrino used less memory and did better on one financial review](method.md), but I couldn’t count on it to catch a mistake. Before passing on either model’s advice I’d still want to imagine the person on the other end of the phone saying yes.
+
+Would that solve the problem?
+
+[How I checked the figures, the drafts and the code](method.md) · [What happened when I asked both models to research a filing deadline](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/) · [Back to the Lab](../../README.md)
