@@ -1,5 +1,7 @@
 [![The 24 GB Lab — A 56 GB AI on a 24 GB laptop. Getting it to run was the first problem.](docs/24gb-lab.png)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/)
 
+**[Read the full story →](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/)**
+
 # The 24 GB Lab · Local AI on Apple silicon
 
 I wanted to ask an AI about private documents without sending them off my laptop. My Mac has an M5 Pro chip and 24 GB of memory. Qwen4, the AI I chose, takes up 56.5 GB. Could it run at all?
