@@ -117,7 +117,7 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
 </main>
 <script type="application/json" id="map">
 {
- "date":"2026-12-19",
+ "date":"2026-12-24",
  "nodes":[
   ["clinical","A provisional diagnosis becomes a fact","Knowledge","External","A clinical case describes how a suspected diagnosis can travel without its uncertainty, supporting evidence or conditions for reassessment.","One illustrative case does not measure frequency or show that AI summaries behave the same way.","What must travel with the label when responsibility changes hands?","https://doi.org/10.1515/dx-2026-0105"],
   ["qualifier","Can a summary keep the number but lose the caveat?","Knowledge","Conjecture","A handoff might turn an estimate into a commitment if approval status is separated from the figure. Keeping the two together may help.","A plausible failure mode, not a demonstrated Qwen defect. Ambiguous instructions or calculation errors can also explain a wrong answer.","Does placing approval beside a figure help the next reader reject a newer unsigned estimate?",""],
@@ -134,11 +134,19 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
   ["cache","Qwen4 · prefix reuse","Inference","Observed","A follow-up reused 98,176 prompt tokens. The server logged 0.4 seconds to first token after a cold request at 48.2 seconds.","This was a closely matching prefix. Reuse says nothing about whether a fact in the prompt still applies.","What information should remain stable, and which changes must invalidate it?","@results/2026-12-11/splash_server_1_gsq_iq3_xxs_bf16.log#L73-L77"],
   ["search","BM25 · a second search","Knowledge","Observed","In the public HotpotQA exercise a second SQLite search raised both-title retrieval in four slots from 60.1% to 67.1%.","That still missed evidence in about one third of questions. Finding titles is not answering a question.","What clue from the first result should trigger a second lookup?","@EXPERIMENTS.md#public-retrieval-check--hotpotqa--december-13"],
   ["scope","The wrong schedule","Knowledge","Observed","A response matched a region but used a ferry-licence schedule for a harbour survey. The governing schedule was missing and the answer should have been withheld.","Retrieval relevance is not authority. The same region does not imply the same service.","What has to match before a source can govern a decision?","@results/2026-12-15/README.md#L49"],
-  ["math","Right sources, wrong arithmetic","Workflow","Observed","All eight update answers cited the replacement decision and schedule. Three still returned a duration four days too short.","A correct citation cannot establish that the calculation or interpretation is correct.","Which intermediate steps could an independent check reconstruct?","@results/2026-12-15/README.md#L51"],
+  ["math","Right sources, disputed duration","Workflow","Observed","All eight update answers cited the replacement decision and schedule. Three returned a duration four days below the key.","The rule left room for doubt about when retention began. The answers alone cannot settle whether the cause was arithmetic or interpretation.","Which intermediate steps could an independent check reconstruct?","@results/2026-12-15/README.md#L51"],
+  ["brief","What did the morning brief leave out?","Workflow","Observed","While checking whether the M1 research agent had followed its instructions, I asked what had changed in the last day that could improve my work. A separate search found Neutrino-2, absent from the report.","A short report cannot reveal every lead the agent considered or why it left one out.","What decision might change if I looked beyond the shortlist?","https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results/2026-12-24"],
+  ["neutrino","Room for a second reader","Inference","Observed","The compact Neutrino-2 build peaked at 6.74 GiB of sampled server footprint against 10.92 GiB for Qwen4. I tried both on the same Mac.","The servers ran separately. This does not establish that they can run together or that a smaller model makes a better reviewer.","What would a second reader have to catch to earn a place?","https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/method.md"],
+  ["review","Two models agreed on the wrong amount","Workflow","Observed","Qwen calculated two prices correctly and put the gap at $400. Neutrino accepted it. A fresh Qwen review gave the correct $560.","One error in a fictional procurement exercise. Both reviewers also left a questionable timetable unchallenged.","What check could settle the question without asking for another opinion?","https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results/2026-12-24"],
   ["qa","A finished deliverable","Workflow","Observed","Our OpenCode review skill separates source accuracy, editability, rendering and rechecking corrected output.","A written review procedure is not evidence that an agent invoked it or that a client would accept the work.","Which claim could still fail after the file opens and looks correct?","@.opencode/skills/deliverable-qa/SKILL.md"],
   ["anchor","When context becomes a constraint","Workflow","Observed","An assembler anecdote was mistaken for a requirement to build around 8086 limits. The real interest was unconventional use of hardware.","One conversation illustrates a failure mode; it does not establish its prevalence or cause.","Which assumption came from the brief, and which did we supply ourselves?",""]
  ],
  "edges":[
+  ["brief","neutrino","A second search surfaced a compressed model. Its small files made it worth measuring how much memory it used while working."],
+  ["neutrino","review","I tried Neutrino as a second reader. It accepted a $400 difference that a fresh Qwen review corrected to $560."],
+  ["review","compile","Subtract the two totals directly. Deciding whether the timetable is credible takes another kind of judgement."],
+  ["neutrino","scope","Neutrino found the right duration but cited another project’s record. Qwen once applied a rule for another service. In both cases, check exactly what the source covers."],
+  ["brief","attention","When checking the agent’s process stops telling us what to do next, a fresh search may be worth more than another audit."],
   ["clinical","qualifier","A diagnosis can lose the word suspected. Could a forecast lose subject to approval? That is an analogy to check, not a result about AI."],
   ["qualifier","checkpoint","The approved value survived one short handoff. That does not isolate whether a detached qualification is as safe as one beside the value."],
   ["qualifier","invalidate","Advice may become stale because the world changed, or look valid because the handoff dropped a condition. The first needs new evidence; the second needs the original source."],
@@ -282,7 +290,8 @@ $('launch').onclick=()=>{
 // Same graph, two orderings. Hold node positions fixed while the selection changes.
 const labels={clinical:'Clinical case',qualifier:'Lost caveat?',checkpoint:'Qwen handoff',forecast:'Memory forecast',compile:'Compile judgement',invalidate:'Expiry of advice',attention:'Next minute',
  splash:'Splash',tree:'TensorFold',logic:'LOP3-NET',asm:'llm.asm',batch:'MacFlash',cache:'Prefix reuse',
- search:'Second search',scope:'Wrong schedule',math:'Arithmetic',qa:'Deliverable QA',anchor:'Anchoring'};
+ search:'Second search',scope:'Wrong schedule',math:'Duration',qa:'Deliverable QA',anchor:'Anchoring',
+ brief:'Morning brief',neutrino:'Neutrino-2',review:'Second reader'};
 const palette={Hardware:'#265993',Inference:'#00695d',Knowledge:'#994701',Workflow:'#79468b',
  Observed:'#00695d',Conjecture:'#994701',External:'#265993'};
 let tracing=false,routeIndex=0;
@@ -331,7 +340,7 @@ function drawGraph(n,path,paths){
    <title>${esc(m.title)} · ${m.kind} · ${m.domain}</title>
    <circle r="16" class="halo" fill="white" stroke-width="2" stroke="${selected?color:'transparent'}"/>
    <circle r="${active.has(m)?11:7}" fill="${color}"/>
-   <text x="${side*21}" y="${side?Math.sin(a)*10+5:-24}" text-anchor="${anchor}" font-size="15" font-weight="${active.has(m)?730:500}" fill="${active.has(m)?'#162e36':'#50676b'}">${esc(labels[m.id]||m.title)}</text></g>`;
+   <text x="${side*21}" y="${side?Math.sin(a)*10+5+(Math.sin(a)>.98?7:0):-24}" text-anchor="${anchor}" font-size="15" font-weight="${active.has(m)?730:500}" fill="${active.has(m)?'#162e36':'#50676b'}">${esc(labels[m.id]||m.title)}</text></g>`;
  }).join('');
  $('canvas').innerHTML=`<svg viewBox="0 0 730 490" aria-label="Ideas grouped by ${key}"><circle cx="365" cy="245" r="194" fill="none" stroke="#c3d0cb" stroke-dasharray="3 5"/>${lines}${vertices}</svg>`;
  const legend=groups.map(g=>`<span><i style="background:${palette[g]}"></i>${g}</span>`).join('');

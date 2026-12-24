@@ -6,6 +6,11 @@
 
 This is a selection for one laptop and one workload, based on a single pass per candidate. The repository captures the experiment before deployment. It does not install a background service.
 
+## Two comparisons on the same Mac
+
+- **[Which Qwen4 build should I run?](#four-quant-benchmark--december-11)** Four quantisations, one runtime and the same three prompt lengths. This is the original speed and coding benchmark.
+- **[Would a second model improve my decisions?](results/2026-12-24/)** Qwen4 on Splash and Neutrino-2 on Fermion reviewed the same drafts. The later trial also measured peak process footprint and checked source references. Different runtimes, tokenisers, memory settings and assignments make this a separate comparison. [Methods and measurements](results/2026-12-24/method.md)
+
 ## Four-quant benchmark · December 11
 
 December 11, 2026. Apple M5 Pro, 16 GPU cores, 24 GiB physical unified memory, macOS 27.2.1, Splash 1.8.0. All four entries are quantizations of the same Qwen4-35B-A3B model, run **one at a time** with the same Inco DFlash2 draft. Settings: text only, INT8 KV, 128K **served** context, one request lane, `--strict-thinking`, automatic expert/PLE memory, automatic session-scoped SSD cache. Persistent caching **across server restarts was off**. The warm request reused the prefix within one running server.

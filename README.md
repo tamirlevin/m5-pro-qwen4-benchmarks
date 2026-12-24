@@ -18,15 +18,25 @@ I could check the fix myself. With a simulated service behind the app, Chrome sh
 
 In a fictional records archive, the schedule I needed was missing. Qwen still gave a precise answer: **97 days**. Its source covered the right region but the wrong service. The useful answer would have been to tell me what was missing.
 
-Even a correct citation can leave a question open. In eight answers about updated rules, two Qwen builds cited the right documents every time. Three answers came in four days below the key. The wording left room for doubt about when retention began. [Read the evidence →](results/2026-12-15/#evidence-diagnostic)
+I could replay the clicks in a browser. Here I had to open the rule and check who it covered. [Follow the evidence →](results/2026-12-15/#evidence-diagnostic)
 
-**My rule now: decide how to check the answer before relying on it.** For a bug, replay the clicks. For a deadline, find the rule that covers this exact case and establish when the clock starts.
+## Who checks the second opinion?
+
+I was checking whether the research agent on my M1 had followed its brief when I stopped to ask: **What happened in the last 24 hours that could change how I work?** A separate search turned up Neutrino-2. It hadn’t appeared in the morning report.
+
+Neutrino’s peak server footprint was about 38% smaller than Qwen’s on the same Mac. I tried it as a second reader. It agreed with a mistake in Qwen’s advice that a fresh Qwen review caught.
+
+Then I tried another archive question. This time Neutrino got the answer exactly right: **85 days**. The document it cited was real. It belonged to a different project.
+
+I kept Qwen. I also changed the question I ask when two models agree: *What could I check without asking either of them?*
+
+**[Read the Qwen4 and Neutrino-2 comparison →](results/2026-12-24/README.md)** · [Trace the decision in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind)
 
 ## How 56.5 GB runs on a 24 GB Mac
 
 The two Qwen4-35B-A3B files I use are a 15.54 GB model backbone and a 40.96 GB lookup table. Splash reads the table from SSD as needed. In my run it kept a **595 MiB cache** for those lookups. The separate DFlash2 draft adds 0.79 GB on disk.
 
-I tried four builds on the same M5 Pro. The fastest after 98,211 input tokens failed the frame decoder test. **ISTA IQ3_XXS** passed both coding tests and generated **136.2 tokens/s** at that depth. That was one run per build. I use it with OpenCode and Splash 1.8.0, text only, with a 128K context and one request at a time.
+I originally chose Qwen’s **ISTA IQ3_XXS** build after trying four versions on the same M5 Pro. The fastest after 98,211 input tokens failed the frame decoder test. ISTA passed both coding tests and generated **136.2 tokens/s** at that depth. That was one run per build. I use it with OpenCode and Splash 1.8.0, text only, with a 128K context and one request at a time.
 
 [![Open the interactive workstation guide. Seven layers connect OpenCode, tools, project knowledge, Splash, Qwen4, memory and the M5 Pro.](docs/workstation-preview.webp)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)
 

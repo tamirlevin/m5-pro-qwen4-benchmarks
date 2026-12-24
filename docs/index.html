@@ -19,7 +19,7 @@
 :root{--ink:#0b2032;--muted:#435d68;--teal:#006c5a;--line:#c8d9dc;--mint:#65f6ca;--night:#061423;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f9f8}
 body,h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:focus-visible{outline:3px solid #ed9030;outline-offset:5px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ed9030;outline-offset:5px}
 .width{width:min(88%,1240px);margin:auto}
 .night{background:radial-gradient(ellipse at 77% 51%,#113f50,transparent 49%),var(--night);color:#f7fcff;position:relative;isolation:isolate;overflow:hidden}
 .night:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#75c9da59 1px,transparent 1.1px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent 36%,black)}
@@ -62,6 +62,16 @@ figcaption{border-top:1px solid var(--line);padding-top:12px}
 .examples h2{font-size:clamp(25px,2.2vw,36px);letter-spacing:-.045em;line-height:1.13;margin:12px 0}
 .lesson{padding:28px 32px;background:#e2f4ee;border-left:4px solid #078c76}
 .lesson p{max-width:74ch;margin:0 0 12px;font-size:19px;color:var(--ink)}
+.story{border-bottom:1px solid var(--line);grid-template-columns:50% 44%;column-gap:6%}
+.story h2{max-width:20ch}
+.story .read{justify-self:start}
+.story .review{grid-column:2;grid-row:1/3}
+.review{background:var(--night);color:white;border-radius:12px;padding:clamp(22px,3.1vw,48px);align-self:center}
+.review .caption{color:var(--mint)}
+.review blockquote{margin:18px 0 24px;font-size:clamp(21px,1.95vw,29px);letter-spacing:-.02em;line-height:1.35;font-variant-numeric:tabular-nums}
+.review summary{padding-top:18px;border-top:1px solid #385365;cursor:pointer;color:var(--mint);font-weight:600}
+.review summary:hover{text-decoration:underline}
+.review details p{color:#deeeee;margin:14px 0 0}
 .credit{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .credit img{display:block}
 footer{border-top:1px solid var(--line);gap:20px;padding:30px 0 45px;flex-wrap:wrap}
@@ -71,6 +81,7 @@ footer nav a:hover{color:#0a5348}
 @media(max-width:970px){
  .width{width:90%}.hero{min-height:460px}.hero img{width:53%}.actions{gap:16px;font-size:15px}
  .result{grid-template-columns:1fr;gap:27px}.chart{max-width:690px;width:100%}
+ .story .review{grid-column:auto;grid-row:auto}.story>div:first-child p:last-child{margin:0}
 }
 @media(max-width:760px){
  header{height:66px}.brand{font-size:20px}header nav a:not(:last-child){display:none}
@@ -103,7 +114,7 @@ footer nav a:hover{color:#0a5348}
     <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M1 11 20 1l19 10-19 10z"/><path d="m1 20 5-2.6 14 7.4 14-7.4 5 2.6-19 10z" opacity=".77"/><path d="m1 29 5-2.6 14 7.4 14-7.4 5 2.6-19 10z" opacity=".48"/></svg>
     The 24 GB Lab
    </div>
-   <nav aria-label="Explore"><a href="#benchmark">Benchmark</a><a href="how-it-works.html">Workstation</a><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks">GitHub ↗</a></nav>
+   <nav aria-label="Explore"><a href="#second-reader">Model comparison</a><a href="#benchmark">Benchmark</a><a href="how-it-works.html">Workstation</a><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks">GitHub ↗</a></nav>
   </header>
   <div class="hero">
    <div>
@@ -136,13 +147,32 @@ footer nav a:hover{color:#0a5348}
   </article>
  </section>
  <aside class="lesson">
-  <p><strong>What I look for now is a way to check the answer.</strong> I can replay a click. For a deadline, I need to see the rule and verify that it covers the right case. That’s how I judge what a new model buys me on the same 24 GB Mac.</p>
+   <p><strong>How would I check the answer?</strong> I can replay a click. For a deadline, I need to read the rule and check that it covers the right case. But what if I miss something too?</p>
   <a class="read" href="how-it-works.html#evidence">Try the evidence challenge →</a>
  </aside>
- <section class="result" id="benchmark">
+  <section class="result story" id="second-reader">
+   <div>
+    <div class="caption">Qwen4 and Neutrino-2</div>
+    <h2>Who checks the second opinion?</h2>
+    <p>I was checking whether the <a href="mission.html">research agent on my M1</a> had followed its brief. Then I asked a different question: what had happened in the last day that could change how I work?</p>
+    <p>A separate search turned up Neutrino-2. It hadn’t appeared in the morning report. On my 24 GB Mac its server used about 38% less memory at peak than Qwen’s. Could I use it to check Qwen’s advice?</p>
+    <p>I gave both models the same four Qwen drafts to review. Here’s a line from a fictional purchasing decision. Would you let it through?</p>
+   </div>
+   <div class="review">
+    <div class="caption">Check the draft · Two offers</div>
+    <blockquote>East costs $122,240.<br>West costs $122,800.<br>“West is $400 dearer.”</blockquote>
+    <details>
+     <summary>What did the reviewers say?</summary>
+     <p>Neutrino accepted the $400 difference. A fresh Qwen review caught the error. <strong>The gap was $560.</strong></p>
+     <p>Both offers still exceeded the $122,000 cap. I kept Qwen, and I’d check the figures directly before handing that advice to anyone else.</p>
+    </details>
+   </div>
+   <a class="read" href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/README.md">Read the full comparison ↗</a>
+  </section>
+  <section class="result" id="benchmark">
   <div>
-   <div class="caption">Inside the workstation</div>
-   <h2>Why I kept the runner&#8209;up</h2>
+   <div class="caption">The original benchmark</div>
+   <h2>How I chose my Qwen build</h2>
    <p>The fastest of four Qwen4 builds failed a coding test. <strong>IQ3_XXS</strong> passed both and still generated 136.2 tokens per second after reading 98,211 tokens.</p>
    <p>How does it fit? Of the 56.5 GB on disk, 40.96 GB is a lookup table. Splash reads entries from SSD as needed. My run used a 595 MiB cache for those lookups.</p>
    <a class="read" href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md">Measurements and setup commands ↗</a>

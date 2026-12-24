@@ -2,7 +2,9 @@
 
 [Workstation overview](README.md) · [Interactive guide](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html) · [Current research priorities](EXPERIMENTS.md#current-queue)
 
-The first question was which build to run. Once it worked, the tests shifted to what the agent could accomplish and how to detect a plausible but wrong result. The reports below use different workloads and memory settings. Compare candidates within a report.
+I started by choosing a build that would run on the Mac. Once it could fix a bug, I wanted to know when to trust its advice. That led to a test of the reviewer itself: [would a second model spot a mistake in the first model’s work?](results/2026-12-24/)
+
+The dated reports below use different workloads and memory settings. Compare candidates within a report.
 
 | December 2026 | Question | What changed |
 |---|---|---|
@@ -16,6 +18,7 @@ The first question was which build to run. Once it worked, the tests shifted to 
 | 16 | [Did the setup survive relocation?](results/2026-12-16/) | Both servers ran under the 12G cap. One caption response added unsupported text, so the strict result remained 14/15. |
 | 17 | [Could a reader inspect the whole system?](results/2026-12-17/guide-qa.md) | The [seven-layer guide](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html) connects hardware decisions to recorded replies and evidence failures. |
 | 18 | [What connects these ideas?](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#forecast?graph=domain) | Interlinks became a separate, portable way to explore possible connections. Graph paths represent interpretations, not experimental results. |
+| 24 | [Would Neutrino-2 make a useful second reader?](results/2026-12-24/) | Questioning the morning brief led to an independent search. Neutrino used less memory but repeated a wrong figure that a fresh Qwen review caught. Keep Qwen and check the calculation directly. [Trial records](results/2026-12-24/method.md) |
 
 ## What changed on December 13
 
