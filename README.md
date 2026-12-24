@@ -35,7 +35,7 @@ The [interactive workstation guide](https://tamirlevin.github.io/m5-pro-qwen4-be
 
 ## How I choose what to test next
 
-Each morning [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) brings me a shortlist of ideas from public research. The Neutrino comparison began when I questioned what that list might be leaving out. [Trace that decision in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) or [browse the earlier experiments](HISTORY.md).
+Each morning [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) brings me a shortlist of ideas from public research. My test of a second AI, Neutrino-2, began when I questioned what that list might be leaving out. [Trace that decision in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) or [browse the earlier experiments](HISTORY.md).
 
 ## Free to use and adapt
 
