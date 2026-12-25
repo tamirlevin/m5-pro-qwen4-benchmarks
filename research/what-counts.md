@@ -1,4 +1,4 @@
-# When does the faster model finish first?
+# When does the faster writer finish first?
 
 25 December 2026 · [The 24 GB Lab](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/) · [Research index](README.md)
 

@@ -39,6 +39,8 @@ There’s [a second experiment inside the first](https://tamirlevin.github.io/m5
 
 [![Who watches the watchers? The M1 explores across disciplines every four hours and prepares a daily briefing. The M5 Pro checks the evidence. I decide what to test.](docs/two-macs.svg)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html)
 
+[Research Wire](https://github.com/tamirlevin/research-wire) is now the Lab’s second open-source project. Try a fictional morning on one computer, without an account. Follow a result from the first claim to a correction and a second opinion. Then [see which mistake got through in a separate test](https://github.com/tamirlevin/research-wire/blob/main/EVALUATION.md).
+
 [Explore what the M1 reads](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources) · [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) · [Trace decisions in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) · [Earlier experiments](HISTORY.md)
 
 ## Free to use and adapt

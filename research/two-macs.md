@@ -33,3 +33,7 @@ This is what *human in the loop* means here. I can challenge either conclusion, 
 The private mailbox lets the M1 keep working while the M5 is closed. Tailscale gives me a separate, direct connection from the M5 to manage the M1. That opens up the next question: which routine parts of my work could I hand over with a clear way to check the result?
 
 I’ll judge that experiment by the quality of the finished work, the important errors that get through and the time I spend checking and repairing it. If I have to repeat the work to trust it, I’ve gained very little.
+
+## Try it on one computer
+
+[Research Wire](https://github.com/tamirlevin/research-wire) is the Lab’s second open-source project. Its offline example takes you from a first lead to a correction and a second opinion. Then [see how a misleading headline passed validation](https://github.com/tamirlevin/research-wire/blob/main/EVALUATION.md). The portable edition uses a private file for the handoff. You can supply your own mission and researcher when you’re ready to use it with real sources.

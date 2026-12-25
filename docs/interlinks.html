@@ -294,7 +294,7 @@ $('launch').onclick=()=>{
 const labels={clinical:'Clinical case',qualifier:'Lost caveat?',checkpoint:'Qwen handoff',forecast:'Memory forecast',compile:'Compile judgement',invalidate:'Expiry of advice',attention:'Next minute',
  splash:'Splash',tree:'TensorFold',logic:'LOP3-NET',asm:'llm.asm',batch:'MacFlash',cache:'Prefix reuse',
  search:'Second search',scope:'Wrong schedule',math:'Duration',qa:'Deliverable QA',anchor:'Anchoring',
- brief:'Morning brief',neutrino:'Neutrino-2',review:'Second reader'};
+ brief:'Morning brief',neutrino:'Neutrino-2',review:'Second reader',elapsed:'Reading time'};
 const palette={Hardware:'#265993',Inference:'#00695d',Knowledge:'#994701',Workflow:'#79468b',
  Observed:'#00695d',Conjecture:'#994701',External:'#265993'};
 let tracing=false,routeIndex=0;
@@ -383,7 +383,7 @@ function render(){
  const source=m=>m.url?`<a target="_blank" rel="noopener" href="${esc(m.url)}">Open source ↗</a>`:'';
  let html;
  if(path){
-  html=`<article><span class="tag">Connection · ${path.length-1} steps</span><h1>${esc(n.title)} → ${esc(dest.title)}</h1>
+  html=`<article><span class="tag">Connection · ${path.length-1} ${path.length===2?'step':'steps'}</span><h1>${esc(n.title)} → ${esc(dest.title)}</h1>
   <div class="row">${paths.map((p,i)=>`<button data-route="${i}" class="${i===chosen?'chosen':''}">${i===0?'Shortest':'Alternative '+i} · ${p.length-1}</button>`).join('')}<button data-id="${n.id}">Exit route</button><button id="prompt">Take this to a chat ↓</button></div>
   <p></p><div class="trail">${path.map((m,i)=>`${i?`<p>${esc(connections[i-1][2])}</p>`:''}<button data-id="${m.id}">${tag(m)}${esc(m.title)}</button>`).join('')}</div></article>
   <h2>Where the connection could break</h2>${path.map(m=>`<p><b>${esc(m.title)}.</b> ${esc(m.limit)} ${source(m)}</p>`).join('')}`;

@@ -1,6 +1,6 @@
 # Resume the local AI research
 
-**25 December · [When does the faster model finish first?](what-counts.md)** Put the reading time back into the comparison, follow two leaderboard revisions and account for memory on both sides of the processor boundary. [What does it cost to offer a skill?](../results/2026-12-17/skill-cost.md)
+**25 December · [When does the faster writer finish first?](what-counts.md)** Put the reading time back into the comparison, follow two leaderboard revisions and account for the memory shared by the CPU and GPU. [What does it cost to offer a skill?](../results/2026-12-17/skill-cost.md)
 
 **25 December · [Who watches the watchers?](two-macs.md)** The M1 explores public research across disciplines. The M5 Pro challenges the findings. I decide what to test. [Explore the two Macs and the researcher’s sources](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources).
 
