@@ -1,5 +1,15 @@
 # Does the harness matter as much as the model?
 
+## Did the agent use the skill?
+
+25 December · The [cost of listing a skill](../results/2026-12-17/skill-cost.md) is easy to estimate. Its value depends on a chain of decisions. Was the skill available? Did the agent choose it without prompting? Did the check run? Did the result change the work?
+
+I’d start inside OpenCode. Give the agent a fictional assignment with a late correction. Include a nearby change that has no authority to alter the result. Compare an ordinary request with one that explicitly asks for verification. Use fresh sessions, alternate the order and check the finished files against the same independent key.
+
+Count missed corrections, unnecessary changes and time spent checking or repairing each result. Keep failed attempts. A missing instruction, a poor choice and an ignored warning call for different fixes. The broader comparison below remains in reserve.
+
+## Earlier proposal
+
 13–14 December 2026 · Documentation review and local configuration inventory. **No DSH trial yet.** The initial comparison characterised OpenCode as static. That misses features of the installed OpenCode V2.5.1. The more useful distinction is between extending the client and replacing parts of the agent loop.
 
 **14 December update:** [OpenCode tests and practical workflow](../results/2026-12-14/README.md). The project now contains an original, explicitly tested QA skill. The owner prefers OpenCode; defer the five-way comparison until a repeatable quality problem warrants it.

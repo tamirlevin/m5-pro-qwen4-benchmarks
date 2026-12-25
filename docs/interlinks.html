@@ -117,8 +117,9 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
 </main>
 <script type="application/json" id="map">
 {
- "date":"2026-12-24",
+ "date":"2026-12-25",
  "nodes":[
+  ["elapsed","The faster writer finished second","Inference","External","On a 256 GiB M3 Ultra, nano-glimmer generated at 99.68 tokens/s against 55.45 for Splash. Including the 24,576-token input, median engine times were 53.02 and 51.63 seconds.","Different configurations. This was a 128-token reply with no grading of the finished work.","When would a reused prefix or a longer answer reverse the result?","@research/what-counts.md"],
   ["clinical","A provisional diagnosis becomes a fact","Knowledge","External","A clinical case describes how a suspected diagnosis can travel without its uncertainty, supporting evidence or conditions for reassessment.","One illustrative case does not measure frequency or show that AI summaries behave the same way.","What must travel with the label when responsibility changes hands?","https://doi.org/10.1515/dx-2026-0105"],
   ["qualifier","Can a summary keep the number but lose the caveat?","Knowledge","Conjecture","A handoff might turn an estimate into a commitment if approval status is separated from the figure. Keeping the two together may help.","A plausible failure mode, not a demonstrated Qwen defect. Ambiguous instructions or calculation errors can also explain a wrong answer.","Does placing approval beside a figure help the next reader reject a newer unsigned estimate?",""],
   ["checkpoint","What survived a Qwen handoff?","Workflow","Observed","After one forced OpenCode compaction, the original tool results were absent but local Qwen4 still returned the correct approved answer.","One short control. We did not vary where the approval conditions appeared or establish long-session reliability.","Would the model retain both the decision and its conditions when a newer unsigned figure appears?","https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/4d73254b4a94d628e8fb3c8f299341002ad2593e/results/2026-12-14/README.md#1-reasoning-and-retained-instructions"],
@@ -142,6 +143,8 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
   ["anchor","When context becomes a constraint","Workflow","Observed","An assembler anecdote was mistaken for a requirement to build around 8086 limits. The real interest was unconventional use of hardware.","One conversation illustrates a failure mode; it does not establish its prevalence or cause.","Which assumption came from the brief, and which did we supply ourselves?",""]
  ],
  "edges":[
+  ["elapsed","cache","Reading the input can dominate a short answer. Reusing a prefix changes that cost, so compare cold and follow-up requests separately."],
+  ["elapsed","attention","Engine time stops before the reader checks the result. A saving there can disappear during repair."],
   ["brief","neutrino","A second search surfaced a compressed model. Its small files made it worth measuring how much memory it used while working."],
   ["neutrino","review","I tried Neutrino as a second reader. It accepted a $400 difference that a fresh Qwen review corrected to $560."],
   ["review","compile","Subtract the two totals directly. Deciding whether the timetable is credible takes another kind of judgement."],

@@ -2,6 +2,8 @@
 
 ## Current queue
 
+25 December 2026 · **Keep the current Qwen setup.** [What would make me change it?](research/what-counts.md) Magnitude Glimmer IQ3_XXS is a candidate for a matched assignment if it fits safely. Check the whole job, including human repair. Separately, [test whether an available skill changes the work](research/harness.md#did-the-agent-use-the-skill). Both are proposals.
+
 15 December 2026 · **Keep ISTA Qwen4 IQ3_XXS on Splash 1.8.0, text-only at 128K for everyday use.** Keep OpenCode as the working client. [QUASAR tied on coding](results/2026-12-15/). [Why the priorities changed](research/README.md).
 
 1. **Quality after handoffs.** [Baseline completed](results/2026-12-14/README.md): OpenCode CLI reasoning replay, early compaction, rendered image delivery and a project skill. Start with [orientation before production](research/README.md#orientation-before-production--14-december-2026) on a fictional brief. Then inject a contradictory revision after a checkpoint and score evidence retention, appropriate abstention, corrections and human repair time in a dashboard and editable deck. Repeat with new data. Treat speed as secondary.
