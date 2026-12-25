@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+ <title id="title">Who watches the watchers? The 24 GB Lab</title>
+ <desc id="desc">The M1 explores public research across disciplines every four hours and starts preparing a private briefing at 09:30. At 10:00 Melbourne time, or later if asleep, the M5 Pro searches independently and challenges the findings. I decide what to test and send revised questions back through the private mission.</desc>
+ <defs>
+  <radialGradient id="sea">
+   <stop stop-color="#0d565a" stop-opacity=".78"/><stop offset="1" stop-color="#062332" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sunset">
+   <stop stop-color="#92523c" stop-opacity=".48"/><stop offset="1" stop-color="#332639" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rim" x2=".8" y2="1">
+   <stop stop-color="#dbeefa"/><stop offset=".22" stop-color="#658292"/><stop offset=".68" stop-color="#314757"/><stop offset="1" stop-color="#92afbd"/>
+  </linearGradient>
+  <linearGradient id="deck" x2="0" y2="1">
+   <stop stop-color="#486476"/><stop offset=".9" stop-color="#a1b4bd"/><stop offset="1" stop-color="#718795"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1=".2" x2="1" y2=".9">
+   <stop stop-color="#65f6ca" stop-opacity=".06"/><stop offset="1" stop-color="#65f6ca" stop-opacity=".6"/>
+  </linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+   <circle cx="1" cy="1" r="1" fill="#9bd4e9" opacity=".19"/>
+  </pattern>
+  <pattern id="keys" width="16" height="6" patternUnits="userSpaceOnUse">
+   <rect width="14" height="5" rx="1" fill="#0b1d2d"/>
+  </pattern>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+   <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <g id="laptop">
+   <rect x="-146" y="-96" width="292" height="186" rx="12" fill="#06101e" stroke="url(#rim)" stroke-width="3"/>
+   <rect x="-138" y="-88" width="276" height="163" rx="6" fill="currentColor" opacity=".08"/>
+   <path d="M-24-89h48v3q0 4-4 4h-40q-4 0-4-4" fill="#06101e"/>
+   <circle cy="-86" r="1.5" fill="#426073"/>
+   <path d="M-182 123v5q3 6 15 6h334q12 0 15-6v-5" fill="url(#rim)"/>
+   <path d="M-146 87h292l36 36q1 3-5 3h-354q-6 0-5-3Z" fill="url(#deck)" stroke="#bad0dc"/>
+   <path d="M-132 90h264l17 18h-298Z" fill="url(#keys)"/>
+   <path d="M-44 110h88l6 13H-50Z" fill="none" stroke="#5e7988"/>
+   <path d="M-29 126h58l-5 3h-48Z" fill="#364c5c"/>
+  </g>
+  <g id="signal"><circle r="10" fill="#65f6ca" opacity=".58" filter="url(#glow)"/><circle r="4" fill="#baffef"/></g>
+  <style>
+   text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#f5fbff;text-anchor:middle}
+   .mono{font:600 16px Menlo,Consolas,monospace;letter-spacing:1.6px}
+   .mint{fill:#65f6ca}.gold{fill:#ffbd7c}.pale{fill:#b3ccda}
+   .label{font-size:25px;font-weight:600;letter-spacing:-.6px}
+   .copy{font-size:21px;fill:#c1d6e0}
+  </style>
+ </defs>
+ <path fill="#061423" d="M0 0h1280v720H0z"/>
+ <ellipse cx="244" cy="330" rx="435" ry="330" fill="url(#sea)"/>
+ <ellipse cx="1036" cy="330" rx="435" ry="330" fill="url(#sunset)"/>
+ <path fill="url(#grid)" d="M0 150h1280v320H0z"/>
+ <g transform="translate(55 39)" fill="#65f6ca">
+  <path d="M0 8 16 0l16 8-16 8Z"/><path d="m0 16 4-2 12 6 12-6 4 2-16 8Z" opacity=".8"/><path d="m0 24 4-2 12 6 12-6 4 2-16 8Z" opacity=".55"/>
+ </g>
+ <text x="181" y="63" font-size="24" font-weight="700" letter-spacing="-.8">The 24 GB Lab</text>
+ <text x="1225" y="60" class="mono pale" style="text-anchor:end">RESEARCH WIRE  /  MELBOURNE</text>
+ <text x="640" y="133" font-size="58" font-weight="700" letter-spacing="-2.5">Who watches the watchers?</text>
+ <!-- The left screen samples a field of signals. -->
+ <g transform="translate(250 328)" color="#65f6ca">
+  <use xlink:href="#laptop"/>
+  <g transform="translate(0 -5)" fill="none" stroke="#65f6ca">
+   <g opacity=".35"><circle r="67"/><circle r="48"/><circle r="26"/><path d="M-112 0h224M0-73V73M-63-63 63 63M-63 63 63-63" stroke-dasharray="3 5"/></g>
+   <path d="M0 0-22-63A67 67 0 0 1 61-28Z" fill="url(#beam)" stroke="none"/>
+   <path d="M0 0 61-28" stroke-width="2"/>
+   <g fill="#65f6ca" stroke="none" opacity=".55">
+    <circle cx="-98" cy="32" r="2"/><circle cx="-81" cy="-19" r="2"/><circle cx="90" cy="-45" r="2"/><circle cx="110" cy="23" r="2"/><circle cx="-107" cy="-40" r="2"/><circle cx="-48" cy="-12" r="2"/><circle cx="15" cy="41" r="2"/>
+   </g>
+   <use xlink:href="#signal" x="-35" y="29"/><use xlink:href="#signal" x="38" y="-22"/><use xlink:href="#signal" x="8" y="-51"/>
+  </g>
+ </g>
+ <!-- The right screen compares the claim to its source. -->
+ <g transform="translate(1030 328)" color="#ffbd7c">
+  <use xlink:href="#laptop"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+   <rect x="-92" y="-57" width="85" height="108" rx="6" fill="#172d39" stroke="#75a6ad" transform="rotate(-9 -50 0)"/>
+   <g transform="rotate(-9 -50 0)" stroke="#80b8c2" stroke-width="3">
+    <path d="M-76-36h32M-76-18h48M-76-5h38M-76 8h42M-76 21h29"/>
+   </g>
+   <rect x="-40" y="-64" width="91" height="114" rx="6" fill="#193043" stroke="#c9e1ed" stroke-width="1.6"/>
+   <path d="M-23-45h39M-23-27H33M-23-13H24M-23 1h41M-23 15H19M-23 29h28" stroke="#aac6d2" stroke-width="4"/>
+   <path d="M65 22 97 54" stroke="#ffbd7c" stroke-width="12"/>
+   <circle cx="43" cy="0" r="34" fill="#392b28" stroke="#ffbd7c" stroke-width="5"/>
+   <path d="M30-10c1-16 29-16 27 0-1 9-14 7-14 18" fill="none" stroke="#ffd5aa" stroke-width="5"/>
+   <circle cx="43" cy="19" r="3" fill="#ffd5aa"/>
+  </g>
+ </g>
+ <!-- Only the briefing and the editorial questions travel around this loop. -->
+ <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M415 293C522 208 748 208 861 293" stroke="#65f6ca"/>
+  <path d="m842 291 19 2-6-18" stroke="#65f6ca"/>
+  <path d="M865 374C758 459 532 459 419 374" stroke="#ffbd7c"/>
+  <path d="m438 376-19-2 6 18" stroke="#ffbd7c"/>
+ </g>
+ <text x="640" y="202" class="mono mint">09:30  /  PREPARE BRIEFING</text>
+ <text x="640" y="480" class="mono gold">REVISED QUESTIONS</text>
+ <g transform="translate(640 311)" stroke="#b9d3df" stroke-width="2.6" fill="#0d2638" stroke-linejoin="round">
+  <rect x="-27" y="-18" width="54" height="36" rx="5"/>
+  <path d="M-25-15 0 3l25-18M-25 15-8-3M25 15 8-3"/>
+ </g>
+ <text x="640" y="368" class="label">Private mailbox</text>
+ <text x="250" y="526" class="mono mint">M1  /  EVERY FOUR HOURS</text>
+ <text x="1030" y="526" class="mono gold">M5 PRO  /  10:00 OR LATER</text>
+ <text x="250" y="567" class="label">Explore across disciplines</text>
+ <text x="1030" y="567" class="label">Challenge the findings</text>
+ <text x="250" y="601" class="copy">Follow unexpected connections.</text>
+ <text x="1030" y="601" class="copy">Look for what we missed.</text>
+ <path d="M55 636h1170" stroke="#355061"/>
+ <text x="640" y="687" font-size="27" letter-spacing="-.5" font-weight="500">On the M5, I weigh the evidence. <tspan class="gold" font-weight="700">I decide what to test.</tspan></text>
+</svg>

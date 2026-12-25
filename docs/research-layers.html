@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who watches the watchers? · The 24 GB Lab</title>
+<meta name="description" content="Two Macs, one research question: how much can I hand over and still catch the mistakes that matter? Explore what the M1 reads and how the M5 Pro challenges its findings.">
+<meta property="og:title" content="Who watches the watchers? · The 24 GB Lab">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#65f6ca;--sky:#90caff;--sun:#ffbd7c;--night:#061423;--ink:#0b2536;--line:#315063;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f9f8}
+body,h1,h2,h3,p,figure{margin:0}
+a{color:#006b5e;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #e98c31;outline-offset:4px}
+.night{background:var(--night);color:#f4faff}
+.art{display:block;max-width:1280px;width:100%;margin:auto}
+.art img{display:block;width:100%;height:auto}
+.words{margin:auto;width:min(88%,730px);padding:clamp(36px,5vw,72px) 0}
+.words p{font:clamp(19px,1.7vw,22px)/1.58 Georgia,serif;text-wrap:pretty}
+.words p+p{margin-top:1em}
+h1,h2{letter-spacing:-.042em;line-height:1.08;font-size:clamp(34px,4vw,52px);text-wrap:balance;margin-bottom:.5em}
+.tag,.id,small{font:600 13px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:12px;color:#006b5e;margin-bottom:16px}
+.tag:before{content:"";width:32px;height:2px;background:currentColor}
+.night .tag,.night a{color:var(--sea)}
+.map{background:radial-gradient(ellipse at 20% 40%,#0b3040,transparent 65%),var(--night)}
+.inside{margin:auto;width:min(90%,1100px);padding:clamp(40px,5vw,70px) 0}
+.intro{color:#c4d9e3;font-size:18px;max-width:70ch;text-wrap:pretty}
+.flow{margin-top:38px}
+.row{position:relative;display:grid;gap:16px;grid-template-columns:repeat(var(--count,1),minmax(0,1fr));--tone:var(--sea)}
+.row+.row{margin-top:42px}
+.fork{position:absolute;inset:-42px 0 auto;width:100%;height:42px;fill:none;stroke:#70abbd;stroke-width:1.5}
+.fork path{vector-effect:non-scaling-stroke}
+.node{min-width:0;position:relative;border:1px solid var(--line);border-radius:14px;background:#0b2031;box-shadow:0 7px 20px #0002;overflow:hidden}
+.node:before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--tone)}
+.node:has(details[open]){border-color:var(--tone)}
+summary{display:grid;align-items:center;gap:10px 24px;grid-template-columns:1fr 1.55fr 24px;cursor:pointer;padding:21px 25px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-5px}
+summary:hover{background:#13334a}
+summary:after{content:"+";justify-self:end;color:var(--tone);font:300 26px/1 Arial}
+details[open]>summary:after{content:"−"}
+summary b{display:block;font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.id{color:var(--tone);display:block;font-size:12px;letter-spacing:.08em;margin-bottom:7px}
+.short{color:#c1dae6;line-height:1.45;font-size:16px}
+.many summary{grid-template-columns:1fr 20px;align-items:start}
+.many .short{grid-column:1/-1;grid-row:2}
+.many summary:after{grid-column:2;grid-row:1}
+.body{border-top:1px solid var(--line);padding:18px 24px 22px;color:#d5e6ef;font-size:16px;overflow-wrap:anywhere}
+.body p+p{margin-top:.75em}
+code{font:.92em ui-monospace,Menlo,monospace;color:#ffe1ba}
+.public{--tone:var(--sky);--count:3}
+.publish{--tone:var(--sun);--count:2}
+.flow figcaption{color:#b8cfd9;margin-top:28px;font-size:15px;max-width:88ch}
+footer{border-top:1px solid #c6d9dc;padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:15px;margin:auto;width:min(88%,730px)}
+.mobile{display:none}
+@media(max-width:790px){
+ .many,.row,summary,.many summary{grid-template-columns:1fr}
+ .row{gap:10px;padding-left:19px;border-left:1px solid #507c90}
+ .row+.row{margin-top:0;padding-top:28px}
+ .row+.row:before{content:"";position:absolute;left:-5px;top:6px;width:8px;height:8px;border:solid #86b3c7;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .fork{display:none}
+ summary,.many summary{grid-template-columns:1fr 20px;padding:18px 20px}
+ .short{grid-column:1/-1;grid-row:2}
+ summary:after{grid-column:2;grid-row:1}
+ .body{padding:16px 20px}
+ .mobile{display:block;text-align:center;padding:10px 6% 26px;font-size:15px;color:#cbdee6}
+ .mobile b{color:var(--sea)}
+}
+@media print{.night{print-color-adjust:exact;-webkit-print-color-adjust:exact}.node{break-inside:avoid}.art{max-width:100%}}
+</style>
+<main>
+ <div class="night">
+  <a class="art" href="two-macs.svg" aria-label="Open the two-Mac diagram at full size"><img src="two-macs.svg" width="1280" height="720" alt="Who watches the watchers? The M1 sends a private briefing to the M5 Pro. I weigh the evidence and send revised questions back."></a>
+  <p class="mobile"><b>M1</b> · Research every four hours, briefing at 09:30.<br><b>M5 Pro</b> · Independent review from 10:00.<br>Melbourne time. Tap the diagram to enlarge.</p>
+ </div>
+ <section class="words">
+  <span class="tag">The 24 GB Lab · Research Wire</span>
+  <h1>A second experiment inside the first</h1>
+  <p>I started the Lab to find out how much useful work I could do with AI on a 24 GB Mac. Then the limit shifted. I could produce more work than I had time to check.</p>
+  <p>So I gave the research a home of its own. An M1 Mac follows questions across disciplines, languages and communities. Its mission is to find ideas that could improve the judgement, reliability and quality of work I can finish with local AI. That includes ideas I’d never think to search for.</p>
+  <p>The M5 Pro is where I work and challenge the findings. Together the two machines let me ask a second question: <strong>how much can I hand over and still catch the mistakes that matter?</strong></p>
+ </section>
+ <section class="night map" id="sources" aria-labelledby="reads">
+  <div class="inside">
+   <span class="tag">Inside the M1 · Read from the top</span>
+   <h2 id="reads">What the researcher reads</h2>
+   <p class="intro">The order matters. The M1 makes its own shortlist before seeing my tips or the day’s newsletter. Open any part of the diagram to see the sources, checks and limits.</p>
+   <figure class="flow">
+    <div class="row">
+     <div class="node"><details><summary><span><span class="id">01 / Every run</span><b>Mission &amp; starting point</b></span><span class="short">Private research brief, public Lab revision and a fixed UTC cutoff.</span></summary>
+      <div class="body"><p>The M1 reads <code>MISSION.md</code> at one verified private Git revision. It holds priorities, standing questions and short summaries of debates. A saved, validated copy can cover a failed retrieval. The schedule, permissions and delivery rules stay on the M1.</p>
+      <p>It checks the <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks">public repository</a> separately. A clean checkout can advance to a verified newer revision. The report identifies both revisions and any fallback.</p></div>
+     </details></div>
+    </div>
+    <div class="row">
+     <svg class="fork" aria-hidden="true" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M50 0V42"/></svg>
+     <div class="node"><details><summary><span><span class="id">02 / Independent discovery</span><b>Open research</b></span><span class="short">Papers, repositories, releases, field reports and work outside technology.</span></summary>
+      <div class="body"><p>The researcher can form its own hypotheses, seek contrary evidence and follow a promising connection across fields. It looks for emerging capabilities, new contributors and failures as well as successes. Work on smaller devices can reveal which compromises matter on 24 GB.</p>
+      <p>It records its shortlist before consulting incoming leads. A promising question can stay open even when there’s nothing ready to recommend.</p></div>
+     </details></div>
+    </div>
+    <div class="row many public">
+     <svg class="fork" aria-hidden="true" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M50 0V42M16.2 42V21H83.8V42"/></svg>
+     <div class="node"><details><summary><span><span class="id">03A / New &amp; unresolved</span><b>Human questions</b></span><span class="short">GitHub issue #2, the Lab inbox and questions sent back from the M5.</span></summary>
+      <div class="body"><p>The M1 checks <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/issues/2">public comments</a> and <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/research/wire/INBOX.md">committed leads</a>. It reads the whole note, including the intended use and requests to return.</p><p>Only eligible owner tips created and updated by the cutoff qualify. Debate summaries arrive through the private mission. The researcher needs no access to my email or raw chats.</p></div>
+     </details></div>
+     <div class="node"><details><summary><span><span class="id">03B / Morning review</span><b>AI Signal · TestSignal</b></span><span class="short">Dated editions, every signal in the eligible edition and links to original sources.</span></summary>
+      <div class="body"><p>Read the public <a href="https://testsignal.tamirlevin.dev/api/editions">edition index</a>. Choose the newest <code>publishedAt</code> at or before the cutoff. Read <code>/api/editions/YYYY-MM-DD</code> and count <code>edition.signals</code>.</p><p>Check each entry and follow promising ones upstream. The count can be checked independently. It cannot establish how carefully the researcher read each item.</p></div>
+     </details></div>
+     <div class="node"><details><summary><span><span class="id">03C / Standing watches</span><b>People &amp; communities</b></span><span class="short">Project activity, public discussions, discovery platforms and accessible social posts.</span></summary>
+      <div class="body"><p>Follow originators across projects. Look beyond feeds to <a href="https://sknk.ai/challenges.txt?tree=all">open challenges</a>, <a href="https://sknk.ai/api/tree/overview?tree=ai-ml">research tracks</a>, <a href="https://sknk.ai/api/discussions?tree=ai-ml">discussions</a> and audits. Trace claims to releases, source changes and independent measurements.</p><p>Daily watches record scope, last successful check and gaps. A blocked post stays unverified. A quiet source can still be worth revisiting.</p></div>
+     </details></div>
+    </div>
+    <div class="row">
+     <svg class="fork" aria-hidden="true" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M50 0V42M16.2 0V21H83.8V0"/></svg>
+     <div class="node"><details><summary><span><span class="id">04 / Check against the record</span><b>What actually changed?</b></span><span class="short">Primary sources, prior findings, experiment results, the research queue and Interlinks.</span></summary>
+      <div class="body"><p>Compare original revisions and measurements with <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/HISTORY.md">Lab history</a>, the <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/EXPERIMENTS.md">experiment inventory</a> and the <a href="interlinks.html">Interlinks graph</a>. Identify what might transfer, where an analogy breaks and which observation would change the conclusion.</p><p>Keep distinct evidence under the same question. Count a repeated upstream revision once. Preserve corrections, disagreement and the reason to reopen a settled question.</p></div>
+     </details></div>
+    </div>
+    <div class="row many publish">
+     <svg class="fork" aria-hidden="true" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M50 0V21M24.6 42V21H75.4V42"/></svg>
+     <div class="node"><details><summary><span><span class="id">05A / Five interim passes</span><b>Keep changes on the M1</b></span><span class="short">Record evidence, gaps and open questions for the next pass.</span></summary>
+      <div class="body"><p>At 01:30, 05:30, 13:30, 17:30 and 21:30 Melbourne time, concentrate on new evidence and unfinished work. Keep a compact local record. A quiet pass produces no extra briefing.</p></div>
+     </details></div>
+     <div class="node"><details><summary><span><span class="id">05B / One morning review</span><b>Send the private briefing</b></span><span class="short">At 09:30, reconcile the day’s work, challenge the strongest claim and review omissions.</span></summary>
+      <div class="body"><p>Check previous deliveries, open questions and missing coverage. Publish up to three headlines in fewer than 180 words to a private GitHub issue with a fuller research log. Check the title and body before recording delivery. A quiet day is valid.</p></div>
+     </details></div>
+    </div>
+    <figcaption>OpenCode runs the schedule on the M1. Both research sessions use hosted GPT-6.3 Astra for reasoning over public evidence. The models under test run locally. Confidential assignments stay outside Research Wire.</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="words">
+  <span class="tag">The M5 Pro · Human in the loop</span>
+  <h2>What might we have missed?</h2>
+  <p>The M5 is scheduled to search independently at 10:00, before reading the M1’s conclusions. It traces a consequential claim back to its source and takes a second look at something the M1 set aside. The two searches can still share blind spots.</p>
+  <p>I can challenge either conclusion. I can send a disagreement back through the brief with a clearer question and a description of what would settle it. I decide what to test, what to publish and when to change how I work.</p>
+  <p>The briefing waits in a private mailbox while the laptop sleeps. Tailscale gives me a separate connection to manage the M1. That opens up another question: how much routine work could I send its way?</p>
+  <p>I’ll judge that by the quality of the finished work, the important errors that get through and the time I spend checking and repairing it. If I have to do the whole job again to trust it, I’ve gained very little.</p>
+ </section>
+</main>
+<footer><a href="index.html#second-reader">The 24 GB Lab</a><a href="mission.html">Research Wire</a><a href="mission.pdf">One-page PDF</a><a href="two-macs.svg">Full-size diagram</a><a href="#sources">Sources ↑</a></footer>
+</html>

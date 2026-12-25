@@ -35,7 +35,11 @@ The [interactive workstation guide](https://tamirlevin.github.io/m5-pro-qwen4-be
 
 ## How I choose what to test next
 
-Each morning [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) brings me a shortlist of ideas from public research. My test of a second AI, Neutrino-2, began when I questioned what that list might be leaving out. [Trace that decision in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) or [browse the earlier experiments](HISTORY.md).
+There’s [a second experiment inside the first](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html). How much research can I hand over and still catch the mistakes that matter?
+
+[![Who watches the watchers? The M1 explores across disciplines every four hours and prepares a daily briefing. The M5 Pro checks the evidence. I decide what to test.](docs/two-macs.svg)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html)
+
+[Explore what the M1 reads](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources) · [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) · [Trace decisions in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) · [Earlier experiments](HISTORY.md)
 
 ## Free to use and adapt
 
