@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Research Wire · An agent on a mission</title>
+<meta name="description" content="Explore six steps from an open research question to a private briefing on two Macs.">
+<meta property="og:title" content="Research Wire · An agent on a mission">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html">
+<meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-wire.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Research Wire. Six layers take a research question through to a private briefing.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f6f8f5;--ink:#102c32;--teal:#006c60;--line:#cedad6;--muted:#476067;--mint:#8cf4ce;--gold:#ffcc86;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
@@ -144,6 +153,8 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
 @media print{
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
  .wrap{width:100%;min-height:0}header{height:48px}.tools,footer button,footer a,dialog,.light{display:none}
+ .tabs,.layer .icon{display:none}
+ .layer:is(:hover,[aria-pressed=true]){box-shadow:none;background:none;border-color:var(--line)}
  footer a[href$="research-layers.html"]{display:inline;text-decoration:underline}
  main{padding:16px 0}h1{font-size:42px}.lede{font-size:16px}.layout{margin-top:16px;grid-template-columns:1.51fr 1fr;gap:20px}
  .layer{min-height:70px;padding:8px;gap:8px}.layer b{font-size:17px}.layer .explain{font-size:14px}
@@ -303,17 +314,18 @@ function show(title,body){
 }
 $('#run').onclick=()=>show('How it runs',`
  <p><b>I set the direction.</b> A versioned Markdown file in a private GitHub repository holds the research question. I can edit it from any authorised device.</p>
- <p><b>Every four hours</b>, OpenCode on the M1 checks one revision of the brief and searches public sources. Five interim passes keep changes on the M1. At 09:30 Melbourne time it starts preparing the daily briefing.</p>
+ <p><b>Every four hours</b>, OpenCode on the M1 checks one revision of the brief and searches public sources. The M1 privately archives each validated pass. At 09:30 Melbourne time it starts selecting findings for the daily briefing.</p>
  <p><b>Cloud reasoning, public evidence.</b> GPT-6.3 Astra reasons over published sources and our public research record. The agent checks what it found against Interlinks, a curated graph of ideas, evidence and conjectures.</p>
  <p><b>At 10:00, or later if asleep,</b> the M5 Pro is scheduled to search independently before reading the private briefing. I weigh the evidence, challenge the conclusions and decide what to try.</p>
  <p><a href="research-layers.html#sources">Explore what the M1 reads, layer by layer →</a></p>
+ <p><a href="review-loop.html">See where local Qwen joined the review on 26 December →</a></p>
  <p><a href="https://github.com/tamirlevin/research-wire">Try the open-source version on one computer →</a></p>
  <p class="aside">Both research sessions use the same hosted model and can share blind spots. Client work stays outside the wire.</p>`);
 $('#evidence').onclick=()=>show('Evidence &amp; sources',`
  <p><b>Advice:</b> “When provisional diagnostic labels become inherited diagnoses”, <i>Diagnosis</i>, 18 Dec 2026. DOI 10.1515/dx-2026-0105. The 19 December wire connected it to advice expiry. A 14 December OpenCode test retained the approved answer after one forced summary. Losing the caveat in the fictional 18-month example is a hypothesis, not an observed failure.</p>
  <p><b>Local AI:</b> Matched ISTA and QUASAR IQ3_XXS trials, 15 Dec 2026. Same coding prompts and 11G Metal budget, alternating order. Coding results alone do not establish general ability. The lab ran these tests, not the research agent.</p>
  <p><b>Other examples:</b> S. Khare, “What happens after an agent pull request merges”, 17 Dec 2026, 200 repositories. TableFree file identity from the 13 December lab record and 19 December briefing. Interlinks excerpt: clinical case → lost caveat? → Qwen handoff.</p>
- <p class="aside"><b>As of 19 December 2026:</b> The scheduled briefing arrived at 09:33 Melbourne time. Remote mission retrieval and fallback were checked separately afterwards. The diagram depicts the configured workflow, not live activity.</p>`);
+ <p class="aside"><b>26 December 2026:</b> Morning delivery and the M5 review were verified separately. Then local Qwen read selected public evidence offline. <a href="review-loop.html#morning">What did the extra reader add?</a></p>`);
 $('#closeModal').onclick=()=>modal.close();
 const fs=$('#fullScreen');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};

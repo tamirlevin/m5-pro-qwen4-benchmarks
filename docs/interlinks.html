@@ -5,6 +5,15 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Interlinks · Local intelligence</title>
+<meta name="description" content="Follow connections between evidence, open questions and experiments in the 24 GB Lab.">
+<meta property="og:title" content="Interlinks · The 24 GB Lab">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html">
+<meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interlinks. A map of the connections between research questions in the 24 GB Lab.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#162e36;--muted:#50676b;--paper:#f6f5ef;--line:#cdd7d3;--blue:#205b92;--teal:#00695d;--gold:#91450e}
@@ -56,6 +65,7 @@ summary{cursor:pointer;font-size:16px}textarea{font-size:14px;resize:vertical}
 .atlas{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(260px,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
 #canvas{background:radial-gradient(ellipse,#fff,#eef4f0);align-self:center}
 #canvas svg{display:block;width:100%}
+.vertex text{paint-order:stroke;stroke:#f5faf7;stroke-width:5px;stroke-linejoin:round}
 .vertex{cursor:pointer;outline:none}
 .vertex:hover text,.vertex:focus text{text-decoration:underline}
 .vertex:focus .halo,.vertex:hover .halo{stroke:var(--ink)}
@@ -343,7 +353,7 @@ function drawGraph(n,path,paths){
    <title>${esc(m.title)} · ${m.kind} · ${m.domain}</title>
    <circle r="16" class="halo" fill="white" stroke-width="2" stroke="${selected?color:'transparent'}"/>
    <circle r="${active.has(m)?11:7}" fill="${color}"/>
-   <text x="${side*21}" y="${side?Math.sin(a)*10+5+(Math.sin(a)>.98?7:0):-24}" text-anchor="${anchor}" font-size="15" font-weight="${active.has(m)?730:500}" fill="${active.has(m)?'#162e36':'#50676b'}">${esc(labels[m.id]||m.title)}</text></g>`;
+   <text x="${side*21}" y="${side?Math.sin(a)*10+5+(Math.sin(a)>.98?7:0):y>245?37:-24}" text-anchor="${anchor}" font-size="15" font-weight="${active.has(m)?730:500}" fill="${active.has(m)?'#162e36':'#50676b'}">${esc(labels[m.id]||m.title)}</text></g>`;
  }).join('');
  $('canvas').innerHTML=`<svg viewBox="0 0 730 490" aria-label="Ideas grouped by ${key}"><circle cx="365" cy="245" r="194" fill="none" stroke="#c3d0cb" stroke-dasharray="3 5"/>${lines}${vertices}</svg>`;
  const legend=groups.map(g=>`<span><i style="background:${palette[g]}"></i>${g}</span>`).join('');

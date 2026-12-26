@@ -2,6 +2,8 @@
 
 ## Current queue
 
+26 December 2026 · **Keep Qwen.** The [local reader pilot](results/2026-12-26/) raised a useful question about real workloads. For future readings, track verified corrections, false alarms and the effort needed to check them. [Comparing two review methods on fresh cases](research/review-loop.md#what-would-count-as-improvement) remains a proposal.
+
 25 December 2026 · **Keep the current Qwen setup.** [What would make me change it?](research/what-counts.md) Magnitude Glimmer IQ3_XXS is a candidate for a matched assignment if it fits safely. Check the whole job, including human repair. Separately, [test whether an available skill changes the work](research/harness.md#did-the-agent-use-the-skill). Both are proposals.
 
 15 December 2026 · **Keep ISTA Qwen4 IQ3_XXS on Splash 1.8.0, text-only at 128K for everyday use.** Keep OpenCode as the working client. [QUASAR tied on coding](results/2026-12-15/). [Why the priorities changed](research/README.md).

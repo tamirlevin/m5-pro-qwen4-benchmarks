@@ -1,5 +1,7 @@
 # Resume the local AI research
 
+**26 December · [Can the Lab learn to ask better questions?](review-loop.md)** A local reader noticed a missing question but proposed a weak test. Separately, a lesson from a sales report resurfaced in a coding comparison. [Explore both diagrams](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Pilot results](../results/2026-12-26/)
+
 **25 December · [When does the faster writer finish first?](what-counts.md)** Put the reading time back into the comparison, follow two leaderboard revisions and account for the memory shared by the CPU and GPU. [What does it cost to offer a skill?](../results/2026-12-17/skill-cost.md)
 
 **25 December · [Who watches the watchers?](two-macs.md)** The M1 explores public research across disciplines. The M5 Pro challenges the findings. I decide what to test. [Explore the two Macs and the researcher’s sources](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources).

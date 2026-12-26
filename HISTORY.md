@@ -19,6 +19,7 @@ The dated reports below use different workloads and memory settings. Compare can
 | 17 | [Could a reader inspect the whole system?](results/2026-12-17/guide-qa.md) | The [seven-layer guide](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html) connects hardware decisions to recorded replies and evidence failures. |
 | 18 | [What connects these ideas?](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#forecast?graph=domain) | Interlinks became a separate, portable way to explore possible connections. Graph paths represent interpretations, not experimental results. |
 | 24 | [Would Neutrino-2 make a useful second reader?](results/2026-12-24/) | Questioning the morning brief led to an independent search. Neutrino used less memory but repeated a wrong figure that a fresh Qwen review caught. Keep Qwen and check the calculation directly. [Trial records](results/2026-12-24/method.md) |
+| 26 | [Could local Qwen challenge a research decision?](results/2026-12-26/) | It asked how much context real work uses, then proposed switching models on too little evidence. Keep Qwen. [What would count as a better review?](research/review-loop.md) |
 
 ## What changed on December 13
 

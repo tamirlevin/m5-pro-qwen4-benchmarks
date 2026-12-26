@@ -7,6 +7,11 @@
 <meta property="og:title" content="Who watches the watchers? · The 24 GB Lab">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html">
+<meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/two-macs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two Macs, one Lab. The M1 explores, the M5 checks the findings and I decide what to test.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 :root{--sea:#65f6ca;--sky:#90caff;--sun:#ffbd7c;--night:#061423;--ink:#0b2536;--line:#315063;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f9f8}
@@ -56,6 +61,22 @@ code{font:.92em ui-monospace,Menlo,monospace;color:#ffe1ba}
 .flow figcaption{color:#b8cfd9;margin-top:28px;font-size:15px;max-width:88ch}
 footer{border-top:1px solid #c6d9dc;padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:15px;margin:auto;width:min(88%,730px)}
 .mobile{display:none}
+@media screen and (max-width:959px){
+ .art{display:none}
+ .mobile{display:block;margin:auto;width:min(89%,530px);padding:28px 0 32px}
+ .mobile .tag{font-size:12px}
+ .mobile h2{font-size:clamp(35px,9vw,46px);margin-bottom:26px}
+ .mac{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
+ .mac svg{width:100%;display:block;clip-path:polygon(11% 0,89% 0,89% 78%,100% 98%,100% 100%,0 100%,0 98%,11% 78%)}
+ .mac strong{font-size:clamp(18px,4vw,21px);display:block;line-height:1.25;margin-bottom:5px}
+ .mac p{font-size:16px;color:#c4d9e3}
+ .mac:first-of-type strong{color:var(--sea)}
+ .mobile .route{display:flex;align-items:center;gap:8px;margin:14px 0 14px 16%;font-size:15px}
+ .route:before{content:"↓";font-size:23px;color:var(--sea)}
+ .mobile .choice{margin:22px 0 12px;border-top:1px solid var(--line);padding-top:19px}
+ .choice strong,.mac:last-of-type strong{color:var(--sun)}
+ .mobile a{font-size:15px}
+}
 @media(max-width:790px){
  .many,.row,summary,.many summary{grid-template-columns:1fr}
  .row{gap:10px;padding-left:19px;border-left:1px solid #507c90}
@@ -66,15 +87,27 @@ footer{border-top:1px solid #c6d9dc;padding:24px 0 40px;display:flex;flex-wrap:w
  .short{grid-column:1/-1;grid-row:2}
  summary:after{grid-column:2;grid-row:1}
  .body{padding:16px 20px}
- .mobile{display:block;text-align:center;padding:10px 6% 26px;font-size:15px;color:#cbdee6}
- .mobile b{color:var(--sea)}
 }
 @media print{.night{print-color-adjust:exact;-webkit-print-color-adjust:exact}.node{break-inside:avoid}.art{max-width:100%}}
 </style>
 <main>
  <div class="night">
   <a class="art" href="two-macs.svg" aria-label="Open the two-Mac diagram at full size"><img src="two-macs.svg" width="1280" height="720" alt="Who watches the watchers? The M1 sends a private briefing to the M5 Pro. I weigh the evidence and send revised questions back."></a>
-  <p class="mobile"><b>M1</b> · Research every four hours, briefing at 09:30.<br><b>M5 Pro</b> · Independent review from 10:00.<br>Melbourne time. Tap the diagram to enlarge.</p>
+  <div class="mobile">
+   <span class="tag">The 24 GB Lab · Melbourne time</span>
+   <h2>Who watches the watchers?</h2>
+   <div class="mac">
+    <svg viewBox="56 209 388 259" aria-hidden="true"><image href="two-macs.svg" width="1280" height="720"/></svg>
+    <p><strong>M1 · Explore</strong>Every four hours, follow leads across disciplines.</p>
+   </div>
+   <p class="route">09:30 · Prepare a private briefing</p>
+   <div class="mac">
+    <svg viewBox="836 209 388 259" aria-hidden="true"><image href="two-macs.svg" width="1280" height="720"/></svg>
+    <p><strong>M5 Pro · Challenge</strong>From 10:00, search independently and check for omissions.</p>
+   </div>
+   <p class="choice"><strong>I decide what to test.</strong> I can send a better question back to the M1.</p>
+   <a href="two-macs.svg">View the wide diagram</a>
+  </div>
  </div>
  <section class="words">
   <span class="tag">The 24 GB Lab · Research Wire</span>
@@ -82,6 +115,7 @@ footer{border-top:1px solid #c6d9dc;padding:24px 0 40px;display:flex;flex-wrap:w
   <p>I started the Lab to find out how much useful work I could do with AI on a 24 GB Mac. Then the limit shifted. I could produce more work than I had time to check.</p>
   <p>So I gave the research a home of its own. An M1 Mac follows questions across disciplines, languages and communities. Its mission is to find ideas that could improve the judgement, reliability and quality of work I can finish with local AI. That includes ideas I’d never think to search for.</p>
   <p>The M5 Pro is where I work and challenge the findings. Together the two machines let me ask a second question: <strong>how much can I hand over and still catch the mistakes that matter?</strong></p>
+  <p>On 26 December I gave the AI on my laptop a say. <a href="review-loop.html">See what Qwen spotted and why I rejected its shortcut.</a></p>
  </section>
  <section class="night map" id="sources" aria-labelledby="reads">
   <div class="inside">
@@ -122,14 +156,14 @@ footer{border-top:1px solid #c6d9dc;padding:24px 0 40px;display:flex;flex-wrap:w
     </div>
     <div class="row many publish">
      <svg class="fork" aria-hidden="true" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M50 0V21M24.6 42V21H75.4V42"/></svg>
-     <div class="node"><details><summary><span><span class="id">05A / Five interim passes</span><b>Keep changes on the M1</b></span><span class="short">Record evidence, gaps and open questions for the next pass.</span></summary>
-      <div class="body"><p>At 01:30, 05:30, 13:30, 17:30 and 21:30 Melbourne time, concentrate on new evidence and unfinished work. Keep a compact local record. A quiet pass produces no extra briefing.</p></div>
+     <div class="node"><details><summary><span><span class="id">05A / Five interim passes</span><b>Keep the evidence</b></span><span class="short">The M1 saves each validated pass privately. A shorter record carries open questions forward.</span></summary>
+      <div class="body"><p>At 01:30, 05:30, 13:30, 17:30 and 21:30 Melbourne time, the M1 follows new evidence and unfinished work. It archives the brief it used, findings, answers, measurements and gaps. I can revisit material that never made the headlines.</p></div>
      </details></div>
      <div class="node"><details><summary><span><span class="id">05B / One morning review</span><b>Send the private briefing</b></span><span class="short">At 09:30, reconcile the day’s work, challenge the strongest claim and review omissions.</span></summary>
-      <div class="body"><p>Check previous deliveries, open questions and missing coverage. Publish up to three headlines in fewer than 180 words to a private GitHub issue with a fuller research log. Check the title and body before recording delivery. A quiet day is valid.</p></div>
+      <div class="body"><p>The M1 archives the morning pass too. It checks previous deliveries and selects up to three headlines in fewer than 180 words for a private GitHub issue with a fuller research log. It checks the title and body before recording delivery. A quiet day is valid.</p></div>
      </details></div>
     </div>
-    <figcaption>OpenCode runs the schedule on the M1. Both research sessions use hosted GPT-6.3 Astra for reasoning over public evidence. The models under test run locally. Confidential assignments stay outside Research Wire.</figcaption>
+    <figcaption>OpenCode runs the schedule on the M1. Both research sessions use hosted GPT-6.3 Astra to reason over public evidence. In a <a href="review-loop.html#morning">first trial on the M5</a>, local Qwen reviewed selected sources offline. Confidential assignments stay outside Research Wire.</figcaption>
    </figure>
   </div>
  </section>

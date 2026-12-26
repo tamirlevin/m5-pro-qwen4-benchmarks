@@ -37,6 +37,8 @@ The [interactive workstation guide](https://tamirlevin.github.io/m5-pro-qwen4-be
 
 There’s [a second experiment inside the first](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html). How much research can I hand over and still catch the mistakes that matter?
 
+**26 December · [Can a research lab learn to ask better questions?](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html)** I asked Qwen to review the case for replacing it. Follow that morning’s review, then see how a question from a sales report changed the way we read a coding study. [Pilot measurements](results/2026-12-26/)
+
 [![Who watches the watchers? The M1 explores across disciplines every four hours and prepares a daily briefing. The M5 Pro checks the evidence. I decide what to test.](docs/two-macs.svg)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html)
 
 [Research Wire](https://github.com/tamirlevin/research-wire) is now the Lab’s second open-source project. Try a fictional morning on one computer, without an account. Follow a result from the first claim to a correction and a second opinion. Then [see which mistake got through in a separate test](https://github.com/tamirlevin/research-wire/blob/main/EVALUATION.md).
