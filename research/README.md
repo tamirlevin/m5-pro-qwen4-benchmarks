@@ -1,10 +1,10 @@
 # Resume the local AI research
 
-**26 December · [Can the Lab learn to ask better questions?](review-loop.md)** A local reader noticed a missing question but proposed a weak test. Separately, a lesson from a sales report resurfaced in a coding comparison. [Explore both diagrams](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Pilot results](../results/2026-12-26/)
+**[Can the Lab learn to ask better questions?](review-loop.md)** The independent review and offline Qwen reading have worked together. [Would Turbo finish the job sooner?](../results/2026-12-29/) shows what changed when we counted unfinished answers. [Try the interactive review](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Current operating profile](../BENCHMARK.md#operate-the-model)
 
 **25 December · [When does the faster writer finish first?](what-counts.md)** Put the reading time back into the comparison, follow two leaderboard revisions and account for the memory shared by the CPU and GPU. [What does it cost to offer a skill?](../results/2026-12-17/skill-cost.md)
 
-**25 December · [Who watches the watchers?](two-macs.md)** The M1 explores public research across disciplines. The M5 Pro challenges the findings. I decide what to test. [Explore the two Macs and the researcher’s sources](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources).
+**[Who watches the watchers?](two-macs.md)** The M1 explores public research across disciplines. The M5 Pro challenges the findings. Local Qwen can read a case offline. I decide what to test. [Explore the two Macs and the researcher’s sources](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html).
 
 **24 December · [What a 16 GB Mac tells us about a 24 GB one](litert-2026-12-24.md).** Look for techniques from smaller machines that could improve precision, vision, evidence retention or review on our 24 GB M5 Pro. [Follow-up conditions for LiteRT, Forge and COTW](litert-2026-12-24.md#what-would-reopen-each-lead). Keep Splash.
 
@@ -56,7 +56,7 @@ The [first accepted report](wire/20261214T235942Z.md) covered both queued leads 
 
 Two qualifications matter for interpreting the measurements. The publisher's 95.8% top-token agreement on 96 prefixes was against UD-Q4_K_M, not ISTA or BF16. [oMLX #6439](https://github.com/jundot/omlx/pull/6439) measured **Swift**-Qwen4 oQ4e with MTP on a 36 GB M4 Max. Its 24.47 GiB peak is not a measurement of oQ3h on Splash.
 
-Keep ISTA on 1.8.0. If authorised, isolate 1.8.2, run ISTA as the runtime control, then check oQ3h at short context before scaling the same signed-correction test under a matched memory cap. This compares packages, not just quantisation: the Jundot table is not the incumbent BF16 table. The draft documents useful judgement but cannot establish discovery recall or independent search order. Future reports should name one off-watchlist search and its outcome, even when nothing qualifies.
+The original proposal used ISTA on 1.8.0 and an isolated 1.8.2 control. Use the [current profile](../BENCHMARK.md#operate-the-model) for everyday operation. A future oQ3h comparison would need a matched memory cap and a short-context check first. The Jundot table differs from the incumbent BF16 table. The draft documents useful judgement but cannot establish discovery recall or independent search order.
 
 ## Hardware and model choice · 15 December 2026
 

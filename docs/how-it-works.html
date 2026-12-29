@@ -495,7 +495,7 @@ const layers = [
       <h3>Optional document search</h3><p>Our separate retrieval experiments use SQLite BM25 and a second search to find supporting passages. This is an optional method, not an automatic index of the entire workspace.</p>`
   },
   {
-    name:'Inference runtime',sub:'Splash 1.8.0 · Metal & local API',icon:'splash',colours:['#a4e5ff','#56bbf1','#238ace','#145ea1','#084a72'],
+    name:'Inference runtime',sub:'Splash 1.9.3 · BF16 activations',icon:'splash',colours:['#a4e5ff','#56bbf1','#238ace','#145ea1','#084a72'],
     title:'The model runs behind a local address.',
     body:'Splash receives the prompt, turns text into tokens and runs Qwen on the Mac. As new tokens arrive, Splash streams them back to OpenCode.',
     cue:'The local connection',visual:'127.0.0.1:8000/v1',
@@ -995,10 +995,11 @@ const notes={
     <h3>Token, context and cache</h3><p>A token is a piece of text. The context is the input available to the model. A key/value (KV) cache retains attention calculations. A summary shortens the text itself.</p>
     <h3>Prefill, decode and draft</h3><p>Prefill processes input. Decode generates new tokens. DFlash2 proposes several tokens that Qwen can check together.</p>
     <h3>Memory and storage</h3><p>CPU and GPU share physical memory. The SSD holds the installed files. A GB is one billion bytes; a GiB is 1,073,741,824 bytes. Metal is Apple’s GPU programming interface.</p>`],
-  setup:['Start locally','Use the installed model',`<p>For the recorded setup, install the matching model, draft, tokenizer and clients first. In Terminal, start Splash 1.8.0 with the local files:</p>
+  setup:['Start locally','Use the installed model',`<p>The Lab uses Splash 1.9.3 with BF16 activations. Install the matching model, draft, tokenizer and clients first. In Terminal:</p>
     <pre>splash serve --offline \\
   --model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \\
-  --language-only --kv-format int8 --max-context 128K \\
+  --host 127.0.0.1 --port 8000 --language-only \\
+  --activations bf16 --kv-format int8 --max-context 128K --max-memory 11G \\
   --max-concurrent-requests 1 --strict-thinking</pre>
     <p>Once ready, run <code>splash opencode</code> in another terminal. Confirm that the selected provider is <code>splash</code>. Stop the server with Ctrl+C in its terminal.</p>
     <h3>Before using sensitive material</h3><p>The offline flag skips the model hub check. It does not block network access by other software. See Privacy for the boundary.</p>`],
@@ -1018,7 +1019,7 @@ const notes={
     <li><strong>Vision and continuity</strong> · <code>render_lab.py</code>, <code>results/2026-12-14/opencode.csv</code> and the 13–14 Dec reports.</li>
     <li><strong>Evidence and QA</strong> · <code>results/2026-12-15/README.md</code> and <code>results/2026-12-16/README.md</code>.</li></ul>
     <p>Use ← and → to explore the selected view. Print captures the current selection. The diagram is illustrative, not a live monitor.</p>
-    <h3>Online references</h3><p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results" target="_blank" rel="noopener noreferrer">Benchmark records</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md" target="_blank" rel="noopener noreferrer">Qwen4 architecture</a> · <a href="https://github.com/incoai/splash/blob/1.8.0/docs/server.md" target="_blank" rel="noopener noreferrer">Splash server</a></p>`]
+    <h3>Online references</h3><p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/tree/main/results" target="_blank" rel="noopener noreferrer">Benchmark records</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md" target="_blank" rel="noopener noreferrer">Qwen4 architecture</a> · <a href="https://github.com/incoai/splash/blob/1.9.3/docs/server.md" target="_blank" rel="noopener noreferrer">Splash server</a></p>`]
 };
 const modal=document.querySelector('dialog');
 function openNote(label,title,html){

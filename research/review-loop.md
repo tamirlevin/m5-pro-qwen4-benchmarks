@@ -1,16 +1,23 @@
 # Can the Lab learn to ask better questions?
 
-26 December 2026 · [Explore the two diagrams](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Two Macs, one Lab](two-macs.md)
+[Try the review and repair-time calculator](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Two Macs, one Lab](two-macs.md)
 
 The laptop I use for work can also question the advice I get about it. That opens up two questions. Can a local reader spot something the researchers missed? Can a question learned on one assignment make the next review more useful?
 
-## One morning with an extra reader
+## What the local reader can check
 
-The M1 flagged an external coding lead for Glimmer. The M5 checked the comparison and recorded a recommendation before local Qwen saw any evidence. We gave Qwen public excerpts, then showed it the other view. The [pilot results](../results/2026-12-26/) explain why I kept its question about context use and rejected its proposed shortcut for switching models.
+The M1 searches widely. The M5 makes an independent shortlist before opening the conclusions, checks a consequential claim and looks for omissions. For one suitable question the M5 records a recommendation and selects public evidence. Qwen reads the excerpts offline, gives its answer and only then sees a competing view. The M5 checks objections against the originals. I decide whether anything changes.
 
-The two searches use the same hosted model. On this occasion the M5 had already seen part of the briefing. All three readings could miss evidence outside the selection. From 27 December, a daily local reading is scheduled for 11:00 Melbourne time or later, conditional on a completed review, a fresh public case and safe conditions. The pilot is the only completed local reading in this account.
+That gives Qwen a separate first judgement. The evidence selection is shared. Qwen cannot search outside it. If the review is incomplete, the laptop is busy or there is no useful case, there may be no local verdict.
 
-## A lesson travelled before the pilot
+| Question | What the extra reader contributed | Limit |
+|---|---|---|
+| [Should I replace Qwen?](../results/2026-12-26/) | It asked how much of the available context my work uses. | Its proposed short test would miss errors in extended revisions. The M5 had already seen some findings in this pilot. |
+| [Would Turbo finish the job sooner?](../results/2026-12-29/) | It asked whether software could identify every draft needing repair. | Its objection to the wording of a claim failed against the full source. It added no verified correction that changed the decision. |
+
+The second case tested the handoff after delivery. Whether the extra review saves human time remains open.
+
+## Can a question travel between fields?
 
 In a [Bonsai Mac sales task](https://github.com/tchekov/bonsai-mac/blob/0ba7b8216b5f5537e6b1bcdd468dd022487aa007/evals/runs/legacy/2026-12-21-0132-m1pro-16g-sales-report-single-pi-qwen-35b-fast/prompt.md), a 16 GB M1 Pro produced a [report](https://github.com/tchekov/bonsai-mac/blob/0ba7b8216b5f5537e6b1bcdd468dd022487aa007/evals/runs/legacy/2026-12-21-0132-m1pro-16g-sales-report-single-pi-qwen-35b-fast/changes.patch) saying a small loyalty or referral programme should pay for itself because 61.9% of customers placed more than one revenue-generating order. [All 25 checks passed](https://github.com/tchekov/bonsai-mac/blob/0ba7b8216b5f5537e6b1bcdd468dd022487aa007/evals/runs/legacy/2026-12-21-0132-m1pro-16g-sales-report-single-pi-qwen-35b-fast/checks/hidden-report-checks.txt). The [recommendation rule](https://github.com/tchekov/bonsai-mac/blob/0ba7b8216b5f5537e6b1bcdd468dd022487aa007/evals/problems/sales-report/check/check_report.py#L165-L167) required three list items of at least 25 characters. How much extra business would the rewards bring in, and would the margin cover the cost?
 

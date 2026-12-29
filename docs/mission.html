@@ -155,7 +155,7 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
  .wrap{width:100%;min-height:0}header{height:48px}.tools,footer button,footer a,dialog,.light{display:none}
  .tabs,.layer .icon{display:none}
  .layer:is(:hover,[aria-pressed=true]){box-shadow:none;background:none;border-color:var(--line)}
- footer a[href$="research-layers.html"]{display:inline;text-decoration:underline}
+ footer a[href$="review-loop.html"]{display:inline;text-decoration:underline}
  main{padding:16px 0}h1{font-size:42px}.lede{font-size:16px}.layout{margin-top:16px;grid-template-columns:1.51fr 1fr;gap:20px}
  .layer{min-height:70px;padding:8px;gap:8px}.layer b{font-size:17px}.layer .explain{font-size:14px}
  .panel{padding:19px}.panel p{font-size:15px}.panel h2{font-size:25px}.network{height:120px}
@@ -180,7 +180,7 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
 </header>
 <main>
  <h1>What helps people do <em>better work?</em></h1>
- <p class="lede">Every four hours the M1 searches across disciplines. Each morning the M5 Pro is set to challenge the findings.</p>
+ <p class="lede">The M1 explores. The M5 Pro checks independently. Local Qwen can give a second opinion offline.</p>
  <div class="layout">
   <section class="diagram" aria-label="Six parts of the research mission">
    <svg id="tower" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -196,7 +196,7 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
 </main>
 <footer>
  <div><svg class="icon"><use href="#loop"/></svg><span><strong>I decide what to test.</strong> I can send revised questions back to the M1.</span></div>
- <a class="link" href="research-layers.html">Two Macs, one Lab →</a>
+ <a class="link" href="review-loop.html">Try the review loop →</a>
  <a class="link" id="explore" href="interlinks.html#clinical/checkpoint?graph=kind">Explore Interlinks →</a>
  <button class="link" id="evidence"><svg class="icon"><use href="#book"/></svg>Evidence &amp; sources</button>
 </footer>
@@ -315,17 +315,17 @@ function show(title,body){
 $('#run').onclick=()=>show('How it runs',`
  <p><b>I set the direction.</b> A versioned Markdown file in a private GitHub repository holds the research question. I can edit it from any authorised device.</p>
  <p><b>Every four hours</b>, OpenCode on the M1 checks one revision of the brief and searches public sources. The M1 privately archives each validated pass. At 09:30 Melbourne time it starts selecting findings for the daily briefing.</p>
- <p><b>Cloud reasoning, public evidence.</b> GPT-6.3 Astra reasons over published sources and our public research record. The agent checks what it found against Interlinks, a curated graph of ideas, evidence and conjectures.</p>
- <p><b>At 10:00, or later if asleep,</b> the M5 Pro is scheduled to search independently before reading the private briefing. I weigh the evidence, challenge the conclusions and decide what to try.</p>
+ <p><b>Two hosted researchers.</b> Claude Opus on the M1 looks for ideas. Once the brief arrives, GPT-6.3 Astra on the M5 Pro searches independently before reading the conclusions. It checks a claim and looks for an omission.</p>
+ <p><b>One local reader.</b> After that check, Qwen can read selected public evidence offline on the M5 Pro. It gives its own answer before seeing the other view. I decide which ideas to test.</p>
  <p><a href="research-layers.html#sources">Explore what the M1 reads, layer by layer →</a></p>
- <p><a href="review-loop.html">See where local Qwen joined the review on 26 December →</a></p>
+ <p><a href="review-loop.html">Follow a claim through the review →</a></p>
  <p><a href="https://github.com/tamirlevin/research-wire">Try the open-source version on one computer →</a></p>
- <p class="aside">Both research sessions use the same hosted model and can share blind spots. Client work stays outside the wire.</p>`);
+ <p class="aside">All three readers can share blind spots. Client work stays outside the wire.</p>`);
 $('#evidence').onclick=()=>show('Evidence &amp; sources',`
  <p><b>Advice:</b> “When provisional diagnostic labels become inherited diagnoses”, <i>Diagnosis</i>, 18 Dec 2026. DOI 10.1515/dx-2026-0105. The 19 December wire connected it to advice expiry. A 14 December OpenCode test retained the approved answer after one forced summary. Losing the caveat in the fictional 18-month example is a hypothesis, not an observed failure.</p>
  <p><b>Local AI:</b> Matched ISTA and QUASAR IQ3_XXS trials, 15 Dec 2026. Same coding prompts and 11G Metal budget, alternating order. Coding results alone do not establish general ability. The lab ran these tests, not the research agent.</p>
  <p><b>Other examples:</b> S. Khare, “What happens after an agent pull request merges”, 17 Dec 2026, 200 repositories. TableFree file identity from the 13 December lab record and 19 December briefing. Interlinks excerpt: clinical case → lost caveat? → Qwen handoff.</p>
- <p class="aside"><b>26 December 2026:</b> Morning delivery and the M5 review were verified separately. Then local Qwen read selected public evidence offline. <a href="review-loop.html#morning">What did the extra reader add?</a></p>`);
+ <p class="aside">We’ve tested the handoff through independent review and an offline reading. <a href="review-loop.html#qwen">What did Qwen add?</a></p>`);
 $('#closeModal').onclick=()=>modal.close();
 const fs=$('#fullScreen');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};

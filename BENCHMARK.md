@@ -67,7 +67,7 @@ There were **zero flagged empty mid-thought stops** on the monitored tool/stress
 
 ## Operate the model
 
-Use an Apple Silicon Mac supported by [Splash](https://github.com/incoai/splash/tree/1.8.0) (M3 or newer, macOS 26.4+ for this release). In Terminal:
+**Current profile:** Splash 1.9.3, explicit BF16 activations, ISTA IQ3_XXS with a BF16 lookup table and DFlash2. The `11G` setting is a Metal budget. Total process memory can exceed it. Check [platform requirements](https://github.com/incoai/splash/tree/1.9.3) and the [cache migration notes](https://github.com/incoai/splash/blob/1.9.3/docs/release-notes/1.9.3.md#before-you-update) before installing.
 
 ```sh
 # First installation; the formula is in Inco's tap.
@@ -75,17 +75,18 @@ brew install incoai/tap/splash
 splash --version
 ```
 
-Homebrew installs the version currently offered. The measurements here used **1.8.0** ([release artifacts](https://github.com/incoai/splash/releases/tag/1.8.0), [Homebrew formula at that release](https://github.com/incoai/homebrew-tap/blob/733f0c84105c232fc887143b86f7876c2544ddc7/Formula/splash.rb)). Record any different version rather than silently treating it as the baseline.
+Homebrew installs the version currently offered. Check the version before using this 1.9.3 command. The [original four-quant comparison](#four-quant-benchmark--december-11) used [1.8.0](https://github.com/incoai/splash/releases/tag/1.8.0) with its own settings.
 
 ```sh
 # Start manually; Ctrl+C in this terminal stops the server.
 splash serve \
   --model ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \
-  --language-only --kv-format int8 --max-context 128K \
+  --host 127.0.0.1 --port 8000 --language-only \
+  --activations bf16 --kv-format int8 --max-context 128K --max-memory 11G \
   --max-concurrent-requests 1 --strict-thinking
 ```
 
-A fresh online start downloads the matching draft and model. With Splash 1.8.0 the fresh ISTA selection uses the BF16 table; check the selected filenames against `weights.json`. Older installations can retain a different table. For the recorded installation on the original Mac, add `--offline` to reuse the assembled model without checking the Hub. For a pinned installation see the runner (it passes **both** revisions and the draft ID).
+A fresh online start downloads the matching draft and model. Check the selected files against [weights.json](results/2026-12-11/weights.json). The activation flag controls computation; it does not select the lookup table. Once the files are installed, add `--offline` to skip the Hub check. Other applications and tools can still use the network.
 
 ```sh
 # Second terminal, after Ready
@@ -95,7 +96,7 @@ curl -fsS http://127.0.0.1:8000/status
 splash pi       # or splash opencode, splash claude or splash codex; client installed separately
 ```
 
-For general chat, open `http://127.0.0.1:8000/`. For API clients the base URL is `http://127.0.0.1:8000/v1`. `--language-only` excludes screenshot input; `--strict-thinking` suppresses stop tokens in opening reasoning, not output limits. `--persistent-cache --max-cache-disk 32G` is an **optional** daily-use setting if you want prefix reuse across restarts; the baseline did not test that setting. Leave expert/PLE sizing automatic for the initial comparison. See [server and storage settings](https://github.com/incoai/splash/blob/1.8.0/docs/server.md).
+For general chat, open `http://127.0.0.1:8000/`. For API clients the base URL is `http://127.0.0.1:8000/v1`. `--language-only` excludes screenshot input. `--strict-thinking` suppresses stop tokens in opening reasoning; output limits still apply. See [server and storage settings](https://github.com/incoai/splash/blob/1.9.3/docs/server.md).
 
 ### Local paths (defaults on the recorded machine)
 

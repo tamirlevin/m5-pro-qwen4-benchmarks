@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Can a research lab learn to ask better questions? · The 24 GB Lab</title>
-<meta name="description" content="I asked Qwen to review the case for replacing it. Follow the first offline trial, then see how a question from a sales report changed the way we read a coding study.">
-<meta property="og:title" content="Can a research lab learn to ask better questions?">
+<title>Who checks the research? · The 24 GB Lab</title>
+<meta name="description" content="Follow a claim from the M1 to an independent search on the M5 Pro, an offline reading by Qwen and a human decision. Try the route when a step has to wait.">
+<meta property="og:title" content="Who checks the research? · The 24 GB Lab">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html">
 <meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.png">
@@ -109,6 +109,8 @@ body:not(.ready) .pilot{display:block}
 }
 @media(max-width:380px){
  .orbit button{font-size:14px;padding:6px 8px}
+ .orbit button:nth-of-type(3){left:72%}
+ .orbit button:nth-of-type(4){left:28%}
  .orbit .core{top:49%}
  .orbit button:first-of-type{top:10%}
  .core b{font-size:16px}
@@ -123,6 +125,27 @@ body:not(.ready) .pilot{display:block}
  .reading h2{font-size:23px}
  .reading p,.words p{font-size:16px}
 }
+.route-choice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:12px 20px}
+.route-choice button{border:1px solid #7797a7;background:transparent;color:white;font:600 15px/1.2 system-ui;border-radius:28px;min-height:44px;padding:9px 16px;cursor:pointer}
+.route-choice button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#092338}
+.route-choice button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.orbit button:disabled{opacity:.4;cursor:default}
+.reading .label{line-height:1.5}
+.words details{margin-top:22px}
+.words summary{cursor:pointer;color:var(--teal);font-weight:650;padding:10px 0}
+.repair{margin:28px 0;font-variant-numeric:tabular-nums;break-inside:avoid}
+.repair label,.repair .total{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.repair label{font-weight:650}
+.repair output,.repair b{white-space:nowrap}
+.repair input{display:block;width:100%;margin:2px 0;height:42px;accent-color:var(--teal)}
+.repair .rail{display:block;height:13px;margin:6px 0 15px}
+.repair .rail i{display:block;background:#00695e}
+.repair .rail:last-of-type i{background:#536e82}
+.repair strong{display:block;border-top:1px solid #ceded8;padding-top:14px;font-size:20px}
+body:not(.ready) .repair input{display:none}
+body:not(.ready) .route-choice{display:none}
+@media(max-width:500px){.route-choice{gap:6px}.route-choice button{font-size:13px;padding:8px 10px}}
+@media print{.route-choice,.reading .exception{display:none}.reading article[hidden]{display:block}}
 </style>
 </head>
 <body>
@@ -130,12 +153,17 @@ body:not(.ready) .pilot{display:block}
  <div class="night">
   <header class="wrap">
    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M0 8 16 0l16 8-16 8Z"/><path d="m0 16 4-2 12 6 12-6 4 2-16 8Z" opacity=".8"/><path d="m0 24 4-2 12 6 12-6 4 2-16 8Z" opacity=".55"/></svg>The 24 GB Lab</a>
-   <nav aria-label="Research"><a href="research-layers.html">Two Macs</a><a href="#lesson">Follow a lesson ↓</a></nav>
+   <nav aria-label="Research"><a href="research-layers.html">Two Macs</a><a href="#turbo">Try the numbers ↓</a></nav>
   </header>
   <div class="wrap hero">
-   <span class="kicker">Field notes · 26 December 2026</span>
-   <h1>Can a research lab learn to ask <em>better questions?</em></h1>
-   <p class="lead">I asked the AI on my laptop to review the case for replacing it. Qwen agreed with both researchers. Then it asked a question they’d missed.</p>
+   <span class="kicker">Two Macs · Three perspectives</span>
+   <h1>Who checks <em>the research?</em></h1>
+   <p class="lead">One Mac finds a claim. The other looks for reasons to doubt it. Then I can ask Qwen, running offline on my laptop, what we missed.</p>
+   <div class="route-choice" role="group" aria-label="Choose a review scenario">
+    <button type="button" aria-pressed="true">Full review</button>
+    <button type="button" aria-pressed="false">Brief delayed</button>
+    <button type="button" aria-pressed="false">Qwen skips</button>
+   </div>
   </div>
   <figure class="wrap pilot" id="morning" aria-label="Follow the five stages of the morning review">
    <div class="orbit" role="group" aria-label="Choose a stage">
@@ -159,43 +187,56 @@ body:not(.ready) .pilot{display:block}
       <path d="M241 31l10 7-10 7" transform="rotate(324 250 204)" stroke="#65f6ca"/>
      </g>
     </svg>
-    <div class="core"><b>One morning</b><span>Melbourne time</span></div>
+    <div class="core"><b>Full review</b><span>Follow a claim</span></div>
     <button type="button" style="--x:50%;--y:9%;--tone:var(--sea)" aria-controls="discover"><span>01</span>M1 finds</button>
     <button type="button" style="--x:81%;--y:37%;--tone:var(--sky)" aria-controls="review"><span>02</span>M5 checks</button>
-    <button type="button" style="--x:69.5%;--y:83%;--tone:var(--sun)" aria-controls="qwen"><span>03</span>Qwen asks</button>
+    <button type="button" style="--x:69.5%;--y:83%;--tone:var(--sun)" aria-controls="qwen"><span>03</span>Qwen reads</button>
     <button type="button" style="--x:30.5%;--y:83%;--tone:var(--sky)" aria-controls="verify"><span>04</span>M5 verifies</button>
     <button type="button" style="--x:19%;--y:37%;--tone:var(--sea)" aria-controls="decide"><span>05</span>I decide</button>
    </div>
    <div class="reading">
-    <div aria-live="polite" aria-atomic="true">
-     <article id="discover"><span class="label">01 / M1 · 09:30</span><h2>A challenger pulls ahead</h2>
-      <p>The M1 searches every four hours. In its morning briefing, it flagged a coding index: 69.45 for Magnitude Glimmer versus 60.30 for the Qwen4 build I use. Would swapping models save me work?</p></article>
-     <article id="review"><span class="label">02 / M5 Pro · 10:00</span><h2>What did they measure?</h2>
-      <p>The M5 checked the original rows. Different GPUs, unequal repeat counts and a different tool setup. Neither score told me how much I’d have to fix on my 24 GB Mac. We recorded a recommendation to keep Qwen before asking it.</p></article>
-     <article id="qwen"><span class="label">03 / Offline pilot · 10:30</span><h2>How much of 128K do I use?</h2>
-      <p>Qwen read 11 public source excerpts without web access or tools. Only after it answered did it see the other view. It asked how much of the available context my long revisions actually fill.</p></article>
-     <article id="verify"><span class="label">04 / M5 Pro · Check the record</span><h2>Somewhere in the middle</h2>
-      <p>Qwen offered two possibilities: under 32K tokens or close to 131,072. In one earlier coding session, cached input alone reached 77,760 tokens. That’s a third possibility. One session can’t tell me what’s typical.</p></article>
-     <article id="decide"><span class="label">05 / Human judgement</span><h2>Keep the question</h2>
-      <p>Qwen was willing to switch after a short memory check and 15 tool-call repeats. I’d still need to know whether the new model followed a changed instruction through to the finished work. I kept Qwen. I can send a revised question back to the M1.</p></article>
+     <div aria-live="polite" aria-atomic="true">
+     <article id="discover"><span class="label">01 / M1 · Claude Opus</span><h2>Find something I might miss</h2>
+      <p>Every four hours the M1 explores public sources before looking at my tips. It brings the strongest leads together in one private morning briefing. Take a setting called Turbo. It saved 36 minutes on 30 maths problems. How many answers could I use?</p></article>
+     <article id="review"><span class="label">02 / M5 Pro · GPT-6.3 Astra</span><h2>Look before reading the brief</h2>
+      <p>Once the briefing arrives, a fresh reviewer searches independently before seeing the conclusions. It checks a claim against the original source and looks for an omission. Turbo left eight problems unfinished, up from two. The M5 records its advice before asking Qwen.</p></article>
+     <article id="qwen"><span class="label">03 / M5 Pro · Local Qwen</span><h2>Give it the evidence first</h2>
+      <p>After the review, Qwen can take one useful case. It reads selected public excerpts offline, without tools or the other verdict. Once it answers, it sees the competing view and can challenge it. It cannot discover a source we left out.</p></article>
+     <article id="verify"><span class="label">04 / M5 Pro · Check the answer</span><h2>Did Qwen change the decision?</h2>
+      <p>The M5 checks Qwen’s objections against the original sources. Qwen thought the author had made a narrower claim. The full report contained the stronger claim in a sentence the excerpts left out.</p></article>
+     <article id="decide"><span class="label">05 / Human judgement</span><h2>Choose what to try</h2>
+      <p>I decide whether to test an idea, change my setup, publish a finding or leave it open. I can send a sharper question back to the M1: how long does it take to finish the same amount of work correctly?</p></article>
+     <div class="exception" id="exception" hidden><span class="label"></span><h2></h2><p></p></div>
     </div>
     <div class="advance"><span id="position"></span><button type="button" id="next">Next stage →</button></div>
    </div>
-   <figcaption>The M1 and M5 use the same hosted model. The M5 aims to search independently first, but it had already seen some of that morning’s findings. Qwen saw a selection of the evidence. All three readings can share a blind spot.</figcaption>
+   <figcaption>The M1 starts preparing the brief at 09:30 Melbourne time. The M5 checks from 10:00 and the local reading can follow from 11:00. Each step waits for the previous one. The two hosted researchers can still share sources and blind spots.</figcaption>
   </figure>
  </div>
- <section class="words">
-  <span class="kicker">One local run · 2 min 40 s</span>
-  <h2>What did the extra reader buy me?</h2>
-  <p>A question I could check against my own records, and a reminder to check the reader too. A tool can have the right name and still get the wrong instructions.</p>
-  <p>We also gave Qwen two fictional notices quoting the same $45 fee. Only the issuing authority’s register changed. Qwen held the claim when the notice was withdrawn and accepted it when active. It cited the register both times.</p>
-  <p>From 27 December the M5 is scheduled to offer Qwen one fresh case at 11:00 Melbourne time or later. It can skip the day if the review is incomplete, the Mac is busy or there’s no useful case. <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-26/README.md">Read the pilot results and limitations.</a></p>
+  <section class="words" id="turbo">
+  <span class="kicker">What the extra reader adds</span>
+  <h2>Would I turn on Turbo?</h2>
+  <p>In <a href="https://github.com/LocalMaxxer/LocalMaxxer/issues/56">one test on a Windows workstation</a>, Turbo finished 22 of 30 problems correctly in 80.7 minutes. With Turbo off, the same machine finished 28 in 116.7 minutes. What if I need all 30?</p>
+  <figure class="chart repair" aria-label="Estimated time to finish all 30 problems">
+   <label for="cost">Time to finish one problem <output id="minutes" for="cost">6 min</output></label>
+   <input id="cost" type="range" min="0" max="12" value="6" step="0.5" aria-describedby="assumption">
+   <div class="total">Turbo on <b>128.7 min</b></div>
+   <span class="rail"><i style="--value:71.5%"></i></span>
+   <div class="total">Turbo off <b>128.7 min</b></div>
+   <span class="rail"><i style="--value:71.5%"></i></span>
+   <strong id="difference" aria-live="polite">At six minutes each, the time saving disappears.</strong>
+   <figcaption id="assumption">The report didn’t measure repair time. This estimate assumes I finish the missing answers one at a time at the same average cost in both modes. <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-29/README.md">Check the calculation.</a></figcaption>
+  </figure>
+  <p>We put this case through the review on my laptop. Qwen agreed with leaving Turbo off for this job. It asked whether a program could reliably spot a bad draft or someone would have to read each one.</p>
+  <p>That’s useful to ask. It didn’t change the decision. The six-minute calculation came from checking the figures again after Qwen answered.</p>
+  <p>In <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-26/README.md">a different comparison</a>, I asked Qwen whether to replace it. It asked how much of the available context my work actually used. That was a question I could check against my own records.</p>
+  <details><summary>What happens if a step is missing?</summary><p>The M5 waits for a late briefing. An incomplete review cannot go to Qwen. If the laptop is busy or there’s no suitable case, I can use the independent review on its own. A skipped reading carries no verdict.</p></details>
  </section>
  <section class="case" id="lesson" aria-labelledby="lesson-title">
   <div class="wrap">
-   <span class="kicker">A separate finding · Before the Qwen pilot</span>
+   <span class="kicker">How a question travels</span>
    <h2 id="lesson-title">From a sales report to a coding test</h2>
-   <p class="lead">The M1 had already tried reusing a lesson. Follow the question from one field to another.</p>
+    <p class="lead">Can a question that exposed a weak recommendation help us judge a different kind of work?</p>
    <ol class="trail">
     <li><span class="phase">01 / A blind spot</span><h3>25 out of 25</h3><p>A sales report passed every check. It said loyalty rewards should pay for themselves. The grading rule counted recommendations and checked their length. It never tested the economics.</p></li>
     <li><span class="phase">02 / A better question</span><h3>What could still be wrong?</h3><p>Even if the figures are right, which decision could be wrong? Repeat purchases tell me little about how much extra business a reward would generate.</p></li>
@@ -230,27 +271,85 @@ body:not(.ready) .pilot{display:block}
   <h2>Did the Lab get better?</h2>
   <p>We’ve seen a question travel from sales to software. We still don’t know whether an ordinary review would have spotted the same thing in the same time.</p>
   <div class="proposal"><span class="label">Proposed comparison · Still untested</span>Give two reviewers fresh cases, the same evidence and equal time. Give only one the extra question. Hide which method each used when scoring the answers. Count consequential errors caught, false alarms and time spent checking. Include sound advice that should be left alone.</div>
-  <p>That’s the part of recursive self-improvement I want to test here. Can yesterday’s mistake make tomorrow’s review more useful, even when the model stays the same?</p>
+   <p>Can yesterday’s mistake make tomorrow’s review more useful, even when the model stays the same?</p>
   <p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/research/review-loop.md">Trace the evidence and the proposed test →</a></p>
  </section>
 </main>
 <footer class="wrap"><a href="research-layers.html">← Two Macs, one Lab</a><a href="mission.html">Research Wire</a><a href="interlinks.html#brief/review?graph=kind">Interlinks</a><a href="#morning">Morning review ↑</a></footer>
 <script>
 const stages = Array.from(document.querySelectorAll('.orbit button'));
+const descriptions = stages.map(b => document.getElementById(b.getAttribute('aria-controls')));
 const next = document.querySelector('#next');
-let current = 0;
+const modes = Array.from(document.querySelectorAll('.route-choice button'));
+const extra = document.querySelector('.exception');
+const paths = [[0,1,2,3,4],[0,1],[0,1,2,4]];
+const exceptions = {
+ '1:1':['M5 Pro · Waiting','The brief hasn’t arrived','The M5 waits for a verified delivery. A sleeping laptop can pick up the brief later. Until the independent review is complete, Qwen has no assignment.'],
+ '2:2':['Local Qwen · Skipped','No local verdict today','The review is complete, but there may be no useful case or the Mac may be busy. The independent review stands on its own. Nothing is counted as agreement.'],
+ '2:4':['Human judgement','Decide with one review','I know which check is missing. I can act on the verified evidence, request a stronger test or leave the question open.']
+};
+let current = 0, mode = 0;
 function selectStage(index) {
+  const path=paths[mode];
+  if(!path.includes(index)) return;
   current = index;
+  const exception=exceptions[mode+':'+index];
+  extra.hidden=!exception;
+  if(exception) [...extra.children].forEach((el,i)=>el.textContent=exception[i]);
   stages.forEach((button, i) => {
+    button.disabled=!path.includes(i);
     button.setAttribute('aria-pressed', i === index);
-    document.getElementById(button.getAttribute('aria-controls')).hidden = i !== index;
+    descriptions[i].hidden = i !== index || !!exception;
+    button.setAttribute('aria-controls',exceptions[mode+':'+i] ? extra.id : descriptions[i].id);
   });
-  document.querySelector('#position').textContent = `Stage ${index+1} of ${stages.length}`;
-  next.textContent = index === stages.length-1 ? 'Back to the start ↻' : 'Next stage →';
+  document.querySelector('#position').textContent = `Step ${path.indexOf(index)+1} of ${path.length}`;
+  next.textContent = index === path.at(-1) ? (mode===1?'Brief arrives →':'Start again ↻') : 'Next stage →';
 }
-stages.forEach((button, i) => button.addEventListener('click', () => selectStage(i)));
-next.addEventListener('click', () => selectStage((current+1) % stages.length));
-selectStage(2);
+function scenario(i,step){
+  mode=i;
+  modes.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  document.querySelector('.core b').textContent=['Full review','Waiting','No verdict'][i];
+  document.querySelector('.core span').textContent=['Follow a claim','For the brief','From Qwen'][i];
+  stages[2].lastChild.nodeValue=i===2?'Qwen skips':'Qwen reads';
+  stages[1].lastChild.nodeValue=i===1?'M5 waits':'M5 checks';
+  selectStage(step);
+}
+function showReading(){
+  if(matchMedia('(max-width:850px)').matches){
+    document.querySelector('.reading').scrollIntoView({block:'nearest'});
+  }
+}
+modes.forEach((button,i)=>button.onclick=()=>{
+  scenario(i,i);
+  showReading();
+});
+stages.forEach((button, i) => button.addEventListener('click', () => {
+  selectStage(i);
+  showReading();
+}));
+next.addEventListener('click', () => {
+  if(mode===1 && current===1) return scenario(0,1);
+  const path=paths[mode];selectStage(path[(path.indexOf(current)+1)%path.length]);
+});
+const linkedStage=descriptions.findIndex(el=>location.hash==='#'+el.id);
+scenario(0,Math.max(0,linkedStage));
+
+const cost=document.querySelector('#cost');
+function estimate(){
+  const minutes=cost.valueAsNumber;
+  document.querySelector('#minutes').textContent=`${minutes} min`;
+  const totals=[80.7+8*minutes,116.7+2*minutes];
+  document.querySelectorAll('.repair .total b').forEach((label,i)=>{
+    label.textContent=`${totals[i].toFixed(1)} min`;
+    label.parentElement.nextElementSibling.firstElementChild.style.setProperty('--value',`${totals[i]/180*100}%`);
+  });
+  const saving=36-6*minutes;
+  document.querySelector('#difference').textContent=saving===0
+    ? 'At six minutes each, the time saving disappears.'
+    : `Turbo ${saving>0?'on':'off'} saves ${Math.abs(saving)} minutes.`;
+}
+cost.addEventListener('input',estimate);
+estimate();
 
 const policies = document.querySelectorAll('.toggle button');
 const counts = [[12,13,9,8],[11,14,7,9]];

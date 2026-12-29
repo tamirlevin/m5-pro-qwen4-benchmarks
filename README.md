@@ -16,11 +16,9 @@ That's the question I'm left with: how much time does AI save me once I count th
 
 ## What I run on the Mac
 
-I’ve kept **Qwen4-35B-A3B (ISTA IQ3_XXS)** with OpenCode and Splash 1.8.0 on an M5 Pro. I use text only, a 128K context and one request at a time. Splash reads a large lookup table from the SSD as needed. That’s how the two main model files can occupy 56.5 GB on disk and still run on a 24 GB Mac.
+I run **Qwen4-35B-A3B (ISTA IQ3_XXS)** with OpenCode and Splash 1.9.3 on a 24 GB M5 Pro. I use BF16 activations, INT8 KV, text only, a 128K context and one request at a time. Splash reads a large lookup table from the SSD as needed. That’s how the two main model files can occupy 56.5 GB on disk and still run on this Mac.
 
 [Run it on your Mac](BENCHMARK.md#operate-the-model) · [Compare four Qwen builds](BENCHMARK.md#four-quant-benchmark--december-11) · [Qwen4 and Neutrino-2 results](results/2026-12-24/method.md)
-
-[![Open the interactive workstation guide. Seven layers connect OpenCode, tools, project knowledge, Splash, Qwen4, memory and the M5 Pro.](docs/workstation-preview.webp)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html)
 
 The [interactive workstation guide](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/how-it-works.html) uses recorded examples. You can explore the memory settings and inspect the harbour survey evidence in your browser without downloading a model. For offline use, [download the HTML file](docs/how-it-works.html) using **Download raw file**.
 
@@ -35,15 +33,20 @@ The [interactive workstation guide](https://tamirlevin.github.io/m5-pro-qwen4-be
 
 ## How I choose what to test next
 
-There’s [a second experiment inside the first](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html). How much research can I hand over and still catch the mistakes that matter?
+[Follow a claim through the interactive review](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html) · [Inspect the evidence and limits](research/review-loop.md)
 
-**26 December · [Can a research lab learn to ask better questions?](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html)** I asked Qwen to review the case for replacing it. Follow that morning’s review, then see how a question from a sales report changed the way we read a coding study. [Pilot measurements](results/2026-12-26/)
+| Who | What happens | What can go wrong |
+|---|---|---|
+| M1 · Claude Opus | Searches public sources every four hours, then compares its findings with my leads. Sends one private morning briefing. | The search can miss a relevant source. |
+| M5 Pro · GPT-6.3 Astra | Searches independently before reading the conclusions. Checks an important claim and an omission. | Different models can rely on the same weak source. |
+| M5 Pro · local Qwen | Reads selected public excerpts offline, answers, then sees the competing view. | It can challenge the reasoning but cannot retrieve missing evidence. |
+| Me | Check what would change the decision, choose what to test and send better questions back. | More reviews can take more time than they save. |
 
-[![Who watches the watchers? The M1 explores across disciplines every four hours and prepares a daily briefing. The M5 Pro checks the evidence. I decide what to test.](docs/two-macs.svg)](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html)
+We’ve tested the handoff through local Qwen. The M5 waits for the briefing, and Qwen needs a completed review. A busy Mac or an unsuitable case can mean no local verdict. [See the two Macs at work](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html).
 
 [Research Wire](https://github.com/tamirlevin/research-wire) is now the Lab’s second open-source project. Try a fictional morning on one computer, without an account. Follow a result from the first claim to a correction and a second opinion. Then [see which mistake got through in a separate test](https://github.com/tamirlevin/research-wire/blob/main/EVALUATION.md).
 
-[Explore what the M1 reads](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources) · [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) · [Trace decisions in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind) · [Earlier experiments](HISTORY.md)
+[Explore what the M1 reads](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/research-layers.html#sources) · [Research Wire](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission.html) · [Trace decisions in Interlinks](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#brief/review?graph=kind)
 
 ## Free to use and adapt
 
