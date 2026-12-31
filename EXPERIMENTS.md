@@ -2,20 +2,25 @@
 
 ## Current queue
 
-**Everyday setup:** [ISTA Qwen4 IQ3_XXS on Splash 1.9.3](BENCHMARK.md#operate-the-model), explicit BF16 activations, text only, 128K, OpenCode.
+1. **Does a second reader earn its time?** Check whether [public web research](results/2026-12-30/) accounts for later evidence and applies it to the right system. Count verified corrections, misses, false alarms and human checking time. The [offline case](results/2026-12-29/) had different inputs.
+2. **Can a recurring mistake become a reliable check?** Use the [timetable](results/2026-12-29/timetable.md) and [checker attribution](results/2026-12-31/) to define what an agent should catch and what it should leave alone. A [blinded comparison](research/review-loop.md#what-would-count-as-improvement) with an ordinary second read is still a proposal.
 
-**Does a second opinion help?** The [offline reading](results/2026-12-29/) reached the same decision and raised a false objection. Track verified corrections, false alarms and human checking time. [Comparing two review methods on fresh cases](research/review-loop.md#what-would-count-as-improvement) remains a proposal.
+[Current setup](BENCHMARK.md#operate-the-model) · [Research guide](research/) · [Completed work](HISTORY.md)
+
+## Earlier proposals and reference material
+
+Everything below is background. An earlier proposal does not authorise an experiment.
 
 **[What would make me switch?](research/what-counts.md)** Magnitude Glimmer IQ3_XXS is a candidate for a matched assignment if it fits safely. Check the whole job, including human repair. Separately, [test whether an available skill changes the work](research/harness.md#did-the-agent-use-the-skill). Both are proposals. [QUASAR tied on coding](results/2026-12-15/).
 
-1. **Quality after handoffs.** [Baseline completed](results/2026-12-14/README.md): OpenCode CLI reasoning replay, early compaction, rendered image delivery and a project skill. Start with [orientation before production](research/README.md#orientation-before-production--14-december-2026) on a fictional brief. Then inject a contradictory revision after a checkpoint and score evidence retention, appropriate abstention, corrections and human repair time in a dashboard and editable deck. Repeat with new data. Treat speed as secondary.
+1. **Quality after handoffs.** [Baseline completed](results/2026-12-14/README.md): OpenCode CLI reasoning replay, early compaction, rendered image delivery and a project skill. Start with [orientation before production](research/notes-2026-12.md#orientation-before-production--14-december-2026) on a fictional brief. Then inject a contradictory revision after a checkpoint and score evidence retention, appropriate abstention, corrections and human repair time in a dashboard and editable deck. Repeat with new data. Treat speed as secondary.
 2. **Measure reliability before optimising.** Preserve synthetic final answers and score formatting, source IDs and the effect of signed corrections separately. Repeat the short controls with [quality_loop.py](quality_loop.py); compare with a longer natural-compaction task. Compare high vs low on harder assignments using [the effort protocol](research/qwen4-reading.md). Track skipped and failed trials as well as successes.
 3. **Reuse OpenCode first.** Keep the [harness comparison](research/harness.md) in reserve. Revisit DSH or custom orchestration only for a specific measured gap. Prioritise workflow quality over more infrastructure.
 4. **Continue knowledge and coding controls.** Test adaptive expansion and hybrid retrieval against [expanded BM25](#public-retrieval-check--hotpotqa--december-13), scoring final evidence-backed answers separately. Repeat the matched coding comparison of Splash versions. Sections 2–3 remain deferred; recheck feasibility before downloads.
 
 ## Visual production and quality assurance
 
-**Reuse first.** Compare [existing PowerPoint skills](research/README.md#portable-presentation-production--14-december-2026) with the local baseline before writing more layout code. Build interactive HTML and editable PPTX from the same approved findings. Test which format better supports a decision, a challenge to the evidence and a subsequent edit.
+**Reuse first.** Compare [existing PowerPoint skills](research/notes-2026-12.md#portable-presentation-production--14-december-2026) with the local baseline before writing more layout code. Build interactive HTML and editable PPTX from the same approved findings. Test which format better supports a decision, a challenge to the evidence and a subsequent edit.
 
 **Planned.** Does inspecting the rendered result help a local agent deliver clearer, more accurate work with fewer human corrections? [AI Signal and the first vision trial](results/2026-12-13/) establish two separate capabilities: operating a browser through text and answering simple questions about pixels. Neither establishes design judgement.
 

@@ -8,7 +8,9 @@ The laptop I use for work can also question the advice I get about it. That open
 
 The M1 searches widely. The M5 makes an independent shortlist before opening the conclusions, checks a consequential claim and looks for omissions. For one suitable question the M5 records a recommendation and selects public evidence. Qwen reads the excerpts offline, gives its answer and only then sees a competing view. The M5 checks objections against the originals. I decide whether anything changes.
 
-That gives Qwen a separate first judgement. The evidence selection is shared. Qwen cannot search outside it. If the review is incomplete, the laptop is busy or there is no useful case, there may be no local verdict.
+That gives Qwen a separate first judgement. The offline reader cannot search beyond the excerpts. If the review is incomplete, the laptop is busy or there is no useful case, there may be no local verdict.
+
+**Public web experiment.** Give local Qwen a choice of public leads and let Pi retrieve the evidence it asks for. Keep the other verdict out of the assignment. Check the answer against primary sources afterwards. Two limits matter: [a correction can disappear between retrieval and reading](../results/2026-12-30/), and [the right figures can be attached to the wrong intervention](../results/2026-12-31/). The tasks differ from the offline reviews, so we cannot estimate a gain from web access.
 
 | Question | What the extra reader contributed | Limit |
 |---|---|---|

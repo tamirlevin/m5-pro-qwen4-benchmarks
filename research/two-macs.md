@@ -26,7 +26,9 @@ The M1 uses Claude Opus and the M5 uses GPT-6.3 Astra for these searches. Both a
 
 ## A second opinion on the same laptop
 
-From 11:00 a completed review can lead to one local reading. Qwen4 reads selected public evidence offline and answers before seeing the other view. Then it can challenge that view. The M5 checks any objections against the sources. Without a suitable case or a free machine, the independent review stands on its own.
+From 11:00 a completed review can lead to one local reading. In the ordinary offline review, Qwen4 reads selected public evidence and answers before seeing the other view. Then it can challenge that view. The M5 checks any objections against the sources. Without a suitable case or a free machine, the independent review stands on its own.
+
+In the [public web experiment](../results/2026-12-30/), Pi gives local Qwen tools to investigate a lead it selects itself. It receives public links without the review or its conclusions. Web requests leave the laptop; private work stays out of the research workspace.
 
 In a [test of this handoff](../results/2026-12-29/), an excerpt left out the sentence needed to settle one objection. That made it easy to see why the last check matters. [How we judge a second opinion](review-loop.md)
 

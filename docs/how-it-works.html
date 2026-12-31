@@ -26,7 +26,8 @@ svg{display:block}
 .wrap{width:min(92%,1400px);margin:auto}
 header{background:white;border-bottom:1px solid var(--line)}
 .head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:clamp(66px,8vh,84px)}
-.brand{font-weight:720;font-size:23px;letter-spacing:-.05em;gap:10px;white-space:nowrap}
+.brand{font-weight:720;font-size:23px;letter-spacing:-.05em;gap:10px;white-space:nowrap;color:inherit;text-decoration:none}
+.brand:hover{text-decoration:underline}
 .brand small{border-left:1px solid var(--line);font-weight:500;font-size:14px;letter-spacing:0;color:var(--muted);padding-left:16px;margin-left:6px}
 nav{display:flex;background:#edf2f5;gap:3px;padding:4px;border-radius:13px}
 nav button{padding:10px 17px;border-radius:9px;color:var(--muted);font-size:14px}
@@ -370,10 +371,10 @@ dialog a{color:var(--green)}
   <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
 </defs></svg>
 <header><div class="head wrap">
-  <div class="brand flex">
+  <a class="brand flex" href="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/" aria-label="Back to The 24 GB Lab">
     <svg width="34" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#10344d" d="m1 24 17 9 17-9-5-2.7L18 28 6 21.3Z"/><path fill="#00867d" d="m1 17 17 9 17-9-5-2.7L18 21 6 14.3Z"/><path fill="#24bda7" d="m1 10 17-9 17 9-17 9Z"/></svg>
-    Local AI lab<small>Apple M5 Pro</small>
-  </div>
+    The 24 GB Lab<small>Apple M5 Pro</small>
+  </a>
   <nav aria-label="Explore the setup">
     <button aria-controls="architecture" aria-pressed="true"><svg class="icon"><use href="#stack"/></svg>Architecture</button>
     <button aria-controls="flow" aria-pressed="false"><svg class="icon"><use href="#routeIcon"/></svg>How it works</button>
@@ -466,12 +467,12 @@ const number = i => String(i+1).padStart(2,'0');
 const pressed = (buttons,index) => buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
 const layers = [
   {
-    name:'Human interaction',sub:'OpenCode · Desktop or terminal',icon:'user',colours:['#97fbd7','#29d4ac','#09ac9e','#007a78','#044d49'],
+    name:'Human interaction',sub:'OpenCode or Pi',icon:'user',colours:['#97fbd7','#29d4ac','#09ac9e','#007a78','#044d49'],
     title:'You define what a good result looks like.',
-    body:'Write a brief, choose the local Splash provider and decide what the agent may do. OpenCode is the interface. Qwen is the model behind it.',
+    body:'I use OpenCode for project work and Pi for focused tasks. Both can send a brief to Qwen through Splash on this Mac. I choose which tools they may use.',
     cue:'Try a precise instruction',visual:'$500 budget → warn at $501',
     example:'“Add a budget warning. Show me a passing test at the limit and another one just above it.”',
-    extra:`<p>OpenCode provides a desktop interface and a command line. The project, chosen provider and model determine what runs. A local model does not make every tool local.</p>
+    extra:`<p>OpenCode provides a desktop interface and a command line. Pi runs in the terminal. The illustrated request follows OpenCode. Each client controls which tools the model can use.</p>
       <h3>The review point</h3><p>Inspect the changes and run independent checks before accepting the work. For judgement tasks, ask which evidence could change the conclusion.</p>`
   },
   {
@@ -482,7 +483,7 @@ const layers = [
     example:'Extending an existing ledger took 14 minutes 58 seconds. One edit failed along the way.',
     extra:`<p>OpenCode is the client. It manages the conversation and tool permissions. Qwen produces text or a structured request for an action; it has no direct access to the disk.</p>
       <h3>What we recorded</h3><p>On 12 December, 40 replies requested tools and one ended the task. Two separate compactions shortened the conversation. The extension continued earlier work; it was not a from-scratch build.</p>
-      <h3>Version matters</h3><p>That session recorded OpenCode 2.4.3. The later 16 December QA run used 2.5.1.</p>`
+      <h3>Check the result</h3><p>A tool can report success while a control on the page still does nothing. Try the <a href="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/#timetable">timetable example</a>.</p>`
   },
   {
     name:'Knowledge & context',sub:'Project files, search & compaction',icon:'folder',colours:['#a2f1ef','#48c9dd','#138eaa','#087991','#075669'],
@@ -1001,9 +1002,9 @@ const notes={
   --host 127.0.0.1 --port 8000 --language-only \\
   --activations bf16 --kv-format int8 --max-context 128K --max-memory 11G \\
   --max-concurrent-requests 1 --strict-thinking</pre>
-    <p>Once ready, run <code>splash opencode</code> in another terminal. Confirm that the selected provider is <code>splash</code>. Stop the server with Ctrl+C in its terminal.</p>
+    <p>Once ready, run <code>splash opencode</code> or <code>splash pi</code> in another terminal. Confirm that the client is using the local Splash server. Stop the server with Ctrl+C in its terminal. <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#operate-the-model">Installation and checks ↗</a></p>
     <h3>Before using sensitive material</h3><p>The offline flag skips the model hub check. It does not block network access by other software. See Privacy for the boundary.</p>`],
-  privacy:['Privacy','What stays on this Mac?',`<p>When OpenCode uses the local Splash provider, inference happens on the Mac. The server address is on the loopback interface. This diagram is a standalone file and makes no network requests.</p>
+  privacy:['Privacy','What stays on this Mac?',`<p>When Pi or OpenCode uses the local Splash server, inference happens on the Mac. In the public research experiment, Pi also sends web requests to external sites. I keep private files out of that workspace. This diagram works offline; external links open when you follow them.</p>
     <h3>Check the rest of the path</h3><p>Other providers, web tools, remote integrations and synchronised folders can transmit data. For an isolated session, keep the work in local folders, restrict tools and disconnect external networking.</p>
     <h3>What the field record proves</h3><p>All 41 replies in the recorded ledger extension used Splash. No network capture was taken, so the session record alone cannot prove isolation.</p>`],
   tests:['Test results','What has actually worked?',`<h3>11 Dec · Model selection</h3><p>ISTA IQ3_XXS passed both coding fixtures. A faster alternative missed one. At 98,211 input tokens Qwen decoded at 136.2 tokens/s. This was one pass per build.</p>

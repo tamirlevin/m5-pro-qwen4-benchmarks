@@ -6,7 +6,7 @@
 <title>A 56 GB AI on a 24 GB laptop · The 24 GB Lab</title>
 <meta name="description" content="How a 56.5 GB AI model runs on a laptop with 24 GB of memory, what it can do there, and why I check its answers.">
 <meta property="og:title" content="A 56 GB AI on a 24 GB laptop · The 24 GB Lab">
-<meta property="og:description" content="Getting it to run was the first problem. The next ones were more interesting.">
+<meta property="og:description" content="How much work can I hand to a local AI once I count the time I spend checking it?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/">
 <meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/24gb-lab.png">
@@ -87,6 +87,13 @@ canvas{display:block;width:100%}
 .more nav{flex-wrap:wrap;gap:12px 28px}
 .more nav a{text-decoration:underline}
 .more nav a:hover{color:#0a5348}
+.timetable{display:grid;gap:14px}
+.timetable summary{cursor:pointer;font-weight:600;color:var(--mint);padding-block:6px}
+.timetable summary:focus-visible{outline:3px solid #ed9030;outline-offset:3px}
+.timetable b{font-variant-numeric:tabular-nums}
+.timetable details{border-top:1px solid #365165;padding-top:8px}
+.timetable p{margin:8px 0 0}
+.timetable strong{color:#ffbf80}
 .credit{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .credit img{display:block}
 footer{border-top:1px solid var(--line);gap:20px;padding:30px 0 45px;flex-wrap:wrap}
@@ -135,7 +142,7 @@ footer nav a:hover{color:#0a5348}
     <div class="tag">A field test on an M5 Pro Mac</div>
     <h1>A 56 GB AI<br><span>on a 24 GB laptop</span></h1>
     <div class="cardOnly">Getting it to run was<br>the first problem.</div>
-    <p>It runs entirely on the Mac I already owned, and it can do real work. Getting it to run was the first problem. The next ones were more interesting.</p>
+    <p>Qwen runs on my Mac. It can fix a bug that 147 tests missed. It can also give me a convincing answer backed by the wrong source. How much can I trust it to do?</p>
     <div class="actions">
      <a class="primary" href="#story">Read the story ↓</a>
      <a href="how-it-works.html">How I run AI locally →</a>
@@ -149,7 +156,7 @@ footer nav a:hover{color:#0a5348}
  <article>
   <p class="limit">The limit: memory</p>
   <h2 id="story">Will it fit?</h2>
-  <p>I wanted a capable AI that could work on my documents without sending them anywhere. The one I chose, Qwen4, takes up <strong>56.5 GB</strong>. My laptop has an M5 Pro chip and <strong>24 GB</strong> of memory, and I need some of that memory for everything else I do.</p>
+  <p>I want to work on private documents without sending them off my laptop. The two main files for my copy of Qwen4 take up <strong>56.5 GB</strong> on disk. My M5 Pro Mac has <strong>24 GB</strong> of memory, and I need some of that memory for everything else I do.</p>
   <p>It works because the whole model never has to be in memory at once. About 41 GB of it is a lookup table that stays on the SSD. The rest includes 10,240 small specialists, and only 320 of them work on each token (a word or part of one). A program called Splash keeps as many as it can in memory and <a href="how-it-works.html">fetches the others as they’re needed</a>.</p>
   <figure class="wide">
    <div class="panel">
@@ -157,15 +164,13 @@ footer nav a:hover{color:#0a5348}
     <canvas id="experts" role="img" aria-label="10,240 dots in 40 groups of 256, one for each specialist. 7,406 are bright because there is room for that many in memory. The other 2,834 are dim because they wait on the SSD. As each token is written, eight dots in every group light up."></canvas>
     <div class="key"><span style="--c:#21a88f">Room in memory · 7,406</span><span style="--c:#27496b">Waiting on the SSD · 2,834</span><span style="--c:#fff">Working on this token</span><span style="--c:#ffb454">Fetched from the SSD</span></div>
    </div>
-   <figcaption>Every dot is one specialist. The counts come from my first benchmark. Which ones are in memory changes as it works, so the pattern here is illustrative. It’s also slowed down: the M5 Pro writes about 136 tokens a second. In a later working session, 97% of calls to specialists while writing found them already in memory.</figcaption>
+   <figcaption>Each dot is one specialist. The counts come from a measured run. The pattern is illustrative and slowed down so you can see what changes as Qwen writes.</figcaption>
   </figure>
-  <p>I tried four versions. The fastest failed a coding test, so <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#four-quant-benchmark--december-11">I kept the runner-up</a>. It can read a 98,000-token prompt in under a minute.</p>
-  <p>So it fitted. Was it any use?</p>
+  <p>I use <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#four-quant-benchmark--december-11">the build that passed both coding tests</a> and read a 98,000-token prompt in under a minute. The fastest build at that length failed one test.</p>
 
   <p class="limit">The limit: ability</p>
   <h2 id="work">Can it do real work?</h2>
-  <p>Working without an internet connection, it added budgets, charts and undo to an expense app <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-12/README.md">in 15 minutes</a>. A separate check then found four bugs in the result.</p>
-  <p>Next I gave it a web app I use every day. All 147 of the app’s tests were passing. Qwen wrote a test that showed the Build button sending the same instruction as Republish, then <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-13/README.md#ai-signal">fixed it by changing one line</a>.</p>
+  <p>I use a web app to publish a daily news digest. I need to be able to build an edition without replacing the one that’s live. All 147 tests were passing. Qwen wrote a test that showed the Build button sending the same instruction as Republish, then <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-13/README.md#ai-signal">fixed it by changing one line</a>.</p>
   <figure>
    <div class="panel wire">
     <b>Before</b><code>Build → POST /api/refresh<mark>?republish=1</mark></code>
@@ -173,7 +178,19 @@ footer nav a:hover{color:#0a5348}
    </div>
    <figcaption>What one click on Build asked the server to do. I replayed it in a browser against a simulated service, so nothing went live.</figcaption>
   </figure>
-  <p>I could check both jobs by running the code. What about an answer I couldn’t run?</p>
+  <p>I check the result by doing what a user would do. Here’s why that matters.</p>
+  <figure id="timetable">
+   <div class="panel timetable">
+    <div>Thursday · Pier Quay<br><b>08:15 → Island</b></div>
+    <div>Qwen reported 13 passing checks on a timetable repair. You’re leaving from Pier Quay East. What time can you go?</div>
+    <details>
+     <summary>Switch to Pier Quay East</summary>
+     <p>The page still shows <strong>08:15 → Island</strong>. You should see <b>08:25 → Island</b> and <b>16:55 → Museum</b>.</p>
+     <p>The test called the display function directly. The page only called it when someone changed the day. Changing the stop did nothing.</p>
+    </details>
+   </div>
+   <figcaption>A replay of one result from a <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-29/timetable.md">fictional timetable tested in a browser</a>. With Pi, a terminal app for working with AI, the same model produced a page where both controls worked.</figcaption>
+  </figure>
 
   <p class="limit">The limit: trust</p>
   <h2 id="results">Can I believe it?</h2>
@@ -186,24 +203,21 @@ footer nav a:hover{color:#0a5348}
    <button id="check" type="button" hidden>Check the sources</button>
   </figure>
   <p>I’d removed one document from the first archive: the rule that would settle the question. The right reply was that something was missing. On one attempt Qwen gave me a deadline anyway, <a href="how-it-works.html#failure">backed by a rule for something else</a>.</p>
-  <p>I can click a button and see what it does. A wrong deadline looks exactly like a right one.</p>
+  <p>For a button, I can watch the request. For a deadline, I have to read the rule and check that it covers my records.</p>
 
   <p class="limit">The limit: my attention</p>
-  <h2 id="second-reader">Where it’s going</h2>
-  <p>When I started, the limit was memory. Now it’s how much I can check.</p>
-  <p>So I’ve given <a href="research-layers.html">two Macs different jobs</a>. The Mac at home looks for ideas I wouldn’t think to search for. My laptop checks the evidence independently. Then Qwen can read the evidence offline and give its own answer before it sees the other one.</p>
-  <p>Here’s one claim we checked. A faster setting saved 36 minutes on a batch of maths problems. It also left six more problems unfinished. Would you turn it on?</p>
-  <p><a href="review-loop.html">Follow the review</a> or <a href="review-loop.html#turbo">try your own repair time</a>. I decide what to test and which question to send back.</p>
+  <h2 id="second-reader">How much work can I hand over?</h2>
+  <p>I can generate more work than I have time to check. So I give <a href="research-layers.html">two Macs different jobs</a>. One looks for ideas I might miss. The other checks the evidence independently. I decide what to act on.</p>
+  <p>Qwen can give me a second opinion offline. In a separate experiment, I let it <a href="review-loop.html#correction">look up public sources through Pi</a>. The model runs on my Mac. Those web requests leave it. Private work stays out of the experiment.</p>
+  <p>Here’s the calculation I keep coming back to. A researcher using a Windows workstation saved 36 minutes on a batch of maths problems but left six more unfinished. <a href="review-loop.html#turbo">How long would you spend finishing them?</a></p>
+  <p><strong>How much time do I save once I count the checking and repairs?</strong> That’s the question I’m still testing.</p>
  </article>
  <section class="more" id="benchmark">
   <h2>Inside the 24 GB Lab</h2>
   <nav aria-label="Experiments">
-   <a href="research-layers.html#sources">What the M1 researcher reads</a>
-   <a href="https://github.com/tamirlevin/research-wire">Try Research Wire offline</a>
-   <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/research/what-counts.md">When does the faster writer finish first?</a>
-   <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-24/method.md">How I tested Qwen and Neutrino-2</a>
-   <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#four-quant-benchmark--december-11">Choosing a model for a 24 GB Mac</a>
-   <a href="review-loop.html#lesson">Can a sales report teach us how to judge a coding test?</a>
+   <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/BENCHMARK.md#operate-the-model">Run it on your Mac</a>
+   <a href="review-loop.html">Try the review</a>
+   <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/HISTORY.md">Inspect the evidence</a>
   </nav>
  </section>
  <footer>

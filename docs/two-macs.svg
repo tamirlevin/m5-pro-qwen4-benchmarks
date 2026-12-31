@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
  <title id="title">Who watches the watchers? The 24 GB Lab</title>
- <desc id="desc">The M1 explores public research every four hours and sends a morning brief. The M5 Pro searches independently before reading the conclusions. After review, local Qwen can read the selected evidence offline. I decide what to test and send questions back.</desc>
+ <desc id="desc">The M1 explores public research every four hours and sends a morning brief. The M5 Pro searches independently before reading the conclusions. Local Qwen can give a second opinion on public evidence. I decide what to test and send questions back.</desc>
  <defs>
   <radialGradient id="sea">
    <stop stop-color="#0d565a" stop-opacity=".78"/><stop offset="1" stop-color="#062332" stop-opacity="0"/>
@@ -104,7 +104,7 @@
  <text x="250" y="567" class="label">Explore across disciplines</text>
  <text x="1030" y="567" class="label">Astra checks the claim</text>
  <text x="250" y="601" class="copy">Follow unexpected connections.</text>
- <text x="1030" y="601" class="copy">Qwen can read it offline.</text>
+ <text x="1030" y="601" class="copy">Qwen can weigh in.</text>
  <path d="M55 636h1170" stroke="#355061"/>
  <text x="640" y="687" font-size="27" letter-spacing="-.5" font-weight="500">On the M5, I weigh the evidence. <tspan class="gold" font-weight="700">I decide what to test.</tspan></text>
 </svg>

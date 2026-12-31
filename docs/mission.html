@@ -180,7 +180,7 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
 </header>
 <main>
  <h1>What helps people do <em>better work?</em></h1>
- <p class="lede">The M1 explores. The M5 Pro checks independently. Local Qwen can give a second opinion offline.</p>
+ <p class="lede">The M1 explores. The M5 Pro checks independently. Local Qwen can review excerpts offline or, in a separate experiment, use Pi to check public sources online.</p>
  <div class="layout">
   <section class="diagram" aria-label="Six parts of the research mission">
    <svg id="tower" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -195,7 +195,8 @@ dialog .aside{background:#e0eee8;padding:14px 17px;border-radius:10px;font-size:
  </div>
 </main>
 <footer>
- <div><svg class="icon"><use href="#loop"/></svg><span><strong>I decide what to test.</strong> I can send revised questions back to the M1.</span></div>
+ <div><svg class="icon"><use href="#loop"/></svg><span><strong>I decide what to test.</strong> I send new questions back to the M1.</span></div>
+ <a class="link" href="index.html">← The 24 GB Lab</a>
  <a class="link" href="review-loop.html">Try the review loop →</a>
  <a class="link" id="explore" href="interlinks.html#clinical/checkpoint?graph=kind">Explore Interlinks →</a>
  <button class="link" id="evidence"><svg class="icon"><use href="#book"/></svg>Evidence &amp; sources</button>
@@ -316,7 +317,7 @@ $('#run').onclick=()=>show('How it runs',`
  <p><b>I set the direction.</b> A versioned Markdown file in a private GitHub repository holds the research question. I can edit it from any authorised device.</p>
  <p><b>Every four hours</b>, OpenCode on the M1 checks one revision of the brief and searches public sources. The M1 privately archives each validated pass. At 09:30 Melbourne time it starts selecting findings for the daily briefing.</p>
  <p><b>Two hosted researchers.</b> Claude Opus on the M1 looks for ideas. Once the brief arrives, GPT-6.3 Astra on the M5 Pro searches independently before reading the conclusions. It checks a claim and looks for an omission.</p>
- <p><b>One local reader.</b> After that check, Qwen can read selected public evidence offline on the M5 Pro. It gives its own answer before seeing the other view. I decide which ideas to test.</p>
+ <p><b>One local reader.</b> Qwen gives its answer without seeing the other verdict. It can review excerpts offline. In the <a href="review-loop.html#correction">public web experiment</a>, it chooses a lead and Pi fetches sources. Those requests leave the Mac. Private work stays separate.</p>
  <p><a href="research-layers.html#sources">Explore what the M1 reads, layer by layer →</a></p>
  <p><a href="review-loop.html">Follow a claim through the review →</a></p>
  <p><a href="https://github.com/tamirlevin/research-wire">Try the open-source version on one computer →</a></p>
@@ -325,7 +326,7 @@ $('#evidence').onclick=()=>show('Evidence &amp; sources',`
  <p><b>Advice:</b> “When provisional diagnostic labels become inherited diagnoses”, <i>Diagnosis</i>, 18 Dec 2026. DOI 10.1515/dx-2026-0105. The 19 December wire connected it to advice expiry. A 14 December OpenCode test retained the approved answer after one forced summary. Losing the caveat in the fictional 18-month example is a hypothesis, not an observed failure.</p>
  <p><b>Local AI:</b> Matched ISTA and QUASAR IQ3_XXS trials, 15 Dec 2026. Same coding prompts and 11G Metal budget, alternating order. Coding results alone do not establish general ability. The lab ran these tests, not the research agent.</p>
  <p><b>Other examples:</b> S. Khare, “What happens after an agent pull request merges”, 17 Dec 2026, 200 repositories. TableFree file identity from the 13 December lab record and 19 December briefing. Interlinks excerpt: clinical case → lost caveat? → Qwen handoff.</p>
- <p class="aside">We’ve tested the handoff through independent review and an offline reading. <a href="review-loop.html#qwen">What did Qwen add?</a></p>`);
+ <p class="aside"><a href="review-loop.html#qwen">What can an offline reader see?</a> · <a href="review-loop.html#correction">What can it miss with web access?</a></p>`);
 $('#closeModal').onclick=()=>modal.close();
 const fs=$('#fullScreen');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};

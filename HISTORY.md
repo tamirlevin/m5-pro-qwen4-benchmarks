@@ -20,6 +20,10 @@ The dated reports below use different workloads and memory settings. Compare can
 | 18 | [What connects these ideas?](https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/interlinks.html#forecast?graph=domain) | Interlinks became a separate, portable way to explore possible connections. Graph paths represent interpretations, not experimental results. |
 | 24 | [Would Neutrino-2 make a useful second reader?](results/2026-12-24/) | Questioning the morning brief led to an independent search. Neutrino used less memory but repeated a wrong figure that a fresh Qwen review caught. Keep Qwen and check the calculation directly. [Trial records](results/2026-12-24/method.md) |
 | 26 | [Could local Qwen challenge a research decision?](results/2026-12-26/) | It asked how much context real work uses, then proposed switching models on too little evidence. Keep Qwen. [What would count as a better review?](research/review-loop.md) |
+| 29 | [Would Turbo finish the whole job sooner?](results/2026-12-29/) | On the reported Windows workstation, six minutes per extra repair erases the speed gain. The offline reader questioned a claim the excerpts omitted. |
+| 29 | [Can I trust a passing check?](results/2026-12-29/timetable.md) | In a local timetable repair, 13 checks bypassed a broken control. Changing stops in a browser exposed it. |
+| 30 | [Can Qwen find a correction itself?](results/2026-12-30/) | Two public web readings of the same issue went wrong in different ways. Check what the reader actually saw and where the claim applies. |
+| 31 | [Which checker earned the score?](results/2026-12-31/) | Qwen verified the figures but described a different extension. The external results reveal a gap between individual examples and complete documents. |
 
 ## What changed on December 13
 

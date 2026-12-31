@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Who checks the research? · The 24 GB Lab</title>
-<meta name="description" content="Follow a claim from the M1 to an independent search on the M5 Pro, an offline reading by Qwen and a human decision. Try the route when a step has to wait.">
+<meta name="description" content="Follow a claim through an independent review. Try the repair-time calculator and see how a correction can change a recommendation.">
 <meta property="og:title" content="Who checks the research? · The 24 GB Lab">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/review-loop.html">
@@ -133,6 +133,12 @@ body:not(.ready) .pilot{display:block}
 .reading .label{line-height:1.5}
 .words details{margin-top:22px}
 .words summary{cursor:pointer;color:var(--teal);font-weight:650;padding:10px 0}
+#correction{border-top:1px solid #b5d2c9}
+#correction details{border-left:3px solid var(--teal);padding:0 0 0 clamp(14px,3vw,28px)}
+#correction summary{font-size:1.1rem}
+#correction summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#correction details p{font-size:1.08rem;padding-bottom:8px}
+#correction .note{font:inherit;margin-top:24px}
 .repair{margin:28px 0;font-variant-numeric:tabular-nums;break-inside:avoid}
 .repair label,.repair .total{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .repair label{font-weight:650}
@@ -158,7 +164,7 @@ body:not(.ready) .route-choice{display:none}
   <div class="wrap hero">
    <span class="kicker">Two Macs · Three perspectives</span>
    <h1>Who checks <em>the research?</em></h1>
-   <p class="lead">One Mac finds a claim. The other looks for reasons to doubt it. Then I can ask Qwen, running offline on my laptop, what we missed.</p>
+   <p class="lead">One Mac finds a claim. The other looks for reasons to doubt it. I can ask local Qwen for a second opinion. Try an offline review below, or <a href="#correction">give Qwen the public links</a>.</p>
    <div class="route-choice" role="group" aria-label="Choose a review scenario">
     <button type="button" aria-pressed="true">Full review</button>
     <button type="button" aria-pressed="false">Brief delayed</button>
@@ -197,11 +203,11 @@ body:not(.ready) .route-choice{display:none}
    <div class="reading">
      <div aria-live="polite" aria-atomic="true">
      <article id="discover"><span class="label">01 / M1 · Claude Opus</span><h2>Find something I might miss</h2>
-      <p>Every four hours the M1 explores public sources before looking at my tips. It brings the strongest leads together in one private morning briefing. Take a setting called Turbo. It saved 36 minutes on 30 maths problems. How many answers could I use?</p></article>
+      <p>Every four hours the M1 explores public sources before looking at my tips. One morning lead: a setting called Turbo saved 36 minutes on 30 maths problems on a Windows workstation. How many answers could I use?</p></article>
      <article id="review"><span class="label">02 / M5 Pro · GPT-6.3 Astra</span><h2>Look before reading the brief</h2>
       <p>Once the briefing arrives, a fresh reviewer searches independently before seeing the conclusions. It checks a claim against the original source and looks for an omission. Turbo left eight problems unfinished, up from two. The M5 records its advice before asking Qwen.</p></article>
      <article id="qwen"><span class="label">03 / M5 Pro · Local Qwen</span><h2>Give it the evidence first</h2>
-      <p>After the review, Qwen can take one useful case. It reads selected public excerpts offline, without tools or the other verdict. Once it answers, it sees the competing view and can challenge it. It cannot discover a source we left out.</p></article>
+      <p>For this offline review Qwen reads selected public excerpts without seeing the other verdict. Once it answers, it can challenge the competing view. It has no way to retrieve a missing sentence.</p></article>
      <article id="verify"><span class="label">04 / M5 Pro · Check the answer</span><h2>Did Qwen change the decision?</h2>
       <p>The M5 checks Qwen’s objections against the original sources. Qwen thought the author had made a narrower claim. The full report contained the stronger claim in a sentence the excerpts left out.</p></article>
      <article id="decide"><span class="label">05 / Human judgement</span><h2>Choose what to try</h2>
@@ -229,8 +235,29 @@ body:not(.ready) .route-choice{display:none}
   </figure>
   <p>We put this case through the review on my laptop. Qwen agreed with leaving Turbo off for this job. It asked whether a program could reliably spot a bad draft or someone would have to read each one.</p>
   <p>That’s useful to ask. It didn’t change the decision. The six-minute calculation came from checking the figures again after Qwen answered.</p>
-  <p>In <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-26/README.md">a different comparison</a>, I asked Qwen whether to replace it. It asked how much of the available context my work actually used. That was a question I could check against my own records.</p>
   <details><summary>What happens if a step is missing?</summary><p>The M5 waits for a late briefing. An incomplete review cannot go to Qwen. If the laptop is busy or there’s no suitable case, I can use the independent review on its own. A skipped reading carries no verdict.</p></details>
+ </section>
+ <section class="words" id="correction" aria-labelledby="correction-title">
+  <span class="kicker">Public web experiment · Pi + local Qwen</span>
+  <h2 id="correction-title">Did the correction reach the answer?</h2>
+  <p>In this experiment Qwen picks a lead from a list of public links. Pi gives it tools to fetch sources. The model runs on my Mac, but the sites receive requests. I keep private material out of this workspace.</p>
+  <p>Try the decision yourself. A bug report says a coding model gives different answers when it reuses earlier work from memory. My Mac also reuses work. Should I switch that feature off?</p>
+  <details>
+   <summary>Read the reporter’s conclusion</summary>
+   <p>The reporter considers the original problem fixed. After the change, nine repeats from memory matched the first answer in each condition. Restoring work from disk could still change the output.</p>
+   <p><a href="https://github.com/erfanzar/inferrax/issues/44#issuecomment-8192865902">Check the update in the original issue ↗</a></p>
+  </details>
+  <details>
+   <summary>Compare two answers from Qwen</summary>
+   <p><strong>One missed the correction.</strong> Pi fetched the full page, but the command Qwen chose stopped displaying the text just before the update. Qwen described the original problem as ongoing.</p>
+   <p><strong>One read the correction.</strong> It still drew a conclusion about my Mac that the evidence couldn’t support.</p>
+  </details>
+  <details>
+   <summary>See what I’d do on this Mac</summary>
+   <p><strong>Leave the setting alone.</strong> The report concerns Inferrax. I use Splash. I’d reconsider if I could reproduce the problem on my setup. I’d test reuse from memory separately from restoring a saved session from disk.</p>
+   <p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-30/README.md">Inspect the two readings and their limits →</a></p>
+  </details>
+  <p class="note">For any recommendation I check two things: did the answer account for the latest evidence, and does that evidence apply here?</p>
  </section>
  <section class="case" id="lesson" aria-labelledby="lesson-title">
   <div class="wrap">
@@ -268,11 +295,12 @@ body:not(.ready) .route-choice{display:none}
  </section>
  <section class="words">
   <span class="kicker">The open question</span>
-  <h2>Did the Lab get better?</h2>
-  <p>We’ve seen a question travel from sales to software. We still don’t know whether an ordinary review would have spotted the same thing in the same time.</p>
-  <div class="proposal"><span class="label">Proposed comparison · Still untested</span>Give two reviewers fresh cases, the same evidence and equal time. Give only one the extra question. Hide which method each used when scoring the answers. Count consequential errors caught, false alarms and time spent checking. Include sound advice that should be left alone.</div>
-   <p>Can yesterday’s mistake make tomorrow’s review more useful, even when the model stays the same?</p>
-  <p><a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/research/review-loop.md">Trace the evidence and the proposed test →</a></p>
+  <h2 id="documents">What could still be wrong?</h2>
+  <p>Take a <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/results/2026-12-31/README.md">public test on another 24 GB Mac</a>. A program that converts text to HTML passed <strong>646 of 652</strong> individual examples. How many complete documents did it match?</p>
+  <details><summary>Check the finished documents</summary>
+   <p><strong>One out of 60.</strong> A single difference can spoil a whole-document match. This tells me to inspect a complete output before accepting a repair. It doesn’t tell me how costly each difference is.</p>
+  </details>
+  <p>Does keeping that question for the next job save time? I’d count serious mistakes caught, false alarms and minutes spent checking. <a href="https://github.com/tamirlevin/m5-pro-qwen4-benchmarks/blob/main/research/review-loop.md">How I’d compare it with an ordinary second read →</a></p>
  </section>
 </main>
 <footer class="wrap"><a href="research-layers.html">← Two Macs, one Lab</a><a href="mission.html">Research Wire</a><a href="interlinks.html#brief/review?graph=kind">Interlinks</a><a href="#morning">Morning review ↑</a></footer>
