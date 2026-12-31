@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A vision for 2027: a frontier model supervises a local AI as it experiments with improving its own software on a 24 GB laptop.">
+<title>A research lab in a backpack · The 24 GB Lab</title>
+<link rel="canonical" href="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/backpack.html">
+<meta property="og:title" content="A research lab in a backpack · The 24 GB Lab">
+<meta property="og:description" content="Could a frontier model in the cloud help the AI on a 24 GB laptop improve its own software? Explore the Lab’s vision for 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/backpack.html">
+<meta property="og:image" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/backpack.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 24 GB Lab’s 2027 vision. A camper works on a laptop under the stars above the Three Sisters in the Blue Mountains.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{background:#040f1d;color:#fff9e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--gold:#ffcf81;--light:#acf8e2}
+body,h1,p,figure,ol{margin:0}
+body{min-height:100svh;display:grid;align-content:center}
+main{width:min(100%,max(1000px,160svh));margin:auto;container-type:inline-size}
+figure{--u:.0625cqw;position:relative;isolation:isolate;aspect-ratio:8/5;background:center/100% 100% no-repeat url("blue-mountains.webp")}
+.scene,.path,.layer{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.layer{background:radial-gradient(ellipse 29% 9% at 40% 55%,#061f38ed 12%,transparent),radial-gradient(ellipse 24% 12% at 65% 43%,#071a32aa,transparent),radial-gradient(ellipse 24% 10% at 77% 27%,#0618309c,transparent),linear-gradient(0deg,#040f1d 0%,transparent 15%)}
+.narrow{display:none}
+header{position:absolute;left:5.45%;top:6.4%}
+.brand{display:flex;align-items:center;gap:calc(15 * var(--u));font-size:calc(19 * var(--u));font-weight:680;letter-spacing:.15em;text-transform:uppercase;color:#dfede9}
+.brand svg{width:2.1em;height:2.1em;color:var(--light)}
+.brand a{display:flex;align-items:center;gap:.75em;color:inherit;text-decoration:none}
+.brand a:hover,.story a{color:var(--light);text-decoration:underline;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.brand span{color:var(--gold);font-size:.92em;letter-spacing:.13em;font-weight:550;display:flex;align-items:center;gap:1em}
+.brand span:before{content:"";height:1px;width:2.5em;background:#ffcf81a3}
+h1{margin:calc(42 * var(--u)) 0 calc(31 * var(--u)) calc(-4 * var(--u));font:normal calc(99 * var(--u))/.99 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+h1 em{color:var(--light);font-weight:normal}
+.intro{color:#dceaf0;font-size:calc(29 * var(--u));line-height:1.39;letter-spacing:-.016em}
+ol{padding:0;list-style:none}
+li{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));--tone:#9dffe6}
+li:nth-child(1){--x:358;--y:516}
+li:nth-child(2){--x:728;--y:401}
+li:nth-child(3){--x:876;--y:242}
+li:nth-child(4){--x:1110;--y:88;--tone:#ffdb92}
+button{border:0;background:none;appearance:none;padding:0;font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.ready button{cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:12px}
+.spot{position:absolute;display:flex;gap:calc(11 * var(--u));align-items:flex-start;top:calc(-35 * var(--u));left:calc(-35 * var(--u));width:max-content;padding:0 calc(5 * var(--u)) calc(10 * var(--u)) 0;text-shadow:0 1px 8px #03182a,0 1px 18px #03182a8c}
+.spot strong{display:block;color:var(--tone);margin:calc(16 * var(--u)) 0 calc(7 * var(--u));font-size:calc(34 * var(--u));letter-spacing:-.032em;line-height:1.1;font-weight:650}
+.copy{font-size:calc(24.5 * var(--u));line-height:1.285;letter-spacing:-.012em;color:#f1f9f9}
+.beacon{width:calc(70 * var(--u));height:calc(70 * var(--u));color:var(--tone);flex:none;overflow:visible;transition:transform .35s}
+.spot[aria-pressed=true] .beacon,.ready .spot:hover .beacon,.spot:focus-visible .beacon{transform:scale(1.32)}
+.ready .spot:hover strong,.spot[aria-pressed=true] strong{color:#fff8d6}
+.spot[aria-pressed=true] .beacon{color:var(--gold)}
+.spot[aria-pressed=true] .beacon .halo{opacity:1}
+.halo{opacity:.62}
+.trail{fill:none;stroke:#c5ffef;stroke-dasharray:2 8;stroke-width:2.25;stroke-linecap:round;opacity:.83}
+.ray{stroke:#f3fffb;stroke-width:2.3;stroke-linecap:round;fill:none;stroke-dasharray:0 101;stroke-dashoffset:0}
+.ready .ray{animation:travel 4.5s ease-in-out 1}
+@keyframes travel{0%{stroke-dasharray:0 105;stroke-dashoffset:0}12%{stroke-dasharray:2 105}95%{stroke-dasharray:1.5 105;stroke-dashoffset:-99}100%{stroke-dasharray:0 105;stroke-dashoffset:-101}}
+footer{position:absolute;bottom:0;width:89%;left:5.5%;height:12.1%;display:flex;align-items:center;justify-content:space-between;gap:calc(20 * var(--u))}
+.ambition{font:calc(36 * var(--u))/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.028em}
+.ambition em{font-size:1.24em;color:var(--gold);letter-spacing:-.055em}
+.nav,.story{display:none}
+.ready .nav{display:flex;align-items:center;gap:calc(15 * var(--u))}
+.action,.back{display:flex;justify-content:center;align-items:center;gap:.8em;border:1px solid #a9dfd6a6;color:#b5f6e7;font-weight:580;font-size:calc(21 * var(--u));padding:.72em 1.12em;border-radius:2em;white-space:nowrap;background:#091f30d9}
+.action:hover,.back:hover{background:var(--light);color:#062235}
+.action svg,.back svg{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.action svg{transition:transform .2s}
+.action:hover svg{transform:translateX(12%)}
+.back{padding:.72em;display:none}
+.active .back{display:flex}
+.active .story{display:block;font-size:calc(23 * var(--u));line-height:1.32;max-width:calc(1040 * var(--u));text-wrap:pretty}
+.active .ambition{display:none}
+.count{color:var(--gold);font-weight:650}
+.active footer{height:14%}
+.active .layer{box-shadow:inset 0 calc(-149 * var(--u)) calc(69 * var(--u)) calc(-35 * var(--u)) #040f1d}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media screen and (min-width:680px) and (max-width:1000px) and (min-aspect-ratio:9/10){
+ .copy{font-size:calc(27 * var(--u))}
+ .intro{font-size:calc(31 * var(--u))}
+ .action,.back{font-size:calc(25 * var(--u));min-height:40px}
+ .active .story{font-size:calc(25 * var(--u))}
+ .active footer{height:16%}
+ .active .layer{box-shadow:inset 0 calc(-184 * var(--u)) calc(64 * var(--u)) calc(-35 * var(--u)) #040f1d}
+}
+@media screen and (max-aspect-ratio:899/1000),screen and (max-width:679px){
+ main{width:100%;max-width:900px}
+ figure{--u:.125cqw;aspect-ratio:5/9;background-image:url("blue-mountains-portrait.webp")}
+ .layer{background:radial-gradient(ellipse 54% 6% at 39% 68%,#06223de6 15%,transparent),linear-gradient(0deg,#040f1d 0%,transparent 15%)}
+ .wide{display:none}.narrow{display:block}
+ header{left:7.5%;top:3.4%}
+ .brand{font-size:calc(22 * var(--u))}
+ h1{font-size:calc(101 * var(--u));margin-top:calc(25 * var(--u));margin-bottom:calc(25 * var(--u))}
+ .intro{font-size:calc(32 * var(--u));line-height:1.3}
+ li:nth-child(1){--x:102;--y:928}
+ li:nth-child(2){--x:154;--y:786}
+ li:nth-child(3){--x:213;--y:639}
+ li:nth-child(4){--x:268;--y:485}
+ .spot{padding:0}
+ .spot strong{font-size:calc(37 * var(--u));margin-top:calc(14 * var(--u));margin-bottom:calc(5 * var(--u))}
+ .copy{font-size:calc(29 * var(--u));line-height:1.22}
+ .ready figure{margin-bottom:max(55px,calc(104 * var(--u)))}
+ footer{height:auto;top:90.4%;bottom:auto;flex-direction:column;justify-content:center;gap:calc(23 * var(--u));text-align:center}
+ .ambition{font-size:calc(37 * var(--u));max-width:calc(650 * var(--u));text-wrap:balance}
+ .action,.back{font-size:calc(26 * var(--u));min-height:44px;padding:.47em .92em}
+ .back{padding:.47em;min-width:44px}
+ .ready.active figure{margin-bottom:max(102px,calc(227 * var(--u)))}
+ .active footer{height:calc(262 * var(--u) + 44px);top:89.5%;gap:calc(17 * var(--u));width:86%;left:7%}
+ .active .layer{box-shadow:inset 0 calc(-150 * var(--u)) calc(69 * var(--u)) calc(-35 * var(--u)) #040f1d}
+ .active .story{font-size:calc(29 * var(--u));text-align:left;line-height:1.35;margin:auto 0}
+}
+@media (prefers-reduced-motion:reduce){.ready .ray{animation:none}*{transition:none!important}}
+@page{size:1600px 1000px;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body,main,figure{margin:0;width:1600px;height:1000px;min-height:0}
+ .ready .nav,.active .story,.ray{display:none}
+ .active .layer{box-shadow:none}
+ .active footer{height:12.1%}
+ .active .ambition{display:block}
+ footer{justify-content:center;gap:42px}
+ .ambition{font-size:40px}
+ .spot{text-shadow:none}
+ button{outline:none!important}
+ .spot[aria-pressed=true] .beacon{transform:none;color:var(--tone)}
+ .spot[aria-pressed=true] strong{color:var(--tone)}
+}
+</style>
+</head>
+<body>
+<main>
+<figure aria-labelledby="title">
+ <div class="layer"></div>
+ <svg class="scene" aria-hidden="true">
+  <defs>
+   <radialGradient id="light"><stop stop-color="currentColor" stop-opacity=".65"/><stop offset=".4" stop-color="currentColor" stop-opacity=".12"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+   <g id="star">
+    <circle r="51" fill="url(#light)"/>
+    <circle r="22" fill="#0e3046" fill-opacity=".56" stroke="currentColor" stroke-width="1.25" opacity=".86"/>
+    <path fill="currentColor" d="M0-17Q2-3 14 0Q2 2 0 17Q-2 2-14 0Q-2-3 0-17Z"/>
+    <circle r="3.2" fill="#fffbe2"/>
+   </g>
+   <path id="heading" d="M-6-5 4 0-6 5" fill="none" stroke="#dbfff5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+ </svg>
+ <svg class="path wide" aria-hidden="true" viewBox="0 0 1600 1000">
+  <path id="sky" class="trail" d="M450 728 C475 644 273 645 358 516 C408 446 659 514 728 401 C781 309 809 321 876 242 C942 162 994 94 1110 88"/>
+  <use href="#heading" transform="translate(381.5 639) rotate(-144)"/>
+  <use href="#heading" transform="translate(536 475) rotate(-4)"/>
+  <use href="#heading" transform="translate(797 317) rotate(-40)"/>
+  <use href="#heading" transform="translate(974 137) rotate(-38)"/>
+  <path class="ray" pathLength="100" d="M450 728 C475 644 273 645 358 516 C408 446 659 514 728 401 C781 309 809 321 876 242 C942 162 994 94 1110 88"/>
+ </svg>
+ <svg class="path narrow" aria-hidden="true" viewBox="0 0 800 1440">
+  <path id="road" class="trail" d="M451 1156 C453 1017 71 1147 102 928 C116 856 144 865 154 786 C163 698 197 733 213 639 C227 547 253 572 268 485"/>
+  <use href="#heading" transform="translate(266 1072) rotate(-172)"/>
+  <use href="#heading" transform="translate(130 860) rotate(-59)"/>
+  <use href="#heading" transform="translate(181 715) rotate(-50)"/>
+  <use href="#heading" transform="translate(240 560) rotate(-58)"/>
+  <path class="ray" pathLength="100" d="M451 1156 C453 1017 71 1147 102 928 C116 856 144 865 154 786 C163 698 197 733 213 639 C227 547 253 572 268 485"/>
+ </svg>
+ <header>
+  <div class="brand">
+   <a href="./" aria-label="The 24 GB Lab home">
+   <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 34 16 11 30 34H2ZM23 22l3-5 15 17h-6M10 21l6 2 4-5"/></g><path d="M32 1Q33 9 40 10Q33 11 32 19Q30 11 24 10Q31 9 32 1" fill="#ffdc99"/></svg>
+   The 24 GB Lab</a> <span>2027 vision</span>
+  </div>
+  <h1 id="title">A research lab<br><em>in a backpack.</em></h1>
+  <p class="intro">Imagine a lab that learns to improve<br>the very AI it runs on.</p>
+ </header>
+ <ol aria-label="How the two AI models could work together">
+  <li><button class="spot" type="button" disabled>
+   <svg class="beacon" viewBox="-35 -35 70 70" aria-hidden="true"><use href="#star"/></svg>
+   <span class="copy"><strong>I set the goal</strong>More experiments per hour.<br class="narrow"> Same 24 GB laptop.</span>
+  </button></li>
+  <li><button class="spot" type="button" disabled>
+   <svg class="beacon" viewBox="-35 -35 70 70" aria-hidden="true"><use href="#star"/></svg>
+   <span class="copy"><strong>Frontier AI supervises</strong>The cloud model designs<br class="narrow"> a test for the local AI.</span>
+  </button></li>
+  <li><button class="spot" type="button" disabled>
+   <svg class="beacon" viewBox="-35 -35 70 70" aria-hidden="true"><use href="#star"/></svg>
+   <span class="copy"><strong>Local AI experiments</strong>Qwen builds and tests<br class="narrow"> fixes offline.</span>
+  </button></li>
+  <li><button class="spot" type="button" disabled>
+   <svg class="beacon" viewBox="-35 -35 70 70" aria-hidden="true"><use href="#star" transform="scale(1.17)"/><circle class="halo" r="33" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 5"/></svg>
+   <span class="copy"><strong>We review the evidence</strong>The frontier AI checks results.<br>I decide what to keep.</span>
+  </button></li>
+ </ol>
+ <footer>
+  <p class="ambition">Could one person do <em>100×</em> more on the same laptop?</p>
+  <div class="story" role="status" aria-live="polite" aria-atomic="true"><span class="count"></span> <span class="text"></span> <a href="index.html#second-reader" hidden>What works today</a></div>
+  <div class="nav">
+   <button type="button" class="back" aria-label="Back to the vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+   <button type="button" class="action"><span>Explore the experiment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+  </div>
+ </footer>
+ <figcaption class="sr">A camper works beside a glowing tent under a gum tree. Four stars rise from the laptop above the sandstone Three Sisters and the blue haze of the Blue Mountains, New South Wales. Each step is part of an imagined future for a portable research lab.</figcaption>
+</figure>
+</main>
+<script>
+const story=[
+ 'Could Qwen test twice as many fixes per hour and still catch every bug it finds today? I give it an hour to try.',
+ 'Before I lose reception, the frontier model prepares two sets of programs with known bugs. It saves one set for a surprise test.',
+ 'Qwen spots a bottleneck: it keeps reading the same code. It changes its own software to reuse that work, then times both versions on my Mac.',
+ 'Back online, the frontier model checks both versions on the unseen programs. If the gain holds, I can try a bigger experiment.'
+];
+const one=s=>document.querySelector(s),spots=[...document.querySelectorAll('.spot')];
+let current=-1;
+function choose(i){
+ current=i;
+ const active=i!==-1;
+ document.body.classList.toggle('active',active);
+ spots.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
+ one('.count').textContent=active?`${i+1} / 4  ·  ${spots[i].querySelector('strong').textContent}. `:'';
+ one('.text').textContent=active?story[i]:'';
+ one('.story a').hidden=i!==3;
+ one('.action span').textContent=active?(i===3?'Back to the vision':'Next step'):'Explore the experiment';
+ if(active && one('footer').getBoundingClientRect().bottom>innerHeight+1)one('footer').scrollIntoView({block:'end'});
+}
+spots.forEach((el,i)=>{
+ el.disabled=false;
+ el.addEventListener('click',()=>choose(current===i?-1:i));
+});
+one('.action').addEventListener('click',()=>choose(current===3?-1:current+1));
+function reset(){choose(-1);one('.action').focus({preventScroll:true})}
+one('.back').addEventListener('click',reset);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current!==-1)reset()});
+document.body.classList.add('ready');
+choose(-1);
+</script>
+</body>
+</html>

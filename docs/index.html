@@ -81,6 +81,10 @@ canvas{display:block;width:100%}
 .answer.bad{border-color:#c2571a}.answer.good{border-color:#078c76}
 .bad .truth b{color:#a8430c}.good .truth b{color:var(--teal)}
 .pair+button{margin-top:16px}
+.vision{display:block;margin-top:2em;text-decoration:none}
+.vision img{display:block;width:100%;height:auto;border-radius:16px;background:var(--night)}
+.vision span{display:block;margin-top:12px;font:600 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-decoration:underline}
+.vision:hover span{text-decoration-thickness:2px}
 [hidden]{display:none!important}
 .more{padding:26px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .more h2{font-size:20px;letter-spacing:-.02em}
@@ -211,6 +215,10 @@ footer nav a:hover{color:#0a5348}
   <p>Qwen can give me a second opinion offline. In a separate experiment, I let it <a href="review-loop.html#correction">look up public sources through Pi</a>. The model runs on my Mac. Those web requests leave it. Private work stays out of the experiment.</p>
   <p>Here’s the calculation I keep coming back to. A researcher using a Windows workstation saved 36 minutes on a batch of maths problems but left six more unfinished. <a href="review-loop.html#turbo">How long would you spend finishing them?</a></p>
   <p><strong>How much time do I save once I count the checking and repairs?</strong> That’s the question I’m still testing.</p>
+  <a class="vision" href="backpack.html">
+   <img src="backpack.jpg" width="1200" height="630" loading="lazy" alt="A research lab in a backpack. A camper works on a laptop overlooking the Three Sisters in the Blue Mountains.">
+   <span>Explore the 2027 vision: could the Lab improve its own AI? →</span>
+  </a>
  </article>
  <section class="more" id="benchmark">
   <h2>Inside the 24 GB Lab</h2>
