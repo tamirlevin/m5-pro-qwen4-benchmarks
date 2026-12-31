@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 24×7 research factory · The 24 GB Lab</title>
+<meta name="description" content="Explore one Melbourne day in the 24 GB Lab. Follow the M1 and M5 Pro, inspect what the models hand over, and try a human decision.">
+<link rel="canonical" href="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission-map.html">
+<meta property="og:title" content="The 24×7 research factory · The 24 GB Lab">
+<meta property="og:description" content="Play a day across two Macs. Take Qwen offline, challenge a result and decide what the next night should tackle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamirlevin.github.io/m5-pro-qwen4-benchmarks/mission-map.html">
+<style>
+:root{
+ color-scheme:dark;--night:#061624;--paper:#f2f6f0;--ink:#0a2835;--muted:#b7cedc;--rule:#325064;
+ --mint:#7af4c9;--sky:#93d7ff;--lilac:#d7bdff;--gold:#ffd294;--teal:#086b5b;
+ --half:4px;--s:8px;--m:16px;--l:24px;--xl:32px;--gutter:clamp(16px,4vw,64px);
+ --serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+ font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--night);color:#f6fbfd
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;text-align:left;min-height:44px}
+a{text-underline-offset:4px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block}
+.frame{max-width:1320px;margin:auto;padding-inline:var(--gutter)}
+.night{background:radial-gradient(ellipse at 25% 45%,#10415a80,transparent 57%),var(--night)}
+.bar,.brand,.step,.tour,.switches,.dialControls,.caseactions,.foot,.kicker,.legend,.goals{display:flex;align-items:center}
+.bar,.foot,.goals{justify-content:space-between;gap:var(--m)}
+.bar{border-bottom:1px solid var(--rule);padding-block:var(--m)}
+.brand,.label,.time,.kicker,.phase small,.legend,.edition{font:650 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.brand{color:var(--mint);gap:12px;font-size:14px;white-space:nowrap}
+.brand svg{width:40px}
+.brand span{color:var(--muted);font-size:12px;padding-left:var(--m);border-left:1px solid #597286}
+.tour{gap:var(--s);border:1px solid #6598a0;border-radius:32px;padding:0 var(--m);font-size:14px;font-weight:600;background:#103044}
+.tour:hover,.dialControls button:hover,.switches button:hover{border-color:var(--mint);color:var(--mint)}
+.tour svg{width:16px;color:var(--mint)}
+.intro{padding:var(--xl) 0 var(--m);text-align:center}
+h1,h2{font:400 clamp(42px,5.4vw,80px)/1.06 var(--serif);letter-spacing:-.05em;text-wrap:balance}
+h1 em{color:var(--mint)}
+.intro p{color:#d8e7ed;font-size:clamp(16px,1.55vw,21px);margin-top:12px;text-wrap:balance}
+.intro a{color:var(--gold);white-space:nowrap;text-decoration-thickness:1px}
+.brand{text-decoration:none;min-height:44px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,4vw,64px);padding-block:var(--m) var(--xl)}
+.dial{position:relative;max-width:540px;margin:auto}
+.dial svg{width:100%;height:auto;overflow:visible}
+.tick{stroke:#7191a3;stroke-width:1}
+.major{stroke:#d3e5ed;stroke-width:2}
+.hour{fill:#c0d7e2;font:550 15px var(--mono);text-anchor:middle;dominant-baseline:central}
+.hour.strong{fill:white;font-size:18px}
+.spot{cursor:pointer;color:var(--sky)}
+.spot.mac{color:var(--mint)}.spot.local{color:var(--lilac)}
+.spot .core{fill:currentColor;stroke:#061624;stroke-width:3}
+.spot .halo{fill:none;stroke:currentColor;stroke-width:2;opacity:0}
+.spot.active .halo,.spot:hover .halo{opacity:1}
+.spot.disabled .core{fill:#0d2435;stroke:#91a7b8;stroke-width:2}
+.spot.disabled{color:#b7cedc}
+.daylight,.scene{transition:opacity .55s}
+.centre{font:400 51px var(--serif);letter-spacing:-.045em;fill:white;text-anchor:middle}
+.caption{font:650 14px var(--mono);letter-spacing:.09em;fill:#fff;text-anchor:middle}
+.centre,.caption{paint-order:stroke;stroke:#102d41;stroke-width:2px;stroke-linejoin:round}
+.legend{justify-content:center;gap:var(--m);font-size:12px;letter-spacing:.03em;text-transform:none;color:#d9eaf0;flex-wrap:wrap}
+.legend span:before{display:inline-block;content:"";width:9px;height:9px;margin-right:6px;background:var(--sky);border-radius:100%}
+.legend span:nth-child(2):before{background:var(--mint);border-radius:1px;transform:rotate(45deg)}
+.legend span:last-child:before{background:var(--lilac);border-radius:2px}
+.dialControls{justify-content:center;gap:var(--m);margin-top:var(--m)}
+.dialControls button{width:44px;text-align:center;border:1px solid #537185;border-radius:50%;font-size:21px}
+.dialControls span{font-size:14px;color:#d6e5ee;min-width:9em;text-align:center}
+.label,.kicker,.edition{color:var(--muted)}
+.kicker{gap:var(--s);justify-content:space-between;letter-spacing:.07em;flex-wrap:wrap;margin-bottom:12px}
+.kicker span:last-child{text-transform:none;letter-spacing:0;font-weight:450}
+.stage{--tone:var(--sky);border-top:1px solid var(--rule);position:relative}
+.stage[data-id="0"],.stage[data-id="3"]{--tone:var(--mint)}
+.stage[data-id="4"]{--tone:var(--lilac)}
+.stage.selected{background:linear-gradient(105deg,#17374a,#102a3c);border-radius:16px;border:1px solid #466d7d;box-shadow:inset 4px 0 var(--tone);margin:0 0 4px}
+.selected+.stage{border-top-color:transparent}
+.step{width:100%;padding:var(--m) var(--m);gap:var(--m);line-height:1.24}
+.step:hover strong{color:var(--tone)}
+.time{flex:0 0 5.4em;color:var(--tone);font-size:14px;letter-spacing:0;text-transform:none}
+.step strong{display:block;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.025em;font-weight:650}
+.by{display:block;margin-top:var(--half);font-size:15px;color:#c6dbe5}
+.step:after{content:"+";margin-left:auto;color:var(--tone);font-size:22px;font-weight:350}
+.selected .step:after{content:"↓"}
+.more{padding:0 var(--l) var(--m);display:none}
+.selected .more{display:block}
+dl{border-top:1px solid #416072;padding-top:12px;display:grid;gap:var(--s) 12px;grid-template-columns:auto 1fr}
+dt{font-size:14px;font-weight:600;color:var(--tone);padding-top:1px}
+dd{color:#f0f6f9}
+.more p{color:#c1d6e3;font-size:15px;margin-top:12px}
+.switches{border-top:1px solid var(--rule);gap:var(--s);padding-top:12px;flex-wrap:wrap}
+.switches button,.caseactions button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s);font-size:15px;font-weight:600;padding:8px 14px;border:1px solid #58768b;border-radius:12px}
+.switches button:before{content:"";border:1px solid currentColor;width:10px;height:10px;border-radius:50%}
+.switches button[aria-pressed=true]{background:#253f50;border-color:var(--gold);color:var(--gold)}
+.switches button[aria-pressed=true]:before{background:currentColor}
+.explain{font-size:14px;margin-top:var(--s);color:var(--muted);text-wrap:pretty}
+.explain.changed{color:var(--gold)}
+.human{background:var(--paper);color:var(--ink);padding-block:clamp(32px,4vw,56px)}
+.human .label,.human .phase small{color:var(--teal)}
+.human h2{font-size:clamp(34px,3.65vw,52px);margin:12px 0 var(--l);text-wrap:balance}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--xl)}
+.phase{position:relative;padding-top:var(--m);border-top:2px solid #a4c0bd}
+.phase+.phase:before{content:"→";font-size:24px;color:var(--teal);position:absolute;top:-20px;left:-28px}
+h3{font-size:21px;line-height:1.22;margin:var(--s) 0;letter-spacing:-.02em}
+.phase p{color:#314d59;max-width:42ch}
+.sample{background:#e0ede8;padding:var(--l);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:var(--xl);margin-top:var(--xl);align-items:center}
+.sample h3{font:400 28px/1.16 var(--serif);letter-spacing:-.03em;outline:none}
+.caseactions{gap:var(--s);flex-wrap:wrap}
+.caseactions button{border-color:#7e9e99}
+.caseactions button:hover,.caseactions button[aria-pressed=true]{background:var(--ink);color:#fff}
+.caseactions button:focus-visible{outline-color:var(--teal)}
+#decision{margin-top:12px;min-height:3em}
+.goals{padding:var(--xl) 0;justify-content:flex-start;gap:var(--xl)}
+.goals b{font:italic clamp(36px,4vw,56px)/1 var(--serif);letter-spacing:-.03em;color:var(--gold);white-space:nowrap}
+.goals p{max-width:72ch;color:#cddfea}
+.foot{border-top:1px solid var(--rule);padding-block:var(--m) var(--l);color:var(--muted);font-size:14px;flex-wrap:wrap}
+.foot p{max-width:76ch}
+.foot a{color:var(--mint);display:inline-flex;align-items:center;min-height:44px}
+.printOnly{display:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media screen and (max-width:990px){
+ .frame{padding-inline:var(--l)}.workspace{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:var(--m)}
+ .step{padding:12px;gap:var(--s)}.time{flex-basis:5em;font-size:13px}.by{font-size:14px}
+ .more{padding-inline:var(--m)}.legend{gap:8px 12px}.dialControls{gap:var(--s)}
+ .switches button{padding-inline:10px;font-size:14px}.phases,.sample{gap:var(--l)}.phase+.phase:before{left:-23px}
+ .intro{padding-top:var(--l)}.kicker span:last-child{display:none}
+}
+@media screen and (max-width:680px){
+ .frame{padding-inline:var(--m)}.workspace,.phases,.sample{grid-template-columns:1fr}
+ .brand span{display:none}.bar{gap:var(--s);padding-block:12px}.brand{font-size:12px;gap:var(--s)}.brand svg{width:32px}
+ .tour{font-size:14px;padding-inline:12px}.intro{padding-bottom:0}.intro p{font-size:16px}
+ .dial{max-width:370px}.dialControls{margin-top:12px}.workspace{gap:var(--l)}
+ .step{padding-block:var(--m)}.phase{padding-left:var(--m);border-top:0;border-left:2px solid #90b3aa;padding-top:0}
+ .phase+.phase:before{content:"↓";left:-7px;top:-26px;font-size:18px}
+ .sample{padding:var(--m);gap:var(--m)}.goals{align-items:start;flex-direction:column;gap:var(--m)}
+ .phase p{max-width:none}.step strong{font-size:18px}.more{font-size:16px}
+ .kicker span:last-child{display:block}.dial svg .hour{font-size:19px}
+}
+@media screen and (max-width:365px){.step{padding-inline:10px}.legend{font-size:11px}.switches button{padding-inline:8px}.tour{padding-inline:10px}}
+@media screen and (min-width:681px) and (max-width:990px){
+ figure{align-self:start;position:sticky;top:var(--m);padding-top:32px}
+ .dial svg .hour{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:1440px 1240px;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .printOnly{display:block}.tour,.dialControls,.switches,.sample,.foot a,.step:after,.kicker span:last-child,.more p,.explain{display:none}
+ .frame{max-width:1344px;padding-inline:32px}.intro{padding:24px 0 8px}.bar{padding:16px 0}h1{font-size:68px}
+ .workspace{gap:48px;grid-template-columns:1fr 1.2fr;padding-block:12px 24px}
+ .dial{max-width:548px}.dialnote{color:#cce2ec;margin:16px auto 0;text-align:center;max-width:47ch;font-size:16px}
+ .stage.selected,.stage{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;margin:0}
+ .step{padding:11px 0 6px;gap:8px;min-height:0}.step strong{font-size:20px;display:inline}.by{display:inline;font-size:15px;margin-left:12px}
+ .time{font-size:16px;flex-basis:5.35em}.more{display:block;padding:0 0 12px 94px}
+ dl{font-size:16px;border:0;padding:0;gap:2px 12px}dt{font-size:15px}
+ .human{padding:24px 0 28px}.human h2{font-size:42px;margin:6px 0 20px}.phase{padding-top:12px}.phase p{font-size:17px}
+ .goals{padding:24px 0}.goals p{font-size:18px;max-width:88ch}.foot{font-size:15px;padding-block:16px}.foot p{max-width:100ch}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="night"><div class="frame">
+ <header class="bar">
+  <a href="index.html" class="brand"><svg aria-hidden="true" viewBox="0 0 46 38"><path d="M2 34 16 11 30 34H2ZM23 22l3-5 15 17h-6M10 21l6 2 4-5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M32 1Q33 9 40 10Q33 11 32 19Q30 11 24 10Q31 9 32 1" fill="#ffdc99"/></svg>The 24 GB Lab <span>Mission map · 2027</span></a>
+  <div class="edition printOnly">Operating plan · 1 Jan 2027</div>
+  <button class="tour" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg><span>Play a day</span></button>
+ </header>
+ <div class="intro">
+  <h1>The <em>24×7</em> research factory</h1>
+  <p>Two Macs share the work. You set the limits and <a href="#human">decide what stays ↓</a></p>
+ </div>
+ <section class="workspace" aria-label="Explore a scheduled day">
+  <figure>
+   <div class="dial">
+   <svg id="clock" viewBox="0 0 540 540" role="img" aria-label="24-hour Melbourne clock. Outer circles mark six M1 research passes. Inner diamonds mark M5 engineering and review. The square is the optional local reading. Select a time using the list or previous and next controls.">
+    <defs>
+     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071933"/><stop offset=".43" stop-color="#18516a"/><stop offset=".65" stop-color="#619ba1"/><stop offset=".79" stop-color="#f0b785"/></linearGradient>
+     <linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#0e4260"/><stop offset=".47" stop-color="#205572"/><stop offset=".58" stop-color="#f49d73"/><stop offset=".74" stop-color="#ffe7af"/></linearGradient>
+     <linearGradient id="land" x2=".2" y2="1"><stop stop-color="#146069"/><stop offset="1" stop-color="#071c30"/></linearGradient>
+     <radialGradient id="light"><stop stop-color="#ffdb88" stop-opacity=".6"/><stop offset="1" stop-color="#ffdb88" stop-opacity="0"/></radialGradient>
+     <clipPath id="round"><circle cx="270" cy="270" r="162"/></clipPath>
+     <path id="tree" d="M0 0l-3 14h2l-6 10h4l-7 12h6l-9 14h11v10h4V50h11L5 36h5L3 24h4L1 14h2Z"/>
+     <path id="star" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6" fill="#fff1c9"/>
+    </defs>
+    <circle cx="270" cy="270" r="237" fill="#081d30" stroke="#38566a"/>
+    <g id="ticks"></g>
+    <circle cx="270" cy="270" r="208" fill="none" stroke="#558ca8" stroke-width="1.6"/>
+    <circle cx="270" cy="270" r="181" fill="none" stroke="#3c857e" stroke-dasharray="3 4" stroke-width="1.5"/>
+    <path d="M455 174l5 13-12-7M85 366l-5-13 12 7" fill="#9bd7f9"/>
+    <g clip-path="url(#round)">
+     <rect x="100" y="100" width="340" height="340" fill="url(#sky)"/>
+     <rect class="daylight" x="100" y="100" width="340" height="340" fill="url(#sunrise)" opacity="0"/>
+     <g class="scene" id="stars">
+      <g id="skyDots" fill="#f0fbff"/>
+      <use href="#star" x="168" y="192"/><use href="#star" x="244" y="150"/><use href="#star" x="379" y="207"/><use href="#star" x="210" y="176"/>
+      <path d="M323 144a23 23 0 1 0 29 30 25 25 0 0 1-29-30Z" fill="#ffe2a6"/>
+     </g>
+     <g class="daylight" opacity="0"><circle cx="362" cy="292" r="64" fill="url(#light)"/><circle cx="362" cy="292" r="21" fill="#fff1c3"/></g>
+     <path d="M107 287l23-8 12 4 11-3 27 10 32 3 24 13 33-7 6 4 44-17 10 2 12 13 21 2 20-13 36-16 21 8v130H96Z" fill="#416778"/>
+     <path d="M99 277l34 8 22 21 13-2 20 8 39-4 14 5 21 8 24-7 25-4 23-14 7 2 15 13 22 1 15-9 27-13 18-15v147H98Z" fill="#234b61"/>
+     <path d="M94 289l19-8 23 4 16 7 16 24 28 12 27 1 28 12 30-8 27-13 20-1 30 6 49-17 20-6v117H94Z" fill="#15394e"/>
+     <path d="M90 310q48-17 80 14l61 28 78-7 52-12 39-14 42-23v146H90Z" fill="url(#land)"/>
+     <path d="M92 347l42-26 27 12 30 17 45 6 40 16 24-6 43-2 47-16 42-8v104H92Z" fill="#0a2639"/>
+     <g fill="#0a273b" id="forest"/>
+     <path d="M201 444q-4-31 67-49t23-31q69 9-6 31t-24 44Z" fill="#29636b"/>
+     <g transform="translate(262,320)">
+      <path d="M0 40V15L19 1l24 16v23Z" fill="#1c4150"/><path d="M40 16h29v24H40Z" fill="#0c1e2d"/>
+      <path d="M-6 18L19-3h33l24 21H39L19 4 2 18Z" fill="#051529"/><path d="M-6 18L19-3h33" fill="none" stroke="#75c1bf" stroke-width="2"/>
+      <path d="M44 0v-11h6V6" fill="#0b2032"/><path d="M47-13q5-8-5-13t0-13" stroke="#d6ede4" stroke-opacity=".36" stroke-width="2" fill="none"/>
+      <path fill="#ffcf7f" d="M8 22h7v10H8zm10 0h7v10h-7zm11 0h6v18h-6zm16 1h8v7h-8zm11 0h8v7h-8z"/>
+      <ellipse cx="30" cy="30" rx="48" ry="25" fill="url(#light)" opacity=".42"/>
+     </g>
+     <g fill="#06192a"><use href="#tree" transform="translate(183 291) scale(1.65)"/><use href="#tree" transform="translate(213 313) scale(1.25)"/><use href="#tree" transform="translate(364 300) scale(1.62)"/><use href="#tree" transform="translate(392 270) scale(2)"/><use href="#tree" transform="translate(143 288) scale(1.8)"/></g>
+     <text class="centre" id="readTime" x="270" y="235">01:00</text>
+     <text class="caption" id="readStage" x="270" y="262">BUILD &amp; TEST</text>
+    </g>
+    <circle cx="270" cy="270" r="162" fill="none" stroke="#92cbd1" stroke-opacity=".38"/>
+    <g id="events"></g>
+   </svg>
+   </div>
+   <figcaption>
+    <div class="legend"><span>M1 · Research</span><span>M5 · Astra</span><span>Qwen</span></div>
+    <div class="dialControls"><button id="prev" aria-label="Previous time">←</button><span id="position">1 of 9 · Melbourne</span><button id="next" aria-label="Next time">→</button></div>
+    <p class="printOnly dialnote">Melbourne time. Each mark is a scheduled start. The Macs can sleep, jobs can pause and a result needs evidence.</p>
+   </figcaption>
+  </figure>
+  <div>
+   <div class="kicker"><span>One day · Melbourne</span><span>Select a stage</span></div>
+   <div id="stages"></div>
+   <div class="switches" role="group" aria-label="Explore exceptions in this illustration">
+    <button id="offline" aria-pressed="false">Without Qwen</button>
+    <button id="pressure" aria-pressed="false">Machine under stress</button>
+   </div>
+   <p id="limits" class="explain" role="status">Illustration only. These are scheduled starts. A result needs a checked record.</p>
+   <div class="sr" id="announce" role="status"></div>
+  </div>
+ </section>
+</div></div>
+<section class="human" id="human" aria-labelledby="humanTitle"><div class="frame">
+ <div class="label">Human in the loop</div>
+ <h2 id="humanTitle">Where you steer the work</h2>
+ <div class="phases">
+  <div class="phase"><small>01 / Before</small><h3>Set the mandate</h3><p>You choose the problem, resources and acceptable risk. Astra chooses how to build and test within those limits.</p></div>
+  <div class="phase"><small>02 / During review</small><h3>Challenge a claim</h3><p>Ask what would overturn a result. Astra can check a new case or send a public question back to the M1.</p></div>
+  <div class="phase"><small>03 / Morning handoff</small><h3>Keep, revise or reject</h3><p>Inspect the result, failures and checking time. You decide what to adopt, what to publish and what the next night should tackle.</p></div>
+ </div>
+ <div class="sample">
+  <div><div class="label">Try a decision · Fictional example</div><h3 id="caseTitle">Would you keep this tool?</h3><p id="brief"></p></div>
+  <div><div id="actions" class="caseactions" role="group" aria-label="Illustrate an owner decision"></div><p id="decision" role="status"></p></div>
+ </div>
+</div></section>
+<footer class="frame">
+ <div class="goals"><b>10× → 100×</b><p><strong>Can one person do more verified work per hour of attention?</strong> Count planning, checks and repairs. Neither target has been measured.</p></div>
+ <div class="foot"><p>Plan as of 1 Jan 2027 · Nightly engineering is scheduled from 2 Jan after the new skills pass review. OpenCode coordinates the jobs. Hosted models need a connection.</p><a href="backpack.html">Explore the 2027 vision →</a></div>
+</footer>
+</main>
+<noscript><p>Enable JavaScript for the clock, or <a href="index.html">read the Lab story</a>.</p></noscript>
+<script>
+const $=id=>document.getElementById(id);
+const stages=[
+ ['01:00','Build and test','M5 Pro · GPT-6.3 Astra · Hosted','Your goal, the last handoff and a baseline.','Prototype, tests, failures and a morning handoff.','Astra can iterate for hours on the 24 GB Mac. It checks fresh cases and yields to conflicting jobs, heat or memory pressure. Qwen is optional.','Build & test'],
+ ['Every 4h','Look for ideas','M1 · Claude Opus · Hosted','Open questions, public tips and original sources.','Six scheduled searches feed one daily brief.','The M1 at home can work while the M5 travels. Searches start at 01:30, 05:30, 09:30, 13:30, 17:30 and 21:30. Later findings go into the next brief.','Discover'],
+ ['09:30','Prepare the brief','M1 · Claude Opus · Hosted','Research through the morning cutoff.','One private brief with sources and open questions.','The morning pass both searches and selects. Delivery takes time. The M5 checks that it received the exact version the M1 sent.','Daily brief'],
+ ['10:00+','Challenge the evidence','M5 Pro · Fresh Astra review · Hosted','A separate search first, then the M1 brief.','Corrections, omissions and a record tied to the brief.','From 10:00, or later after delivery or waking, a fresh reviewer checks a claim against its source. An incomplete review blocks the daily Qwen reading.','Check sources'],
+ ['11:00+','Get a second opinion','M5 Pro · Qwen4 · Local, optional','Verified review record and a public case, verdict hidden.','An independent answer to compare with the evidence.','Qwen4-35B-A3B runs through Splash 1.9.3 with IQ3_XXS weights, BF16 activations, INT8 KV and 128K text. Pi can fetch public sources when authorised. Private files stay out.','Local reading']
+];
+// Midnight is north. At 09:30 a single M1 pass also prepares the morning brief.
+const day=[[1,0],[1.5,1],[5.5,1],[9.5,2],[10,3],[11,4],[13.5,1],[17.5,1],[21.5,1]];
+const at=h=>String(Math.floor(h)).padStart(2,'0')+(h%1?':30':':00');
+const point=(h,r)=>[270+Math.sin(h*Math.PI/12)*r,270-Math.cos(h*Math.PI/12)*r];
+function draw(parent,tag,attrs,text){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+ if(text!==undefined)node.textContent=text;
+ $(parent).append(node);return node;
+}
+for(let i=0;i<96;i++){
+ const [x1,y1]=point(i/4,i%4===0?217:225),[x2,y2]=point(i/4,231);
+ draw('ticks','line',{x1,y1,x2,y2,class:i%4?'tick':'major'});
+ if(i%8===0){
+  const [x,y]=point(i/4,254);
+  draw('ticks','text',{x,y,class:i%24?'hour':'hour strong'},String(i/4).padStart(2,'0'));
+ }
+}
+for(let i=1;i<91;i++){
+ const cx=109+(i*137%320),cy=102+(i*i*13+i*31)%184;
+ if(cy<184||cx<176||cx>364)draw('skyDots','circle',{cx,cy,r:.5+i%4*.24,opacity:.45+i%6*.1});
+}
+for(let i=0;i<44;i++){
+ const x=100+i*8,y=303+Math.sin(i/4)*7+Math.min(35,i*2,86-i*2);
+ draw('forest','use',{href:'#tree',transform:`translate(${x} ${y}) scale(${.26+(17*i%13)/36})`});
+}
+let index=0,offline=false,stress=false,timer=null,decision='start';
+const dots=day.map(([hour,id],i)=>{
+ const m1=id===1||id===2,[x,y]=point(hour,m1?208:181);
+ const g=draw('events','g',{class:'spot '+(m1?'':id===4?'local':'mac'),transform:`translate(${x} ${y})`});
+ drawTitle(g,at(hour)+' · '+stages[id][1]);
+ g.insertAdjacentHTML('beforeend','<circle r="13" fill="transparent"/><circle class="halo" r="12"/>'+(m1?'<circle class="core" r="8"/>':`<rect class="core" x="-7.5" y="-7.5" width="15" height="15" rx="2" transform="rotate(${id===4?0:45})"/>`));
+ g.onclick=()=>select(i);return g;
+});
+function drawTitle(g,title){const t=document.createElementNS(g.namespaceURI,'title');t.textContent=title;g.append(t)}
+const items=stages.map(([when,title,by,input,output,note],i)=>{
+ const row=document.createElement('div');row.className='stage';row.dataset.id=i;
+ row.innerHTML=`<button class="step" aria-expanded="false" aria-controls="info${i}"><span class="time">${when}</span><span><strong>${title}</strong><span class="by">${by}</span></span></button><div class="more" id="info${i}"><dl><dt>In</dt><dd>${input}</dd><dt>Out</dt><dd>${output}</dd></dl><p>${note}</p></div>`;
+ $('stages').append(row);row.querySelector('button').onclick=()=>{
+  const choices=day.map((d,j)=>d[1]===i?j:-1).filter(j=>j>=0);
+  select(choices.find(j=>j>index)??choices[0]);
+  if(row.getBoundingClientRect().top<0||row.getBoundingClientRect().bottom>innerHeight)row.scrollIntoView({block:'nearest'});
+ };return row;
+});
+function render(){
+ const [hour,id]=day[index],hold=stress&&id===0,skip=(offline||stress)&&id===4;
+ const caption=hold?'Build on hold':skip?'Reading skipped':stages[id][6];
+ $('readTime').textContent=at(hour);$('readStage').textContent=caption.toUpperCase();
+ $('position').textContent=`${index+1} of ${day.length} · Melbourne`;
+ const sun=hour>=6&&hour<18?1:hour===5.5?.5:0;
+ document.querySelectorAll('.daylight').forEach(el=>el.style.opacity=sun);
+ $('stars').style.opacity=1-sun;
+ dots.forEach((dot,i)=>{dot.classList.toggle('active',i===index);dot.classList.toggle('disabled',i===5&&(offline||stress)||i===0&&stress)});
+ items.forEach((el,i)=>{
+  el.classList.toggle('selected',i===id);el.querySelector('button').setAttribute('aria-expanded',String(i===id));
+  const stopped=stress&&i===0,missing=(offline||stress)&&i===4;
+  el.querySelector('strong').textContent=stopped?'Build on hold':missing?'Local reading skipped':stages[i][1];
+  el.querySelector('dd:last-child').textContent=stopped?'Partial work and the reason for stopping.':missing?'No local answer. Record the gap.':stages[i][4];
+  el.querySelector('.more p').textContent=stopped?'The guard stops its own workload. Save evidence and check cleanup. The M1 can continue independently.':missing?'A missing reading cannot count as success. The owner can still weigh the evidence. No automatic replay.':stages[i][5];
+ });
+ $('offline').setAttribute('aria-pressed',String(offline));$('pressure').setAttribute('aria-pressed',String(stress));
+ $('limits').classList.toggle('changed',offline||stress);
+ $('limits').textContent=stress?'M5 pressure: pause heavy local work and preserve evidence. M1 research continues.':offline?'Qwen is unavailable. Astra can still build and verify. No local opinion is counted.':'This clock shows scheduled starts. A sleeping Mac can miss work. Each result needs a verified record.';
+ $('announce').textContent=timer?'':`${at(hour)} · ${caption}`;
+}
+function stop(paused=false){
+ clearInterval(timer);timer=null;
+ $('play').querySelector('span').textContent=paused?'Resume':'Play a day';$('play').querySelector('path').setAttribute('d','M3 1L15 8 3 15Z');
+}
+function select(i){stop();index=(i+day.length)%day.length;render()}
+$('play').onclick=()=>{
+ if(timer){stop(true);return}
+ if($('play').textContent!=='Resume')index=0;
+ $('play').querySelector('span').textContent='Pause';$('play').querySelector('path').setAttribute('d','M3 1H7V15H3ZM10 1H14V15H10Z');
+ timer=setInterval(()=>{if(index===day.length-1){select(0);return}index++;render()},3500);render();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&timer)stop(true)});
+document.querySelector('a[href="#human"]').onclick=()=>stop();
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+$('offline').onclick=()=>{offline=!offline;select(5)};
+$('pressure').onclick=()=>{stress=!stress;select(0)};
+const cases={
+ start:['A faster morning check?','A new tool cuts checking from 12 minutes to 3. It passed the easy cases. Nobody tried an interrupted run.','Would you trust its “complete” label?',['Keep it','Ask for proof','Reject'],['hold','failure','reject']],
+ hold:['The evidence is incomplete','Speed alone cannot tell us whether the tool accepts a partial answer.','Hold adoption until the tool distinguishes a finished result from a stopped run.',['Check a stopped run','Reject'],['failure','reject']],
+ failure:['Your challenge caught a mistake','The tool marked a cut-off answer as complete. That error could send unfinished work to the next stage.','The old check stays in place. What should the next engineering session do?',['Revise and retest','Reject'],['fixed','reject']],
+ fixed:['The revised check passes','A separate test now accepts complete answers and catches interrupted ones on fresh cases. Total checking time is still unknown.','You can keep the revision or stay with the original. Publication is a separate decision.',['Keep the revision','Reject'],['keep','reject']],
+ keep:['Keep it for the next task','The revised check becomes the starting point. A new question goes back to the Lab: does it save time after repairs?','Illustration complete. Nothing was installed, published or scheduled.',['Try again'],['start']],
+ reject:['Keep the original method','The candidate is set aside. The next investigation can start from the missing evidence or the failed case.','Illustration complete. Nothing was installed, published or scheduled.',['Try again'],['start']]
+};
+function choose(key,focus=false){
+ decision=key;const [title,brief,answer,actions,targets]=cases[key];
+ $('caseTitle').textContent=title;$('brief').textContent=brief;$('decision').textContent=answer;
+ $('actions').replaceChildren(...actions.map((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();choose(targets[i],true)};return b;
+ }));
+ if(focus){$('caseTitle').tabIndex=-1;$('caseTitle').focus({preventScroll:true})}
+}
+let prior;
+window.addEventListener('beforeprint',()=>{stop();prior=[index,offline,stress];index=0;offline=stress=false;render()});
+window.addEventListener('afterprint',()=>{if(prior){[index,offline,stress]=prior;prior=null;render()}});
+choose('start');render();
+</script>
+</body></html>
